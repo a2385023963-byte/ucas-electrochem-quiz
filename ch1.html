@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一章　电化学体系——电化学池 · 零基础步进式精讲讲义</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef4ff;
+    --text: #1e293b; --muted: #64748b; --primary: #2563eb; --primary-bg: #dbeafe;
+    --accent: #7c3aed; --success: #059669; --success-bg: #ecfdf5;
+    --warn: #d97706; --warn-bg: #fffbeb; --danger: #dc2626; --danger-bg: #fef2f2;
+    --border: #e2e8f0; --shadow: 0 4px 16px rgba(15,23,42,.06); --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #25334a;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --primary-bg: #1e3a8a;
+    --accent: #a78bfa; --success: #34d399; --success-bg: #064e3b;
+    --warn: #fbbf24; --warn-bg: #451a03; --danger: #f87171; --danger-bg: #450a0a;
+    --border: #334155; --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
+    font-weight: 700; padding: 5px 11px; border-radius: 8px; font-size: 12.5px;
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 700; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--primary);
+  }
+  button, .nav-home {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; transition: all .15s;
+  }
+  button:hover, .nav-home:hover { border-color: var(--primary); color: var(--primary); }
+  nav.tabs {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 22px; display: flex; gap: 7px; overflow-x: auto; position: sticky; top: 58px; z-index: 90;
+  }
+  .tab-btn {
+    white-space: nowrap; border-radius: 999px; padding: 6px 13px; font-size: 13px;
+    background: transparent; border: 1px solid transparent;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.done-tab::after { content: " ✓"; color: var(--success); font-weight: 800; }
+  .tab-btn.active.done-tab::after { color: #a7f3d0; }
+  main { max-width: 980px; margin: 22px auto 60px; padding: 0 18px; }
+  .panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow);
+  }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 21px; margin-bottom: 8px; color: var(--primary); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  h3 { font-size: 16.5px; margin: 24px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+  h3.sub-h2 { font-size: 18px; border-left-color: var(--accent); color: var(--primary); margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 8px; color: var(--accent); }
+  p { margin-bottom: 11px; font-size: 15px; }
+  ul, ol { margin: 6px 0 14px 24px; font-size: 14.8px; }
+  li { margin-bottom: 6px; }
+  .sub-li { margin: 4px 0 4px 12px; font-size: 14.4px; }
+  hr.sec-hr { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+  .box {
+    border-radius: 10px; padding: 14px 17px; margin: 14px 0; font-size: 14.5px;
+    border: 1px solid var(--border);
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box-intuition { background: var(--surface-2); border-left: 4px solid var(--primary); }
+  .box-book { background: var(--success-bg); border-left: 4px solid var(--success); }
+  .box-red { background: var(--danger-bg); border-left: 4px solid var(--danger); }
+  .box-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .box-title { font-weight: 800; margin-bottom: 6px; display: block; font-size: 14.3px; }
+  .formula {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 13px 18px; margin: 12px 0; overflow-x: auto;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 16.5px; line-height: 2.05;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em; padding: 0 1px;
+  }
+  .math-rm, .math-fn { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; }
+  .math-text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 0.88em; font-style: normal; }
+  .math-boxed {
+    display: inline-block; border: 1.8px solid var(--primary); background: var(--primary-bg);
+    padding: 2px 9px; border-radius: 6px; margin: 2px 3px; font-weight: 600;
+  }
+  .math-aligned { display: flex; flex-direction: column; gap: 4px; }
+  .math-line { padding: 1px 0; }
+  table.math-array { width: auto; border: none; margin: 2px 0; background: transparent; }
+  table.math-array td { border: none; padding: 2px 14px 2px 0; background: transparent; }
+  .math-cases { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; }
+  .cases-brace { font-size: 2.2em; line-height: 1; font-weight: 300; }
+  .cases-body { display: inline-flex; flex-direction: column; gap: 3px; text-align: left; }
+  .case-row { display: flex; gap: 14px; }
+  .case-cond { color: var(--muted); font-size: 0.92em; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.18; font-size: 0.92em;
+  }
+  .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 5px 2px; }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .binom { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .binom-col { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 0.86em; padding: 0 2px; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-sym { font-size: 1.05em; margin-right: 1px; }
+  .sqrt-body { border-top: 1.2px solid currentColor; padding: 0 3px; }
+  .math-overbar { border-top: 1.2px solid currentColor; padding-top: 1px; }
+  .math-hat { position: relative; display: inline-block; }
+  .math-hat::before { content: "^"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.8em; }
+  .math-tilde { position: relative; display: inline-block; }
+  .math-tilde::before { content: "~"; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.85em; }
+  .underbrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 4px; }
+  .ub-main { border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+  .ub-lbl { font-size: 0.74em; color: var(--accent); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; padding-top: 2px; }
+  .xarrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1.05; }
+  .xr-top, .xr-bot { font-size: 0.75em; }
+  .xr-line { font-size: 1.15em; }
+  .overset-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px; }
+  .os-top, .os-bot { font-size: 0.72em; }
+  .hl { background: var(--primary-bg); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  .quiz-header { margin-top: 26px; padding-top: 14px; border-top: 2px dashed var(--border); }
+  .quiz-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; margin: 10px 0 6px;
+  }
+  .quiz-card p:last-child { margin-bottom: 0; }
+  details {
+    margin: 8px 0 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; font-size: 14.3px;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--primary); user-select: none; }
+  .details-body { margin-top: 8px; }
+  .details-body p:last-child { margin-bottom: 0; }
+  pre.code-block {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 15px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 12px 0;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 0.92em;
+    background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+  }
+  pre.code-block code { background: transparent; padding: 0; }
+  .sec-footer {
+    margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .check-label {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700;
+    font-size: 14px; color: var(--success);
+  }
+  .check-label input { width: 18px; height: 18px; accent-color: var(--success); }
+  .next-btn { background: var(--primary); color: #fff; border-color: var(--primary); padding: 8px 16px; }
+  .next-btn:hover { opacity: .9; color: #fff; }
+  .svg-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin: 14px 0; text-align: center;
+  }
+  .svg-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) {
+    header, nav.tabs { padding-left: 12px; padding-right: 12px; }
+    .panel { padding: 16px; }
+  }
+
+.top{position:sticky;top:0;z-index:20}
+header,nav.tabs{position:static}
+progress{width:100%;height:5px;display:block;border:0;accent-color:var(--primary)}
+progress::-webkit-progress-bar{background:var(--border)}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--primary),var(--accent))}
+.formula{font-family:"Cambria Math","Microsoft Yahei",serif;overflow-wrap:anywhere;font-size:17px}
+sub,sup{line-height:0;font-size:.75em}
+.tbl{overflow:auto}table{min-width:500px}
+summary{cursor:pointer} .sec-footer button[aria-pressed=true]{background:var(--success-bg);color:var(--success)}
+svg{max-width:100%;font:16px sans-serif}
+@media(max-width:640px){header{gap:5px;padding:6px 10px}.brand h1{font-size:14px}.badge{display:none}.controls{gap:3px}.controls>*{font-size:11px;padding:4px 7px}main{margin:10px auto;padding:0 7px}.formula{font-size:16px;padding:10px}.panel{padding:14px}}
+@media print{.top,.sec-footer{display:none}.panel{display:block;border:0;box-shadow:none;break-before:page}.panel:first-child{break-before:auto}main{padding:0;margin:0}.formula,.box,tr,details{break-inside:avoid}body{background:white;color:black}}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+  <div class="brand">
+    <span class="badge">第 1 章 · 电化学池与电荷传输</span>
+    <h1>电化学体系——电化学池 · 零基础精讲讲义</h1>
+  </div>
+  <div class="controls">
+    <a class="nav-home" href="index.html">← 返回总目录</a>
+    <span class="pill">学习进度 0 / 4 节</span>
+    <button id="all">展开全部答案</button>
+    <button id="theme">夜间模式</button>
+  </div>
+</header>
+<nav class="tabs"><button class="tab-btn active" data-page="1">§1-1　电化学池基本要素</button>
+<button class="tab-btn" data-page="2">§1-2　电化学电极</button>
+<button class="tab-btn" data-page="3">§1-3　电极反应</button>
+<button class="tab-btn" data-page="4">§1-4　体系内电荷传输</button></nav>
+</div>
+<main>
+<section class="panel active" id="s1">
+<h2>§1-1　电化学池基本要素</h2>
+<p class="subtitle">课件 p.1–3（S3–10）｜掌握电化学池三要素、正负极与阴阳极的严格判据、化学电池表示法及全钒液流电池配平。</p>
+<h3>01　电化学的定义与电化学池三要素</h3>
+<p><strong>电化学</strong>是研究电能与化学能之间相互转化，以及电荷传递与物质变化定量关系的学科。<strong>电化学池</strong>将氧化半反应与还原半反应在空间上分隔于两个不同电极界面，从而可从外部调节电极电势、测量电流并实现电功交换。</p>
+<div class="table-wrap"><table>
+<tr><th>构成要素</th><th>在丹尼尔电池中的具体实现</th><th>缺少该要素的后果</th></tr>
+<tr><td>两个电极界面（电子导体/电解质）</td><td>锌片浸入 <span class="math-inline">ZnSO<sub>4</sub></span> 溶液，铜片浸入 <span class="math-inline">CuSO<sub>4</sub></span> 溶液</td><td>无法将氧化与还原在空间隔离并建立外输出电势差</td></tr>
+<tr><td>离子导体（液态或固态电解质）</td><td>两室电解液及连通两液的多孔隔膜或盐桥</td><td>两室净电荷迅速积累，持续电流受阻断</td></tr>
+<tr><td>外电路（电子通路）</td><td>金属导线与负载（电解时接入直流电源）</td><td>开路时仍可存在电势差，但无法形成持续外电流</td></tr>
+</table></div>
+<ul><li><strong>原电池</strong>：体系发生自发氧化还原反应，将化学能转化为电能并向外输出电功。</li><li><strong>电解池</strong>：由外加直流电源输入电能，驱动指定方向的非自发氧化还原反应。</li><li><strong>腐蚀微电池</strong>：同一金属表面因局部电势差自发形成短接原电池，电子在金属内部传导，不对外输出有用电功。</li></ul>
+<h3>02　正负极与阴阳极的严格区分</h3>
+<div class="table-wrap"><table>
+<tr><th>运行模式</th><th>阳极（发生氧化 <span class="math-inline">R → O + e<sup>-</sup></span>）</th><th>阴极（发生还原 <span class="math-inline">O + e<sup>-</sup> → R</span>）</th></tr>
+<tr><td>原电池放电</td><td>负极（电势较低）</td><td>正极（电势较高）</td></tr>
+<tr><td>外加电源电解</td><td>正极（接电源正端）</td><td>负极（接电源负端）</td></tr>
+</table></div>
+<ul><li><strong>正极 / 负极</strong>是<strong>电学属性</strong>，仅表示两电极相对电势的高低。</li><li><strong>阳极 / 阴极</strong>是<strong>化学反应属性</strong>，仅由当前界面发生氧化还是还原决定。同一可充电电池的同一极板，在放电与充电切换时正负极不变，但阴阳极身份互换。</li><li><strong>电解质内的电流与电场方向</strong>（S7）：常规工作状态下，电解质中约定电流与均匀体相电场方向总是<strong>由阳极指向阴极</strong>；在电场驱动下，阳离子向阴极迁移，阴离子向阳极迁移（若存在浓度梯度，实际净通量还须叠加扩散项）。</li></ul>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从丹尼尔电池中 <span class="math-inline">Zn</span> 失电子与 <span class="math-inline">Cu<sup>2+</sup></span> 得电子两个界面过程出发，写出完整电池反应并追踪外电路与电解液中的电荷回路。</div>
+<p>① <span class="math-inline">Zn</span> 原子氧化进入水相时每个原子留下 <span class="math-inline">2</span> 个电子，故锌片为阳极；<span class="math-inline">Cu<sup>2+</sup></span> 在铜表面得 <span class="math-inline">2</span> 个电子沉积为金属铜，故铜片为阴极：</p>
+<div class="formula">Zn(s) → Zn<sup>2+</sup>(aq) + 2e<sup>-</sup>　　 Cu<sup>2+</sup>(aq) + 2e<sup>-</sup> → Cu(s)</div>
+<p>② 两半反应相加，等量电子消去，<span class="math-inline">SO<sub>4</sub><sup>2-</sup></span> 不参与净反应：</p>
+<div class="formula">Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s)</div>
+<p>③ 放电时电子沿外导线由 <span class="math-inline">Zn</span> 流向 <span class="math-inline">Cu</span>，约定外电流由 <span class="math-inline">Cu</span> 流向 <span class="math-inline">Zn</span>；溶液内经盐桥或隔膜实现电中性补偿：阴离子迁入生成 <span class="math-inline">Zn<sup>2+</sup></span> 的左室，阳离子迁入消耗 <span class="math-inline">Cu<sup>2+</sup></span> 的右室。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 丹尼尔电池放电时锌为负极兼阳极、铜为正极兼阴极；外电路靠电子、内电路靠离子共同构成闭合电荷回路。</div>
+<h3>03　化学电池表示方法（S5）</h3>
+<p>按惯例从左端电子导体依次写到右端电子导体：单竖线 <code>|</code> 表示相界面或液接界，双竖线 <code>||</code> 表示盐桥（已大幅消除液接电势），逗号 <code>,</code> 分隔同一相中的不同组分；异相反应须标明物态（<span class="math-inline">s</span>、<span class="math-inline">aq</span>、<span class="math-inline">g</span>）以及活度 <span class="math-inline">a</span> 或气体分压 <span class="math-inline">p</span>；惰性电子导体常用 <span class="math-inline">Pt</span> 表示。按自发放电书写时通常遵循<strong>左负右正（左阳右阴）</strong>。</p>
+<div class="formula">Zn(s) | Zn<sup>2+</sup>(a<sub>1</sub>) ‖ Cu<sup>2+</sup>(a<sub>2</sub>) | Cu(s)</div>
+<div class="formula">Zn(s) | Zn<sup>2+</sup>, Cl<sup>-</sup> | AgCl(s) | Ag(s)</div>
+<div class="formula">Pt | H<sub>2</sub>(g, p) | HCl(a<sub>1</sub>) | HCl(a<sub>2</sub>) | H<sub>2</sub>(g, p) | Pt</div>
+<ul><li>第一式将 <code>||</code> 改为 <code>|</code> 即代表两液直接接触（保留液接界）。</li><li>第二式两电极共享同一份电解液，属于<strong>无液接电池</strong>，右端发生 <span class="math-inline">AgCl(s) + e<sup>-</sup> → Ag(s) + Cl<sup>-</sup>(aq)</span>。</li><li>第三式为氢浓差电池，两侧气压相同时，若 <span class="math-inline">a<sub>2</sub> > a<sub>1</sub></span> 且忽略液接贡献，右端氢离子活度更高、还原电势更正。</li></ul>
+<h3>04　全钒液流电池的正负极配平与电压计算（S6）</h3>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S6 将全钒液流电池的正负极反应与电势值配反（将含氧电对列在负极并配 <span class="math-inline">-0.26 V</span>，将 <span class="math-inline">V<sup>3+</sup>/V<sup>2+</sup></span> 列在正极并配 <span class="math-inline">+1.00 V</span>），且含氧反应漏配了 <span class="math-inline">H<sup>+</sup></span>。按酸性介质与标准还原电势（vs. SHE），正极应为 <span class="math-inline">VO<sub>2</sub><sup>+</sup>/VO<sup>2+</sup></span>（<span class="math-inline">+1.00 V</span>），负极应为 <span class="math-inline">V<sup>3+</sup>/V<sup>2+</sup></span>（<span class="math-inline">-0.26 V</span>）。</div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 依据氧原子守恒、氢原子守恒与电荷守恒配平全钒液流电池酸性半反应，判断放电方向并计算标准电池电压。</div>
+<p>① <span class="math-inline">VO<sub>2</sub><sup>+</sup></span> 中 <span class="math-inline">V</span> 为 <span class="math-inline">+5</span> 价，<span class="math-inline">VO<sup>2+</sup></span> 中 <span class="math-inline">V</span> 为 <span class="math-inline">+4</span> 价。还原少去 <span class="math-inline">1</span> 个氧原子时在右侧补 <span class="math-inline">1 H<sub>2</sub>O</span>，在左侧补 <span class="math-inline">2 H<sup>+</sup></span> 配平氢，再在左侧加 <span class="math-inline">1e<sup>-</sup></span> 使两侧总电荷同为 <span class="math-inline">+2</span>：</p>
+<div class="formula">正极（阴极还原）：　 VO<sub>2</sub><sup>+</sup> + 2H<sup>+</sup> + e<sup>-</sup> → VO<sup>2+</sup> + H<sub>2</sub>O　 (φ<sup>θ</sup> = +1.00 V)</div>
+<div class="formula">负极（阳极氧化）：　 V<sup>2+</sup> → V<sup>3+</sup> + e<sup>-</sup>　 (φ<sup>θ</sup><sub>V<sup>3+</sup>/V<sup>2+</sup></sub> = -0.26 V)</div>
+<p>② 两式相加消去 <span class="math-inline">e<sup>-</sup></span> 得放电总反应；在同一标尺下用正极还原电势减去负极还原电势（负极虽按氧化书写，代入的仍是其还原电势）：</p>
+<div class="formula">VO<sub>2</sub><sup>+</sup> + 2H<sup>+</sup> + V<sup>2+</sup> → VO<sup>2+</sup> + H<sub>2</sub>O + V<sup>3+</sup></div>
+<div class="formula">E = φ<sub>正</sub> - φ<sub>负</sub> = 1.00 - (-0.26) = 1.26 V</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 配平含氧酸碱半反应须按“先配 O、再配 H、最后配电荷”核对；放电时电势较高的电对发生还原，标准电压为 <span class="math-inline">+1.26 V</span>。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 1 题　</strong>丹尼尔电池 Zn(s) | Zn²⁺(a₁) || Cu²⁺(a₂) | Cu(s) 放电时哪一极增重？若改用外加电源使主反应恰好反向进行，锌片应接电源哪一端、此时称为什么极？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>放电时右端发生 Cu²⁺ + 2e⁻ → Cu(s)，故铜片增重。反向电解时左端需发生还原反应 Zn²⁺ + 2e⁻ → Zn(s)，因此锌片应接直流电源负极（负端），此时锌片为阴极（同时也是负极）；铜片发生氧化反应成为阳极（正极）。</p></div></details><div class="quiz-card"><p><strong>第 2 题　</strong>全钒液流电池放电时，某同学将正极半反应误写为 VO₂⁺ + H⁺ + e⁻ → VO²⁺ + H₂O。仅凭氢原子与电荷守恒能否立即查出错处？写出正确总反应并求标准电压。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>可以立刻查出：该式左侧仅 1 个 H、右侧有 2 个 H；左侧净电荷为 (+1)+(+1)+(−1)=+1，右侧为 +2，两项均不守恒。左侧再补 1 个 H⁺ 即完全守恒：VO₂⁺ + 2H⁺ + e⁻ → VO²⁺ + H₂O。总反应为 VO₂⁺ + 2H⁺ + V²⁺ → VO²⁺ + H₂O + V³⁺，标准电压 E = 1.00 − (−0.26) = 1.26 V。</p></div></details>
+
+<div class="sec-footer"><button data-check="s1" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="2">下一节 →</button></div>
+</section><section class="panel" id="s2">
+<h2>§1-2　电化学电极</h2>
+<p class="subtitle">课件 p.3–7（S11–25）｜掌握电极两类界面电荷交换、三电极体系分工、SHE/NHE 辨析与实用参比电极电势换算。</p>
+<h3>01　电极、界面电荷交换与三电极体系（S11–18）</h3>
+<p>金属、碳材料、半导体等电子或空穴导体与电解质接触所构成的界面体系称为<strong>电化学电极</strong>。按界面电荷交换方式，电极可分为两类：</p>
+<ul><li><strong>离子电极</strong>：界面上存在物质（离子）进出固相，如 <span class="math-inline">Zn | Zn<sup>2+</sup></span>、<span class="math-inline">Ag | AgCl | Cl<sup>-</sup></span>；</li><li><strong>电子电极（惰性电极）</strong>：固相仅提供或接收电子而不参与净物质消耗，如 <span class="math-inline">Pt | Fe<sup>3+</sup>, Fe<sup>2+</sup></span>。</li></ul>
+<div class="table-wrap"><table>
+<tr><th>电极名称</th><th>电路连接与核心任务</th><th>设计选择依据</th></tr>
+<tr><td>工作电极（WE）</td><td>表面发生目标研究反应，精确测量/控制其相对 RE 的电势</td><td>控制材料、真实面积、表面清洁度及传质条件</td></tr>
+<tr><td>辅助电极 / 对电极（CE）</td><td>与 WE 组成电流回路，发生配对半反应</td><td>面积远大于 WE（S17 举例取 <span class="math-inline">100</span> 倍）以降低自身电流密度 <span class="math-inline">j=I/A</span> 与极化，必要时用盐桥或隔膜隔离产物</td></tr>
+<tr><td>参比电极（RE）</td><td>接高输入阻抗电压测量端，提供恒定可重现的电势基准</td><td>近似零电流通过，避免自身发生极化或浓度偏移</td></tr>
+</table></div>
+<div class="formula">控电势回路：WE ≤ftrightarrow RE　　 通电流回路：WE ≤ftrightarrow CE</div>
+<ul><li><strong>工作电极材料与前处理</strong>（S13–16）：常用 <span class="math-inline">Pt</span>、<span class="math-inline">Au</span>、碳材料（石墨、碳糊、玻碳）、<span class="math-inline">Hg</span> 及半导体，按电势窗口、目标反应、背景电流与化学稳定性选取；平面圆盘便于标定面积，旋转圆盘便于定量控制传质。前处理目的是获得洁净且可重现的电极表面。</li><li><strong>两电极体系局限</strong>：若由兼作参比的电极通过显著电流，该电极自身电势会因极化与局部浓度变化而漂移，导致无法把测得总电压变化单独归因于工作电极。</li></ul>
+<h3>02　参比电极四条件与 SHE vs NHE 辨析（S18–20）</h3>
+<p><strong>理想参比电极的四项要求</strong>（S18）：① 电极反应可逆并服从能斯特方程；② 电极电势稳定、重现性好且受温度影响小；③ 结构简单、易于制备和维护；④ 与待测体系不发生干扰性副反应。</p>
+<div class="formula">Pt(铂黑) | H<sub>2</sub>(g, p<sup>θ</sup>) | H<sup>+</sup>(a=1)　　 2H<sup>+</sup> + 2e<sup>-</sup> ⇌ H<sub>2</sub>(g)</div>
+<ul><li><strong>SHE（标准氢电极）</strong>：1953 年 IUPAC 规定 <code>SHE || 待测电极</code>，人为定 SHE 相对电极电势为 <span class="math-inline">0 V</span>。本课定义条件（S19 及第二章 S16）：水溶液中 <span class="math-inline">a(H<sup>+</sup>) = 1</span>、<span class="math-inline">1 atm</span> 干燥 <span class="math-inline">H<sub>2</sub></span> 气体通入镀铂黑铂片。<strong>铂黑</strong>大幅增大真实比表面积并催化氢吸附与交换，使微小扰动下极化极小；若换用光亮铂且真正达到同一平衡，热力学平衡电势相同。</li><li><strong>NHE（正常氢电极）</strong>：本课指以浓度 <span class="math-inline">c(H<sup>+</sup>) = 1 mol·L<sup>-1</sup></span> 替代活度 <span class="math-inline">a(H<sup>+</sup>) = 1</span>。由于相对活度 <span class="math-inline">a = γ c / c<sup>θ</sup></span> 且强酸中活度系数 <span class="math-inline">γ ≠ 1</span>，S20 指出 NHE 电势通常略低于 SHE 约几毫伏（未给 <span class="math-inline">γ</span> 时不可当作固定常数）。</li></ul>
+<h3>03　实用参比电极与离子选择性电极（S21–24）</h3>
+<div class="table-wrap"><table>
+<tr><th>参比电极与结构</th><th>还原方向半反应</th><th>课件饱和 KCl 电势（vs. SHE）</th></tr>
+<tr><td>银/氯化银电极 <span class="math-inline">Ag | AgCl(s) | Cl<sup>-</sup></span></td><td><span class="math-inline">AgCl(s) + e<sup>-</sup> ⇌ Ag(s) + Cl<sup>-</sup></span></td><td><span class="math-inline">+0.197 V</span></td></tr>
+<tr><td>饱和甘汞电极 SCE <span class="math-inline">Hg | Hg<sub>2</sub>Cl<sub>2</sub>(s) | Cl<sup>-</sup></span></td><td><span class="math-inline">Hg<sub>2</sub>Cl<sub>2</sub>(s) + 2e<sup>-</sup> ⇌ 2Hg(l) + 2Cl<sup>-</sup></span></td><td><span class="math-inline">+0.242 V</span></td></tr>
+</table></div>
+<ul><li>两者均由金属、难溶盐和定浓度 <span class="math-inline">Cl<sup>-</sup></span> 内充液构成，经液接部与样品接触。S21 指出内充液常见 <span class="math-inline">0.1 mol·L<sup>-1</sup></span>、<span class="math-inline">1 mol·L<sup>-1</sup></span> 与饱和 <span class="math-inline">KCl</span> 三档，<strong>内液浓度不同，标定电势值不可混用</strong>。</li><li>S21 指出 <span class="math-inline">Ag/AgCl</span> 电极避免直接用于含 <span class="math-inline">HNO<sub>3</sub></span>、<span class="math-inline">Br<sup>-</sup></span>、<span class="math-inline">I<sup>-</sup></span>、<span class="math-inline">NH<sub>4</sub><sup>+</sup></span>、<span class="math-inline">CN<sup>-</sup></span> 的体系（防止氧化腐蚀、沉淀转化、络合溶解或内液泄漏干扰）。</li><li><strong>其他常见参比与传感器</strong>（S22–24）：酸性硫酸盐体系可用硫酸亚汞电极 <span class="math-inline">Hg<sub>2</sub>SO<sub>4</sub>(s) + 2e<sup>-</sup> ⇌ 2Hg(l) + SO<sub>4</sub><sup>2-</sup></span>；碱性体系常用氧化汞电极 <span class="math-inline">HgO + H<sub>2</sub>O + 2e<sup>-</sup> ⇌ Hg + 2OH<sup>-</sup></span>；pH 复合电极依赖玻璃膜对 <span class="math-inline">H<sup>+</sup></span> 的膜电势响应，氟离子选择电极利用 <span class="math-inline">LaF<sub>3</sub></span> 单晶膜晶格缺陷传导 <span class="math-inline">F<sup>-</sup></span>，溶氧仪利用氧还原电流定量测溶氧。</li></ul>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S22 甘汞还原半反应右侧将 <span class="math-inline">2Cl<sup>-</sup></span> 误印为 <span class="math-inline">Cl<sup>-</sup></span>，按氯原子守恒与电荷守恒必须写作 <span class="math-inline">Hg<sub>2</sub>Cl<sub>2</sub>(s) + 2e<sup>-</sup> ⇌ 2Hg(l) + 2Cl<sup>-</sup></span>。</div>
+<h3>04　不同参比标尺间的电势换算</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从仪器测得电势差等于“工作电极电势减参比电极电势”出发，在同温且忽略液接电势差异的条件下，实现饱和 <span class="math-inline">Ag/AgCl</span>、SCE 与 SHE 之间的准确换算。</div>
+<p>① 记工作电极与参比电极在 SHE 标尺上的电势分别为 <span class="math-inline">φ<sub>WE</sub></span> 与 <span class="math-inline">φ<sub>RE</sub></span>，则仪器读数满足：</p>
+<div class="formula">φ<sub>读数</sub> = φ<sub>WE</sub> - φ<sub>RE</sub> 　 ⇒ 　 φ<sub>WE</sub> = φ<sub>读数</sub> + φ<sub>RE</sub></div>
+<p>② 例如测得某电极电势为 <span class="math-inline">+0.300 V vs. 饱和 Ag/AgCl</span>。先加回旧参比对 SHE 的电势，再减去新参比（SCE）对 SHE 的电势：</p>
+<div class="formula">φ<sub>WE</sub> = 0.300 + 0.197 = +0.497 V vs. SHE</div>
+<div class="formula">φ<sub>相对 SCE</sub> = 0.497 - 0.242 = +0.255 V vs. SCE</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 换算参比牢记“先加旧参比回 SHE，再减新参比”；同一工作电极改用更正的参比时，表观读数相应减小（SCE 比饱和 Ag/AgCl 高 <span class="math-inline">0.045 V</span>）。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 3 题　</strong>若在电化学测试中让参比电极 RE 兼作辅助电极 CE，并有较大电流持续流过，测量结果会丢失什么信息？如何用三电极接线纠正？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>较大电流通过 RE 会引起 RE 自身电极极化及局部电解液浓度改变，使其基准电势发生漂移，因此无法把测得的电压变化单独归因于工作电极 WE。纠正方法：WE 与 CE 构成通电流回路（且 CE 面积远大于 WE），WE 与 RE 接入高阻抗端构成测电势回路，使通过 RE 的电流近似为零。</p></div></details><div class="quiz-card"><p><strong>第 4 题　</strong>同温下测得某工作电极电势为 −0.100 V vs. SCE（+0.242 V vs. SHE）。请将其换算为相对 SHE 与相对饱和 Ag/AgCl（+0.197 V vs. SHE）的电势；能否直接把 c(H⁺) = 1 mol·L⁻¹ 的酸液一律当作 SHE？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>相对 SHE：φ = −0.100 + 0.242 = +0.142 V vs. SHE；相对饱和 Ag/AgCl：0.142 − 0.197 = −0.055 V vs. 饱和 Ag/AgCl。不能把 c(H⁺) = 1 mol·L⁻¹ 一律当作 SHE，因为 SHE 定义要求氢离子活度 a(H⁺) = 1，而 1 mol·L⁻¹ 溶液的活度系数 γ 未必为 1（对应的是 NHE，通常比 SHE 低数毫伏）。</p></div></details>
+
+<div class="sec-footer"><button data-check="s2" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="3">下一节 →</button></div>
+</section><section class="panel" id="s3">
+<h2>§1-3　电极反应</h2>
+<p class="subtitle">课件 p.7–9（S26–36）｜区分三种“可逆”概念、掌握本课三类可逆电极归类、五类不可逆情形及极化对端电压的影响。</p>
+<h3>01　热力学可逆、化学可逆与电化学可逆（S26–27）</h3>
+<div class="table-wrap"><table>
+<tr><th>概念</th><th>核心判据</th><th>闭卷答题要点与限制</th></tr>
+<tr><td>热力学可逆</td><td>体系经一系列无限接近平衡的状态，施加无穷小反向驱动力即可逆向复原</td><td>体系与环境均无净能量耗散，属于理想极限</td></tr>
+<tr><td>化学可逆</td><td>正向反应生成的产物在反向过程中能够恢复为原反应物（如铅酸电池、<span class="math-inline">LiCoO<sub>2</sub>/C<sub>6</sub></span>）</td><td>只判断物质能否循环复原，<strong>不保证能量无损回收</strong>（充电电压仍高于放电电压）</td></tr>
+<tr><td>电化学可逆</td><td>按 S26–27 引用 Bard 判据：<strong>电极电势与参与物种的表面活度关系可用能斯特方程描述</strong>；严格能量无损互换要求 <span class="math-inline">I → 0</span></td><td>实际测量中可在给定时间尺度与允许误差范围内近似判断</td></tr>
+</table></div>
+<div class="box box-red"><strong>【闭卷易错】</strong> 开路净电流 <span class="math-inline">I = 0</span> 并不能自动证明电极处于单一电对的可逆平衡——若界面上同时存在多个相互竞争的氧化还原反应且阳极电流与阴极电流恰好抵消，体系处于<strong>混合电势</strong>而非热力学平衡；另外若反应物或产物缺失（如仅有 <span class="math-inline">Pt</span> 与酸而无 <span class="math-inline">H<sub>2</sub></span>），同样无法建立稳定可逆平衡。</div>
+<h3>02　三类可逆电极的本课分类体系（S28–32）</h3>
+<div class="table-wrap"><table>
+<tr><th>电极类别</th><th>识别特征</th><th>典型电极与半反应</th></tr>
+<tr><td>第一类电极</td><td>金属与其自身阳离子接触，或汞齐与其对应金属阳离子接触</td><td><span class="math-inline">Zn<sup>2+</sup> + 2e<sup>-</sup> ⇌ Zn</span>；<span class="math-inline">Na<sup>+</sup> + e<sup>-</sup> ⇌ Na(Hg)</span></td></tr>
+<tr><td>第二类电极</td><td>金属、难溶盐与共同阴离子溶液，或金属/氧化物固相转化体系</td><td><span class="math-inline">AgCl + e<sup>-</sup> ⇌ Ag + Cl<sup>-</sup></span>；课件另将嵌锂正极 <span class="math-inline">CoO<sub>2</sub> + Li<sup>+</sup> + e<sup>-</sup> ⇌ LiCoO<sub>2</sub></span> 归入此类</td></tr>
+<tr><td>第三类电极</td><td>惰性导体接触同元素不同价态离子对，或气体/液体氧化还原电对</td><td><span class="math-inline">Fe<sup>3+</sup> + e<sup>-</sup> ⇌ Fe<sup>2+</sup></span>；<span class="math-inline">2H<sup>+</sup> + 2e<sup>-</sup> ⇌ H<sub>2</sub></span>；<span class="math-inline">Cl<sub>2</sub> + 2e<sup>-</sup> ⇌ 2Cl<sup>-</sup></span>；<span class="math-inline">Br<sub>2</sub> + 2e<sup>-</sup> ⇌ 2Br<sup>-</sup></span></td></tr>
+</table></div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S31 将碱性氧电极误写为 <span class="math-inline">O<sub>2</sub> - 4e<sup>-</sup> + 2H<sub>2</sub>O ⇌ 4OH<sup>-</sup></span>；按还原方向两侧电荷同为 <span class="math-inline">-4</span>，正确应写为 <span class="math-inline">O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>-</sup> ⇌ 4OH<sup>-</sup></span>。同页体系下 S33 酸性析氧生成 <span class="math-inline">1 mol O<sub>2</sub></span> 须放出 <span class="math-inline">4 mol e<sup>-</sup></span>，即 <span class="math-inline">2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>-</sup></span>。</div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 针对 S32 铅酸蓄电池课堂问题，按固相组成判断两极所属可逆电极类别，并由两条放电半反应推出总反应。</div>
+<p>① 负极金属 <span class="math-inline">Pb</span> 氧化为 <span class="math-inline">+2</span> 价并与 <span class="math-inline">SO<sub>4</sub><sup>2-</sup></span> 生成难溶固相 <span class="math-inline">PbSO<sub>4</sub></span>；正极 <span class="math-inline">PbO<sub>2</sub></span> 中 <span class="math-inline">+4</span> 价铅还原为 <span class="math-inline">+2</span> 价固相 <span class="math-inline">PbSO<sub>4</sub></span>，用 <span class="math-inline">H<sup>+</sup></span> 和 <span class="math-inline">H<sub>2</sub>O</span> 配平：</p>
+<div class="formula">负极（阳极）：　 Pb + SO<sub>4</sub><sup>2-</sup> → PbSO<sub>4</sub> + 2e<sup>-</sup></div>
+<div class="formula">正极（阴极）：　 PbO<sub>2</sub> + SO<sub>4</sub><sup>2-</sup> + 4H<sup>+</sup> + 2e<sup>-</sup> → PbSO<sub>4</sub> + 2H<sub>2</sub>O</div>
+<p>② 两式相加消去 <span class="math-inline">2e<sup>-</sup></span>，将 <span class="math-inline">4H<sup>+</sup></span> 与 <span class="math-inline">2SO<sub>4</sub><sup>2-</sup></span> 合并写为 <span class="math-inline">2H<sub>2</sub>SO<sub>4</sub></span>：</p>
+<div class="formula">Pb + PbO<sub>2</sub> + 2H<sub>2</sub>SO<sub>4</sub> → 2PbSO<sub>4</sub> + 2H<sub>2</sub>O</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 铅酸电池负极（金属/难溶盐）与正极（氧化物/难溶盐固相转化）按本课广义分类均属第二类电极，放电过程消耗硫酸并生成水。</div>
+<h3>03　五类常见不可逆电极反应（S33）</h3>
+<p>判断是否不可逆的核心依据是有无竞争副反应、表面相变不稳定或产物逸散：</p>
+<div class="table-wrap"><table>
+<tr><th>不可逆情形</th><th>典型实例</th><th>破坏单一平衡的原因</th></tr>
+<tr><td>金属浸入异种金属盐溶液</td><td><span class="math-inline">Zn</span> 浸入 <span class="math-inline">CuCl<sub>2</sub></span> 溶液</td><td><span class="math-inline">Zn</span> 氧化溶解与 <span class="math-inline">Cu<sup>2+</sup></span> 还原析出在同一表面同时进行</td></tr>
+<tr><td>表面生成新生难溶盐或氧化物膜</td><td><span class="math-inline">Cu</span> 接触碱性溶液成膜</td><td>表面组成持续变化，未形成稳定热力学两相平衡</td></tr>
+<tr><td>金属在酸中自发析氢</td><td><span class="math-inline">Fe</span> 浸入稀盐酸</td><td><span class="math-inline">Fe</span> 溶解与 <span class="math-inline">H<sup>+</sup></span> 还原析氢同时发生</td></tr>
+<tr><td>金属接触强氧化剂</td><td><span class="math-inline">Fe</span> 接触硝酸或重铬酸盐</td><td>氧化剂还原且金属表面可能发生氧化钝化</td></tr>
+<tr><td>析气反应导致气体逸出</td><td>电解水析出 <span class="math-inline">H<sub>2</sub></span>、<span class="math-inline">O<sub>2</sub></span></td><td>气体离开界面，反向反应物活度无法维持恒定</td></tr>
+</table></div>
+<h3>04　电极极化、欧姆极化与端电压关系（S34–36）</h3>
+<p><strong>电极极化</strong>是指通有净电流时，电极实际电势偏离其平衡电势的现象。极化主要分为三类：</p>
+<ul><li><strong>浓差极化</strong>：界面电化学消耗/生成速率快于液相传质速率，导致电极表面活度偏离溶液体相活度；</li><li><strong>电化学极化（活化极化）</strong>：界面电荷转移步骤速率有限，需要额外过电势提供活化驱动力；</li><li><strong>欧姆极化（<span class="math-inline">IR</span> 降）</strong>：电流流过电解液、隔膜及接触电阻产生的电势降。</li></ul>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 以原电池平衡电动势 <span class="math-inline">E = φ<sub>正,平</sub> - φ<sub>负,平</sub></span> 为基准，定量导出通电流 <span class="math-inline">I</span>（取大小）时原电池放电与电解池反向电解的端电压 <span class="math-inline">V</span> 及欧姆/扩散能量耗散表达式。</div>
+<p>① <strong>原电池放电</strong>：正极发生还原电势负移 <span class="math-inline">δ<sub>阴</sub> ≥ 0</span>，负极发生氧化电势正移 <span class="math-inline">δ<sub>阳</sub> ≥ 0</span>，两极电势差再扣除内阻欧姆降 <span class="math-inline">IR</span>：</p>
+<div class="formula">V<sub>放电</sub> = (φ<sub>正,平</sub> - δ<sub>阴</sub>) - (φ<sub>负,平</sub> + δ<sub>阳</sub>) - IR = E - δ<sub>阴</sub> - δ<sub>阳</sub> - IR</div>
+<p>② <strong>外电源反向电解</strong>：正极变为阳极发生氧化、电势升高 <span class="math-inline">δ<sub>阳</sub></span>，负极变为阴极发生还原、电势降低 <span class="math-inline">δ<sub>阴</sub></span>，外电源还须额外补偿 <span class="math-inline">IR</span>（注意正反向极化幅值一般不相等）：</p>
+<div class="formula">V<sub>电解</sub> = (φ<sub>正,平</sub> + δ<sub>阳</sub>) - (φ<sub>负,平</sub> - δ<sub>阴</sub>) + IR = E + δ<sub>阳</sub> + δ<sub>阴</sub> + IR</div>
+<p>③ <strong>不可逆耗散（S36）</strong>：欧姆热耗散功率记为 <span class="math-inline">W<sub>功率</sub> = (IR)I = RI<sup>2</sup></span>（单位 <span class="math-inline">W</span>），恒流历时 <span class="math-inline">Δ t</span> 的欧姆耗能为 <span class="math-inline">RI<sup>2</sup>Δ t</span>（单位 <span class="math-inline">J</span>）。若理想溶质在浓度恒定的两区域间不可逆扩散转移 <span class="math-inline">n mol</span>，每摩尔化学势下降 <span class="math-inline">RTln(C<sub>大</sub>/C<sub>小</sub>)</span>，则扩散自由能耗散为：</p>
+<div class="formula">W<sub>扩散</sub> = nRT(ln C<sub>大</sub> - ln C<sub>小</sub>)</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 只要存在极化与内阻，必然有放电端电压 <span class="math-inline">V < E</span>、电解外加电压 <span class="math-inline">V > E</span>；审题时须严格区分欧姆压降 <span class="math-inline">IR</span>（<span class="math-inline">V</span>）、功率 <span class="math-inline">RI<sup>2</sup></span>（<span class="math-inline">W</span>）与耗能 <span class="math-inline">RI<sup>2</sup>Δ t</span>（<span class="math-inline">J</span>）。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 5 题　</strong>分别指出 Zn | Zn²⁺、Ag | AgCl | Cl⁻、Pt | Fe³⁺,Fe²⁺ 属于本课哪一类可逆电极。若将 Zn 片直接插入 CuCl₂ 溶液，为何不能照搬第一类电极平衡公式计算其开路电势？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>依次属于第一类、第二类、第三类可逆电极。将 Zn 直接插入 CuCl₂ 溶液时，Zn 氧化溶解与 Cu²⁺ 还原析铜会在同一锌表面同时发生，属于不可逆竞争反应；即使外电路净电流为零，测得的也只是混合电势而非单一电对的平衡电势。</p></div></details><div class="quiz-card"><p><strong>第 6 题　</strong>已知某可逆电池平衡电动势 E = 1.10 V，通电流 I = 0.20 A 时内阻 R = 0.50 Ω，两极极化幅值分别为 0.05 V 和 0.03 V（设正反向极化幅值相同）。求放电输出端电压、反向电解外加电压以及恒流工作 60 s 的欧姆热耗能。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>欧姆降 IR = 0.20 × 0.50 = 0.10 V，总电压损失 = 0.05 + 0.03 + 0.10 = 0.18 V。放电端电压 V = 1.10 − 0.18 = 0.92 V；反向电解电压 V = 1.10 + 0.18 = 1.28 V。欧姆功率 P = RI² = 0.50 × 0.20² = 0.020 W，60 s 欧姆耗能 = 0.020 × 60 = 1.20 J。</p></div></details>
+
+<div class="sec-footer"><button data-check="s3" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="4">下一节 →</button></div>
+</section><section class="panel" id="s4">
+<h2>§1-4　电化学体系内的电荷传输</h2>
+<p class="subtitle">课件 p.10–14（S37–55）｜吃透法拉第定律、迁移率与 Nernst–Einstein 关系、摩尔电导率与迁移数、Nernst–Planck 方程及电解池/原电池稳态浓度分布。</p>
+<h3>01　载流子四分类、法拉第定律与非法拉第过程（S37–42）</h3>
+<p>电化学体系中四类导电载流子（S37）：<strong>电子</strong>（金属）、<strong>离子</strong>（电解质溶液、熔盐）、<strong>电子与空穴</strong>（半导体）、<strong>晶格空位或带电缺陷</strong>（固态电解质）。电极界面氧化还原实现电子导电与离子导电的转换。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从每摩尔电子电量（法拉第常数 <span class="math-inline">F = N<sub>A</sub> e<sub>0</sub> ≈ 96485 C·mol<sup>-1</sup></span>）出发，建立通入电量 <span class="math-inline">Q</span> 与电极反应进度 <span class="math-inline">ξ</span>、产物析出质量 <span class="math-inline">m</span> 之间的定量关系。</div>
+<p>① 反应按配平化学计量进行进度 <span class="math-inline">ξ mol</span> 时，共转移 <span class="math-inline">zξ mol</span> 电子。总电量与目标有效电量为：</p>
+<div class="formula">Q<sub>总</sub> = ∫ I dt　 (恒流时  Q<sub>总</sub> = It)　　 Q<sub>有效</sub> = zFξ</div>
+<p>② 若某产物计量系数为 <span class="math-inline">1</span>、摩尔质量为 <span class="math-inline">M</span>，则析出质量 <span class="math-inline">m = Mξ</span>；同时定义电流效率：</p>
+<div class="formula">ξ = <span class="frac"><span>Q<sub>有效</sub></span><span>zF</span></span>　　 m = <span class="frac"><span>M Q<sub>有效</sub></span><span>zF</span></span>　　 电流效率 = <span class="frac"><span>Q<sub>有效</sub></span><span>Q<sub>总</sub></span></span> × 100%</div>
+<p>③ 同一物质析出质量正比于 <span class="math-inline">Q<sub>有效</sub></span>；同一有效电量下，不同物质析出质量之比等于各自的 <span class="math-inline">M/z</span> 之比（若产物计量系数为 <span class="math-inline">ν</span>，则物质的量须乘 <span class="math-inline">ν</span>）。该计量定律在任何温度和压力下均严格成立。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 法拉第定律严格只对应目标法拉第反应的有效电量，套用前须扣除双电层充电电流和副反应消耗的电量。</div>
+<ul><li><strong>法拉第过程 vs 非法拉第过程</strong>（S40）：有电荷跨界面发生氧化还原反应并遵循法拉第定律的称为<strong>法拉第过程</strong>；界面仅发生双电层充放电、电极面积或吸附改变而无净氧化还原的称为<strong>非法拉第过程</strong>。S40 另指出“有反应无外电流”的<strong>自放电</strong>（局部阴阳极反应在内部构成法拉第电流回路，但外测电流为零）。</li><li><strong>电流正负号惯例</strong>（S42）：IUPAC 惯例取阳极电流为正，美国电分析/Bard 惯例取阴极电流为正——读极化曲线与伏安图前必须先看坐标轴标注。</li></ul>
+<h3>02　离子迁移率与 Nernst–Einstein 方程（S43–46）</h3>
+<p>本节沿用课件符号：<span class="math-inline">E</span> 为电场强度，<span class="math-inline">ϕ</span> 为溶液局部静电势（电极电势仍记 <span class="math-inline">φ</span>）；通量 <span class="math-inline">J<sub>i</sub></span> 常用 <span class="math-inline">mol·cm<sup>-2</sup>·s<sup>-1</sup></span>，扩散系数 <span class="math-inline">D<sub>i</sub></span> 用 <span class="math-inline">cm<sup>2</sup>·s<sup>-1</sup></span>，迁移率（淌度）<span class="math-inline">u<sub>i</sub></span> 用 <span class="math-inline">cm<sup>2</sup>·V<sup>-1</sup>·s<sup>-1</sup></span>；长度取 <span class="math-inline">cm</span> 时浓度须用 <span class="math-inline">mol·cm<sup>-3</sup></span>。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 由均匀电场中的受力平衡导出离子迁移率 <span class="math-inline">u<sub>i</sub></span>，再借助同一 Stokes 摩擦系数导出联系扩散系数 <span class="math-inline">D<sub>i</sub></span> 与迁移率 <span class="math-inline">u<sub>i</sub></span> 的 Nernst–Einstein 方程（按 S46 采用带符号 <span class="math-inline">u<sub>i</sub></span>）。</div>
+<p>① 球形溶剂化离子在低雷诺数连续黏性介质（黏度 <span class="math-inline">η</span>，水动力半径 <span class="math-inline">r</span>）中达匀速漂移 <span class="math-inline">v<sub>max</sub></span> 时，电场力 <span class="math-inline">z<sub>i</sub> e<sub>0</sub> E</span> 与 Stokes 阻力 <span class="math-inline">6πη r v<sub>max</sub></span> 平衡：</p>
+<div class="formula">z<sub>i</sub> e<sub>0</sub> E - 6πη r v<sub>max</sub> = 0 　 ⇒ 　 v<sub>max</sub> = <span class="frac"><span>z<sub>i</sub> e<sub>0</sub> E</span><span>6πη r</span></span> 　 ⇒ 　 u<sub>i</sub> = <span class="frac"><span>v<sub>max</sub></span><span>E</span></span> = <span class="frac"><span>z<sub>i</sub> e<sub>0</sub></span><span>6πη r</span></span></div>
+<p>② 对理想稀溶液，单粒子化学势含 <span class="math-inline">kTln c<sub>i</sub></span>，其负梯度给出扩散驱动力 <span class="math-inline">-<span class="frac"><span>kT</span><span>c<sub>i</sub></span></span><span class="frac"><span>∂ c<sub>i</sub></span><span>∂ x</span></span></span>。除以同一摩擦系数 <span class="math-inline">6πη r</span> 得到扩散漂移速度，再乘浓度 <span class="math-inline">c<sub>i</sub></span> 得通量：</p>
+<div class="formula">J<sub>i</sub> = -<span class="frac"><span>kT</span><span>6πη r</span></span><span class="frac"><span>∂ c<sub>i</sub></span><span>∂ x</span></span> = -D<sub>i</sub><span class="frac"><span>∂ c<sub>i</sub></span><span>∂ x</span></span></div>
+<p>③ 对照 Fick 第一定律得 <span class="math-inline">D<sub>i</sub> = <span class="frac"><span>kT</span><span>6πη r</span></span></span>。由第①步代入 <span class="math-inline"><span class="frac"><span>1</span><span>6πη r</span></span> = <span class="frac"><span>u<sub>i</sub></span><span>z<sub>i</sub> e<sub>0</sub></span></span></span>，分子分母同乘阿伏伽德罗常数 <span class="math-inline">N<sub>A</sub></span>（利用 <span class="math-inline">N<sub>A</sub> k = R</span>、<span class="math-inline">N<sub>A</sub> e<sub>0</sub> = F</span>）：</p>
+<div class="formula">D<sub>i</sub> = <span class="frac"><span>kT</span><span>z<sub>i</sub> e<sub>0</sub></span></span>u<sub>i</sub> = <span class="frac"><span>RT</span><span>z<sub>i</sub> F</span></span>u<sub>i</sub>　　 (Nernst–Einstein 方程)</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 采用带符号迁移率 <span class="math-inline">u<sub>i</sub></span> 时，<span class="math-inline">u<sub>i</sub></span> 与 <span class="math-inline">z<sub>i</sub></span> 同号，从而保证 <span class="math-inline">D<sub>i</sub> > 0</span>；若题中取迁移率绝对值 <span class="math-inline">|u<sub>i</sub>|</span>，分母须同步写为 <span class="math-inline">|z<sub>i</sub>|F</span>。</div>
+<h3>03　摩尔电导率、迁移数与 Kohlrausch 平方根律（S47–50）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 在均匀溶液纯电迁移条件下，从截面积 <span class="math-inline">A</span> 上的各离子电流出发，导出离子摩尔电导率 <span class="math-inline">Λ<sub>i</sub></span>、溶液摩尔电导率 <span class="math-inline">Λ<sub>m</sub></span> 与迁移数 <span class="math-inline">t<sub>i</sub></span>。</div>
+<p>① 时间 <span class="math-inline">dt</span> 内穿过截面 <span class="math-inline">A</span> 的离子物质的量为 <span class="math-inline">c<sub>i</sub> A v<sub>i</sub> dt</span>，乘以 <span class="math-inline">z<sub>i</sub> F</span> 并除以 <span class="math-inline">dt</span>，代入 <span class="math-inline">v<sub>i</sub> = u<sub>i</sub> E</span>：</p>
+<div class="formula">I<sub>i</sub> = z<sub>i</sub> F c<sub>i</sub> A u<sub>i</sub> E　　 Λ<sub>i</sub> = <span class="frac"><span>I<sub>i</sub></span><span>c<sub>i</sub> A E</span></span> = z<sub>i</sub> F u<sub>i</sub> = |z<sub>i</sub>| F |u<sub>i</sub>|</div>
+<p>② 长度为 <span class="math-inline">l</span> 的均匀溶液电导 <span class="math-inline">G = <span class="frac"><span>I</span><span>El</span></span> = <span class="frac"><span>1</span><span>R</span></span></span>，电导率 <span class="math-inline">κ = <span class="frac"><span>Gl</span><span>A</span></span> = <span class="frac"><span>I</span><span>EA</span></span></span>。设每摩尔电解质完全电离产生 <span class="math-inline">x</span> 摩尔阳离子与 <span class="math-inline">y</span> 摩尔阴离子（<span class="math-inline">c<sub>+</sub> = xc, c<sub>-</sub> = yc</span>）：</p>
+<div class="formula">κ = Σ c<sub>i</sub> Λ<sub>i</sub> = c(xΛ<sub>+</sub> + yΛ<sub>-</sub>)　　 Λ<sub>m</sub> = <span class="frac"><span>κ</span><span>c</span></span> = xΛ<sub>+</sub> + yΛ<sub>-</sub></div>
+<p>③ 将第 <span class="math-inline">i</span> 种离子电流除以总电流并约去 <span class="math-inline">FAE</span>（S50 中 <span class="math-inline">u<sub>i</sub></span> 取绝对值大小，下式显式写绝对值）：</p>
+<div class="formula">t<sub>i</sub> = <span class="frac"><span>I<sub>i</sub></span><span>Σ I<sub>j</sub></span></span> = <span class="frac"><span>|z<sub>i</sub>| |u<sub>i</sub>| c<sub>i</sub></span><span>Σ |z<sub>j</sub>| |u<sub>j</sub>| c<sub>j</sub></span></span>　　 Σ t<sub>i</sub> = 1</div>
+<p>④ 对单一 <span class="math-inline">1:1</span> 型电解质，阴阳离子浓度相同且 <span class="math-inline">|z<sub>+</sub>|=|z<sub>-</sub>|=1</span>，故 <span class="math-inline">t<sub>+</sub> = <span class="frac"><span>Λ<sub>+</sub></span><span>Λ<sub>+</sub> + Λ<sub>-</sub></span></span></span>。代入 S49 无限稀释数据（<span class="math-inline">S·cm<sup>2</sup>·mol<sup>-1</sup></span>）：<span class="math-inline">KCl</span> 的 <span class="math-inline">Λ<sub>m</sub><sup>∞</sup> = 73.5 + 76.4 = 149.9</span>，<span class="math-inline">t<sub>K<sup>+</sup></sub> = <span class="frac"><span>73.5</span><span>149.9</span></span> ≈ 0.4903</span>，<span class="math-inline">t<sub>Cl<sup>-</sup></sub> ≈ 0.5097</span>。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 阴离子带负电且向相反方向运动，其构成的约定电流与阳离子同向叠加；迁移数衡量的是电流份额而非粒子数份额。</div>
+<div class="table-wrap"><table>
+<tr><th>水中离子</th><th><span class="math-inline">H<sup>+</sup></span></th><th><span class="math-inline">OH<sup>-</sup></span></th><th><span class="math-inline">Li<sup>+</sup></span></th><th><span class="math-inline">Na<sup>+</sup></span></th><th><span class="math-inline">K<sup>+</sup></span></th><th><span class="math-inline">Cl<sup>-</sup></span></th></tr>
+<tr><td>极限摩尔电导率 <span class="math-inline">Λ<sub>i</sub><sup>∞</sup></span> (<span class="math-inline">S·cm<sup>2</sup>·mol<sup>-1</sup></span>)</td><td><span class="math-inline">349.6</span></td><td><span class="math-inline">199.1</span></td><td><span class="math-inline">38.7</span></td><td><span class="math-inline">50.1</span></td><td><span class="math-inline">73.5</span></td><td><span class="math-inline">76.4</span></td></tr>
+</table></div>
+<ul><li><strong>规律解读</strong>：<span class="math-inline">H<sup>+</sup></span> 与 <span class="math-inline">OH<sup>-</sup></span> 借氢键网络质子跃迁传导，极限摩尔电导率远大于其他离子；碱金属离子因水合半径 <span class="math-inline">Li<sup>+</sup> > Na<sup>+</sup> > K<sup>+</sup></span>，故迁移速率与 <span class="math-inline">Λ<sub>i</sub><sup>∞</sup></span> 满足 <span class="math-inline">Li<sup>+</sup> < Na<sup>+</sup> < K<sup>+</sup></span>。</li><li><strong>Kohlrausch 平方根律与 Debye–Hückel–Onsager 方程</strong>（S48）：</li></ul>
+<div class="formula">Λ<sub>m</sub><sup>∞</sup> = xΛ<sub>+</sub><sup>∞</sup> + yΛ<sub>-</sub><sup>∞</sup>　　 Λ<sub>m</sub> = Λ<sub>m</sub><sup>∞</sup> - b√c = Λ<sub>m</sub><sup>∞</sup> - (p + qΛ<sub>m</sub><sup>∞</sup>)√c</div>
+<p>强电解质稀溶液中以 <span class="math-inline">√c</span> 作横轴得直线，截距为 <span class="math-inline">Λ<sub>m</sub><sup>∞</sup></span>，斜率为 <span class="math-inline">-b</span>；弱电解质因稀释伴随解离度剧增，不可直线外推。工程换算注意单位：当 <span class="math-inline">κ</span> 为 <span class="math-inline">S·cm<sup>-1</sup></span>、<span class="math-inline">c</span> 为 <span class="math-inline">mol·L<sup>-1</sup></span> 时，<span class="math-inline">Λ<sub>m</sub> = 1000κ/c</span>。</p>
+<h3>04　Nernst–Planck 方程（S51）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将电迁移、扩散、对流三种传质机制叠加，分别写出总物质通量 <span class="math-inline">T</span> 与总电流密度 <span class="math-inline">j</span> 的一维 Nernst–Planck 方程。</div>
+<p>① 电场强度 <span class="math-inline">E = -<span class="frac"><span>∂ϕ</span><span>∂ x</span></span></span>，电迁移速度为 <span class="math-inline">u<sub>i</sub> E = -u<sub>i</sub><span class="frac"><span>∂ϕ</span><span>∂ x</span></span></span>，对流速度为 <span class="math-inline">v<sub>x</sub></span>，叠加 Fick 扩散通量得单离子通量与总物质流 <span class="math-inline">T</span>：</p>
+<div class="formula">J<sub>i</sub> = -u<sub>i</sub> C<sub>i</sub><span class="frac"><span>∂ϕ</span><span>∂ x</span></span> - D<sub>i</sub><span class="frac"><span>∂ C<sub>i</sub></span><span>∂ x</span></span> + v<sub>x</sub> C<sub>i</sub>　　 T = Σ J<sub>i</sub></div>
+<p>② 将各离子通量乘以带符号摩尔电荷 <span class="math-inline">z<sub>i</sub> F</span> 后求和即得总电流密度 <span class="math-inline">j</span>：</p>
+<div class="formula">j = FΣ z<sub>i</sub> J<sub>i</sub> = -F<span class="frac"><span>∂ϕ</span><span>∂ x</span></span>Σ z<sub>i</sub> u<sub>i</sub> C<sub>i</sub> - FΣ z<sub>i</sub> D<sub>i</sub><span class="frac"><span>∂ C<sub>i</sub></span><span>∂ x</span></span> + F v<sub>x</sub>Σ z<sub>i</sub> C<sub>i</sub></div>
+<p>③ 在溶液体相电中性条件 <span class="math-inline">Σ z<sub>i</sub> C<sub>i</sub> ≈ 0</span> 下，对流项不直接产生净电流，但对流会压缩扩散层厚度、改变电极表面浓度分布；加入过量惰性支持电解质后，支持电解质承担绝大部分电迁移电流，从而大幅抑制目标活性离子的迁移贡献。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 求总物质通量直接对 <span class="math-inline">J<sub>i</sub></span> 求和，求电流密度必须先乘 <span class="math-inline">z<sub>i</sub> F</span> 再求和；体相电中性使对流净电流近似为零。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S51 上行总物质流 <span class="math-inline">T</span> 的扩散项误乘了符号因子 <span class="math-inline">z<sub>i</sub>/|z<sub>i</sub>|</span>；按 S43 的 Fick 第一定律，各离子扩散通量仅由各自浓度梯度决定，应直接相加 <span class="math-inline">-Σ D<sub>i</sub><span class="frac"><span>∂ C<sub>i</sub></span><span>∂ x</span></span></span>。下行电流密度表达式沿用课件带符号 <span class="math-inline">u<sub>i</sub></span> 记法。</div>
+<h3>05　<span class="math-inline">Ag | AgNO<sub>3</sub> | Ag</span> 电解池的稳态线性浓度分布（S52–53）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 取阳极位于 <span class="math-inline">x=0</span>、阴极位于 <span class="math-inline">x=L</span>，在一维、恒电流 <span class="math-inline">I</span>、无对流、体相局部电中性且 <span class="math-inline">D<sub>+</sub>, D<sub>-</sub></span> 为常数的稳态模型下，导出盐浓度分布 <span class="math-inline">C(x)/C<sup>*</sup></span> 与极限电流 <span class="math-inline">I<sub>lim</sub></span>。</div>
+<p>① 阳极 <span class="math-inline">Ag → Ag<sup>+</sup> + e<sup>-</sup></span>，阴极 <span class="math-inline">Ag<sup>+</sup> + e<sup>-</sup> → Ag</span>。体相局部电中性要求 <span class="math-inline">C<sub>+</sub> = C<sub>-</sub> = C</span>，记 <span class="math-inline">C' = dC/dx</span>。稳态且无体相反应使通量沿 <span class="math-inline">x</span> 恒定；<span class="math-inline">NO<sub>3</sub><sup>-</sup></span> 不在两块银电极上反应，故界面及全液层处处满足 <span class="math-inline">J<sub>-</sub> = 0</span>。代入 Nernst–Einstein 关系（<span class="math-inline">NO<sub>3</sub><sup>-</sup></span> 迁移项取负号）：</p>
+<div class="formula">J<sub>-</sub> = -D<sub>-</sub> C' - <span class="frac"><span>D<sub>-</sub> F</span><span>RT</span></span> C E = 0 　 ⇒ 　 <span class="frac"><span>F</span><span>RT</span></span> C E = -C'</div>
+<p>② 将上式代入 <span class="math-inline">Ag<sup>+</sup></span> 通量式（令 <span class="math-inline">D = D<sub>+</sub></span>），得 <span class="math-inline">Ag<sup>+</sup></span> 的迁移通量恰好等于扩散通量，总电流全部由 <span class="math-inline">Ag<sup>+</sup></span> 承担：</p>
+<div class="formula">J<sub>+</sub> = -D C' + <span class="frac"><span>DF</span><span>RT</span></span> C E = -2D C'　　 I = FA(J<sub>+</sub> - J<sub>-</sub>) = -2DFAC'</div>
+<p>③ 解出斜率 <span class="math-inline">C' = -<span class="frac"><span>I</span><span>2DFA</span></span></span>，积分得 <span class="math-inline">C(x) = B - <span class="frac"><span>Ix</span><span>2DFA</span></span></span>。电解前后池内总盐量守恒，平均浓度仍为初始浓度 <span class="math-inline">C<sup>*</sup></span>：</p>
+<div class="formula"><span class="frac"><span>1</span><span>L</span></span>∫<sub>0</sub><sup>L</sup> C(x) dx = B - <span class="frac"><span>IL</span><span>4DFA</span></span> = C<sup>*</sup> 　 ⇒ 　 B = C<sup>*</sup> + <span class="frac"><span>IL</span><span>4DFA</span></span></div>
+<p>代回 <span class="math-inline">C(x)</span> 并除以 <span class="math-inline">C<sup>*</sup></span> 即得课件 S53 稳态线性分布公式：</p>
+<div class="formula"><span class="frac"><span>C<sub>+</sub></span><span>C<sup>*</sup></span></span> = <span class="frac"><span>C<sub>-</sub></span><span>C<sup>*</sup></span></span> = 1 + <span class="frac"><span>I</span><span>2DFAC<sup>*</sup></span></span>(<span class="frac"><span>L</span><span>2</span></span> - x)</div>
+<p>④ 令阴极表面（<span class="math-inline">x = L</span>）浓度降为零，得该模型极限电流 <span class="math-inline">I<sub>lim</sub> = <span class="frac"><span>4DFAC<sup>*</sup></span><span>L</span></span></span>；超过该值时稳态模型预言负浓度，原假设失效。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 稳态下 <span class="math-inline">Ag<sup>+</sup></span> 的扩散与迁移同向叠加向右，而 <span class="math-inline">NO<sub>3</sub><sup>-</sup></span> 向右扩散与向左迁移精确抵消，净通量为零但体内仍存在非零电场。</div>
+<h3>06　锌铜原电池内离子迁移与 S55 课堂思考题（S54–55）</h3>
+<p>按 S54 多孔膜原电池模型，开路平衡且忽略液接扩散时，电场主要局限于界面双电层，体相近无电场。闭路放电后，左侧生成 <span class="math-inline">Zn<sup>2+</sup></span>、右侧消耗 <span class="math-inline">Cu<sup>2+</sup></span>、<span class="math-inline">SO<sub>4</sub><sup>2-</sup></span> 向左迁移；建立反向浓度梯度后，<span class="math-inline">SO<sub>4</sub><sup>2-</sup></span> 可达扩散与迁移平衡而净通量趋零，同时保留指向阴极的体相电场持续驱动阳离子向右迁移。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 依据总反应 <span class="math-inline">Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu</span> 与元素/电荷守恒，解答 S55 两道思考题（设锌片足量、忽略副反应及盐桥外源离子）。</div>
+<p>① 设初始左室含 <span class="math-inline">a mol ZnSO<sub>4</sub></span>、右室含 <span class="math-inline">b mol CuSO<sub>4</sub></span>。反应进度为 <span class="math-inline">ξ mol</span> 时，体系中 <span class="math-inline">Zn<sup>2+</sup></span> 为 <span class="math-inline">(a+ξ) mol</span>，<span class="math-inline">Cu<sup>2+</sup></span> 为 <span class="math-inline">(b-ξ) mol</span>，<span class="math-inline">SO<sub>4</sub><sup>2-</sup></span> 始终为 <span class="math-inline">(a+b) mol</span>，正负总电荷严格守恒。</p>
+<p>② 按化学计量完全放电时 <span class="math-inline">ξ ≈ b</span>，溶液中溶质几乎全部转化为 <span class="math-inline">ZnSO<sub>4</sub></span>，总量约 <span class="math-inline">(a+b) mol</span>（严格热力学平衡时仍残余极微量 <span class="math-inline">Cu<sup>2+</sup></span>；两室各自浓度分布还取决于体积、膜扩散速率等因素，仅靠总反应无法单独确定）。</p>
+<p>③ 若放电前只交换两块金属电极（将 <span class="math-inline">Zn</span> 放入 <span class="math-inline">CuSO<sub>4</sub></span>、将 <span class="math-inline">Cu</span> 放入 <span class="math-inline">ZnSO<sub>4</sub></span>）：锌片浸入 <span class="math-inline">CuSO<sub>4</sub></span> 溶液后，<span class="math-inline">Zn</span> 氧化与 <span class="math-inline">Cu<sup>2+</sup></span> 还原直接在锌片表面发生自发置换析铜；铜片浸入 <span class="math-inline">ZnSO<sub>4</sub></span> 溶液中不能自发置换出 <span class="math-inline">Zn<sup>2+</sup></span>（若存在溶氧、酸或外加电源，须另行考虑竞争反应）。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 电池完全放电后的总溶质由化学计量与守恒决定；交换电极后锌片表面直接发生置换析铜，绝不可将“调换金属片”等同于外接电源充电。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 7 题　</strong>以 0.500 A 恒定电流电解 CuSO₄ 溶液 1930 s，测得阴极析铜的电流效率为 80.0%（取 F = 96485 C·mol⁻¹）。求析出 Cu 的物质的量，并解释 Ag | AgNO₃ | Ag 电解池稳态下 NO₃⁻ 净通量为零的原因。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>总电量 Q_总 = 0.500 × 1930 = 965 C，有效电量 Q_有效 = 965 × 80.0% = 772 C。由 Cu²⁺ + 2e⁻ → Cu 知 z = 2，故 n(Cu) = 772 / (2 × 96485) ≈ 4.001 × 10⁻³ mol。AgNO₃ 电解池中银电极既不消耗也不生成 NO₃⁻，稳态边界条件使 NO₃⁻ 通量处处为零，此时 NO₃⁻ 向阴极方向的扩散通量与向阳极方向的电迁移通量大小相等、方向相反。</p></div></details><div class="quiz-card"><p><strong>第 8 题　</strong>S55 思考题变式：某丹尼尔电池初始含 0.10 mol ZnSO₄ 与 0.20 mol CuSO₄，Zn 片足量。按化学计量完全放电后溶液总溶质是什么、物质的量为多少？若放电前直接交换两块金属片，最先在哪个电极上观察到析铜？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>完全放电时反应进度 ξ ≈ 0.20 mol，Cu²⁺ 几乎耗尽，Zn²⁺ 增至 0.10 + 0.20 = 0.30 mol，SO₄²⁻ 保持 0.30 mol，故溶液总溶质主要为 0.30 mol ZnSO₄。若直接交换金属片，锌片浸入 CuSO₄ 溶液后会立刻在锌片表面发生自发置换反应 Zn + Cu²⁺ → Zn²⁺ + Cu，因此最先在锌片表面见到析铜。</p></div></details>
+<h3>Python 独立验算摘要</h3>
+<div class="table-wrap"><table>
+<tr><th>节次</th><th>核验内容</th><th>实测结果</th></tr>
+<tr><td>§1-1</td><td>全钒液流电池标准电压</td><td>E = 1.00 − (−0.26) = 1.26 V（修正 PPT S6 配反笔误）</td></tr>
+<tr><td>§1-2</td><td>参比电极标尺换算（Ag/AgCl 0.197 V、SCE 0.242 V）</td><td>+0.300 V vs. Ag/AgCl = +0.497 V vs. SHE = +0.255 V vs. SCE；−0.100 V vs. SCE = +0.142 V vs. SHE = −0.055 V vs. Ag/AgCl</td></tr>
+<tr><td>§1-3</td><td>极化与欧姆耗能算例（E=1.10 V, δ=0.05/0.03 V, I=0.20 A, R=0.50 Ω, 60 s）</td><td>IR = 0.10 V；V_放电 = 0.92 V，V_电解 = 1.28 V；P = 0.020 W，W = 1.20 J</td></tr>
+<tr><td>§1-4</td><td>无限稀释摩尔电导率与迁移数（KCl / HCl）</td><td>KCl：Λ_m^∞ = 149.9 S·cm²·mol⁻¹，t_+ = 0.4903，t_- = 0.5097；HCl：Λ_m^∞ = 426.0，t_+ = 0.8207，t_- = 0.1793</td></tr>
+<tr><td>§1-4</td><td>法拉第定律算例（0.500 A, 1930 s, 80.0%, z=2）</td><td>Q_总 = 965 C，Q_有效 = 772 C，n(Cu) = 4.001 × 10⁻³ mol</td></tr>
+</table></div>
+<p class="subtitle">依据｜老师正立扫描课件《第1章_电化学体系——电化学池.pdf》（p.1–14，S1–56），符号与推导严格对齐课件。</p>
+<div class="sec-footer"><button data-check="s4" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="1">回到第一节</button></div>
+</section>
+</main>
+<script>
+const KEY='echem_ch1_prog_v1', seek=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+let state={},dark=false,expanded=false,usable=true;
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};dark=localStorage.getItem('echem_theme')==='dark'}catch(e){usable=false}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){usable=false}}
+function sync(){
+  let n=0;
+  list('[data-check]').forEach((b,i)=>{
+    let done=!!state[b.dataset.check];n+=Number(done);
+    b.setAttribute('aria-pressed',String(done));
+    b.textContent=done?'✓ 已吃透 · 取消打卡':'我已吃透';
+    list('.tab-btn')[i].classList.toggle('done-tab',done);
+  });
+  seek('.pill').textContent=(usable?'学习进度 ':'临时进度 ')+n+' / 4 节';
+}
+function show(p){
+  list('.panel').forEach(b=>b.classList.toggle('active',b.id==='s'+p));
+  list('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  seek('.tab-btn.active').scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+list('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+list('[data-check]').forEach(b=>b.onclick=()=>{const k=b.dataset.check;state[k]=!state[k];store(KEY,JSON.stringify(state));sync()});
+seek('#all').onclick=()=>{expanded=!expanded;list('details').forEach(b=>b.open=expanded);seek('#all').textContent=expanded?'收起全部答案':'展开全部答案'};
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';seek('#theme').textContent=dark?'日间模式':'夜间模式'}
+seek('#theme').onclick=()=>{dark=!dark;store('echem_theme',dark?'dark':'light');theme()};
+theme();sync();show('1');
+</script>
+</body>
+</html>

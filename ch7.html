@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第七章　电化学交流阻抗检测 · 零基础步进式精讲讲义</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef4ff;
+    --text: #1e293b; --muted: #64748b; --primary: #2563eb; --primary-bg: #dbeafe;
+    --accent: #7c3aed; --success: #059669; --success-bg: #ecfdf5;
+    --warn: #d97706; --warn-bg: #fffbeb; --danger: #dc2626; --danger-bg: #fef2f2;
+    --border: #e2e8f0; --shadow: 0 4px 16px rgba(15,23,42,.06); --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #25334a;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --primary-bg: #1e3a8a;
+    --accent: #a78bfa; --success: #34d399; --success-bg: #064e3b;
+    --warn: #fbbf24; --warn-bg: #451a03; --danger: #f87171; --danger-bg: #450a0a;
+    --border: #334155; --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
+    font-weight: 700; padding: 5px 11px; border-radius: 8px; font-size: 12.5px;
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 700; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--primary);
+  }
+  button, .nav-home {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; transition: all .15s;
+  }
+  button:hover, .nav-home:hover { border-color: var(--primary); color: var(--primary); }
+  nav.tabs {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 22px; display: flex; gap: 7px; overflow-x: auto; position: sticky; top: 58px; z-index: 90;
+  }
+  .tab-btn {
+    white-space: nowrap; border-radius: 999px; padding: 6px 13px; font-size: 13px;
+    background: transparent; border: 1px solid transparent;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.done-tab::after { content: " ✓"; color: var(--success); font-weight: 800; }
+  .tab-btn.active.done-tab::after { color: #a7f3d0; }
+  main { max-width: 980px; margin: 22px auto 60px; padding: 0 18px; }
+  .panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow);
+  }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 21px; margin-bottom: 8px; color: var(--primary); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  h3 { font-size: 16.5px; margin: 24px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+  h3.sub-h2 { font-size: 18px; border-left-color: var(--accent); color: var(--primary); margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 8px; color: var(--accent); }
+  p { margin-bottom: 11px; font-size: 15px; }
+  ul, ol { margin: 6px 0 14px 24px; font-size: 14.8px; }
+  li { margin-bottom: 6px; }
+  .sub-li { margin: 4px 0 4px 12px; font-size: 14.4px; }
+  hr.sec-hr { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+  .box {
+    border-radius: 10px; padding: 14px 17px; margin: 14px 0; font-size: 14.5px;
+    border: 1px solid var(--border);
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box-intuition { background: var(--surface-2); border-left: 4px solid var(--primary); }
+  .box-book { background: var(--success-bg); border-left: 4px solid var(--success); }
+  .box-red { background: var(--danger-bg); border-left: 4px solid var(--danger); }
+  .box-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .box-title { font-weight: 800; margin-bottom: 6px; display: block; font-size: 14.3px; }
+  .formula {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 13px 18px; margin: 12px 0; overflow-x: auto;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 16.5px; line-height: 2.05;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em; padding: 0 1px;
+  }
+  .math-rm, .math-fn { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; }
+  .math-text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 0.88em; font-style: normal; }
+  .math-boxed {
+    display: inline-block; border: 1.8px solid var(--primary); background: var(--primary-bg);
+    padding: 2px 9px; border-radius: 6px; margin: 2px 3px; font-weight: 600;
+  }
+  .math-aligned { display: flex; flex-direction: column; gap: 4px; }
+  .math-line { padding: 1px 0; }
+  table.math-array { width: auto; border: none; margin: 2px 0; background: transparent; }
+  table.math-array td { border: none; padding: 2px 14px 2px 0; background: transparent; }
+  .math-cases { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; }
+  .cases-brace { font-size: 2.2em; line-height: 1; font-weight: 300; }
+  .cases-body { display: inline-flex; flex-direction: column; gap: 3px; text-align: left; }
+  .case-row { display: flex; gap: 14px; }
+  .case-cond { color: var(--muted); font-size: 0.92em; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.18; font-size: 0.92em;
+  }
+  .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 5px 2px; }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .binom { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .binom-col { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 0.86em; padding: 0 2px; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-sym { font-size: 1.05em; margin-right: 1px; }
+  .sqrt-body { border-top: 1.2px solid currentColor; padding: 0 3px; }
+  .math-overbar { border-top: 1.2px solid currentColor; padding-top: 1px; }
+  .math-hat { position: relative; display: inline-block; }
+  .math-hat::before { content: "^"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.8em; }
+  .math-tilde { position: relative; display: inline-block; }
+  .math-tilde::before { content: "~"; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.85em; }
+  .underbrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 4px; }
+  .ub-main { border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+  .ub-lbl { font-size: 0.74em; color: var(--accent); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; padding-top: 2px; }
+  .xarrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1.05; }
+  .xr-top, .xr-bot { font-size: 0.75em; }
+  .xr-line { font-size: 1.15em; }
+  .overset-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px; }
+  .os-top, .os-bot { font-size: 0.72em; }
+  .hl { background: var(--primary-bg); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  .quiz-header { margin-top: 26px; padding-top: 14px; border-top: 2px dashed var(--border); }
+  .quiz-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; margin: 10px 0 6px;
+  }
+  .quiz-card p:last-child { margin-bottom: 0; }
+  details {
+    margin: 8px 0 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; font-size: 14.3px;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--primary); user-select: none; }
+  .details-body { margin-top: 8px; }
+  .details-body p:last-child { margin-bottom: 0; }
+  pre.code-block {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 15px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 12px 0;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 0.92em;
+    background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+  }
+  pre.code-block code { background: transparent; padding: 0; }
+  .sec-footer {
+    margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .check-label {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700;
+    font-size: 14px; color: var(--success);
+  }
+  .check-label input { width: 18px; height: 18px; accent-color: var(--success); }
+  .next-btn { background: var(--primary); color: #fff; border-color: var(--primary); padding: 8px 16px; }
+  .next-btn:hover { opacity: .9; color: #fff; }
+  .svg-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin: 14px 0; text-align: center;
+  }
+  .svg-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) {
+    header, nav.tabs { padding-left: 12px; padding-right: 12px; }
+    .panel { padding: 16px; }
+  }
+
+.top{position:sticky;top:0;z-index:20}
+header,nav.tabs{position:static}
+progress{width:100%;height:5px;display:block;border:0;accent-color:var(--primary)}
+progress::-webkit-progress-bar{background:var(--border)}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--primary),var(--accent))}
+.formula{font-family:"Cambria Math","Microsoft Yahei",serif;overflow-wrap:anywhere;font-size:17px}
+sub,sup{line-height:0;font-size:.75em}
+.tbl{overflow:auto}table{min-width:500px}
+summary{cursor:pointer} .sec-footer button[aria-pressed=true]{background:var(--success-bg);color:var(--success)}
+svg{max-width:100%;font:16px sans-serif}
+@media(max-width:640px){header{gap:5px;padding:6px 10px}.brand h1{font-size:14px}.badge{display:none}.controls{gap:3px}.controls>*{font-size:11px;padding:4px 7px}main{margin:10px auto;padding:0 7px}.formula{font-size:16px;padding:10px}.panel{padding:14px}}
+@media print{.top,.sec-footer{display:none}.panel{display:block;border:0;box-shadow:none;break-before:page}.panel:first-child{break-before:auto}main{padding:0;margin:0}.formula,.box,tr,details{break-inside:avoid}body{background:white;color:black}}
+
+.fig-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; margin: 16px 0; text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px;
+  background: #ffffff; padding: 6px; border: 1px solid var(--border);
+}
+.fig-box figcaption {
+  font-size: 13px; color: var(--muted); margin-top: 8px;
+}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+  <div class="brand">
+    <span class="badge">第 7 章 · 电化学交流阻抗检测</span>
+    <h1>电化学交流阻抗检测 · 零基础精讲讲义</h1>
+  </div>
+  <div class="controls">
+    <a class="nav-home" href="index.html">← 返回总目录</a>
+    <span class="pill">学习进度 0 / 3 节</span>
+    <button id="all">展开全部答案</button>
+    <button id="theme">夜间模式</button>
+  </div>
+</header>
+<progress max="3" value="0" aria-label="学习进度"></progress>
+<nav class="tabs"><button class="tab-btn active" data-page="1">§7-1　电极体系的电学性质</button>
+<button class="tab-btn" data-page="2">§7-2　交流电基本性质与电路</button>
+<button class="tab-btn" data-page="3">§7-3　Randles 理论与作业实战</button></nav>
+</div>
+<main>
+<section class="panel active" id="s1">
+<h2>§7-1　电极体系的电学性质（界面等效电路拓扑与 EIS 定义）</h2>
+<p class="subtitle">PDF p.1–2 · S1–8｜从电流分支与步骤串行出发建立界面等效电路结构，明确 EIS 的频域分辨思想。</p>
+<h3>01　电极/溶液界面的电学元件映射逻辑</h3>
+<p>以 Belousov–Zhabotinsky（B–Z）化学振荡体系导入（S2）：复杂非线性化学系统对外部周期性扰动具有特征频率响应，电化学界面同样包含响应时间尺度相差悬殊的多个子过程，可在频域中用线性等效电路加以表征。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从电极/溶液界面的电流通路与反应先后顺序出发，确定溶液电阻 <span class="math-inline">R<sub>Ω</sub></span>、双电层电容 <span class="math-inline">C<sub>d</sub></span>、电荷传递电阻 <span class="math-inline">R<sub>ct</sub></span> 与扩散 Warburg 阻抗 <span class="math-inline">Z<sub>w</sub></span> 之间的串并联拓扑关系。</div>
+<p>① <strong>界面双电层电容 <span class="math-inline">C<sub>d</sub></span> 与电化学反应（法拉第支路 <span class="math-inline">Z<sub>f</sub></span>）并联</strong>：施加电势扰动时，流向界面的总电流在界面处分为两条独立支路——不伴随跨界面电子转移的双电层充放电电流 <span class="math-inline">i<sub>c</sub></span>，以及伴随氧化还原反应的法拉第电流 <span class="math-inline">i<sub>f</sub></span>。两支路承受同一界面电势差，且总电流 <span class="math-inline">i = i<sub>c</sub> + i<sub>f</sub></span>，按电路定义必为<strong>并联</strong>。</p>
+<p>② <strong>液相扩散（<span class="math-inline">Z<sub>w</sub></span>）与界面电荷传递（<span class="math-inline">R<sub>ct</sub></span>）串联</strong>：在法拉第支路内部，电活性物种必须先通过液相扩散到达电极表面，随后在界面发生电子转移，两个步骤首尾相连、承载同一法拉第电流 <span class="math-inline">i<sub>f</sub></span>，总法拉第过电位等于电化学极化与浓差极化之和，故为<strong>串联</strong>（<span class="math-inline">Z<sub>f</sub> = R<sub>ct</sub> + Z<sub>w</sub></span>）。</p>
+<p>③ <strong>本体溶液电阻 <span class="math-inline">R<sub>Ω</sub></span> 与界面整体串联</strong>：由对电极经电解质流向工作电极界面的全部总电流（包括 <span class="math-inline">i<sub>c</sub></span> 与 <span class="math-inline">i<sub>f</sub></span>）均须先穿过体相溶液，产生欧姆压降 <span class="math-inline">i R<sub>Ω</sub></span>，故 <span class="math-inline">R<sub>Ω</sub></span> 串联在并联界面网络的外侧，由此构成经典 <strong>Randles 简化等效电路</strong>：<span class="math-inline">R<sub>Ω</sub> + [C<sub>d</sub> ∥ (R<sub>ct</sub> + Z<sub>w</sub>)]</span>。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 并联看“总电流分流”（<span class="math-inline">i = i<sub>c</sub> + i<sub>f</sub> ⇒ C<sub>d</sub> ∥ Z<sub>f</sub></span>），串联看“同电流顺次压降”（<span class="math-inline">R<sub>ct</sub></span> 串 <span class="math-inline">Z<sub>w</sub></span>，外侧再串 <span class="math-inline">R<sub>Ω</sub></span>）。</div>
+<h3>02　电化学交流阻抗谱（EIS）的定义、研究思路与优势</h3>
+<p><strong>电化学交流阻抗谱（EIS）定义</strong>：向处于平衡态或稳态的电化学池施加小振幅正弦交流电势（或电流）扰动，在宽频率范围（通常 <span class="math-inline">10<sup>-2</sup><span class="math-text">–</span>10<sup>5</sup><span class="math-text">Hz</span></span>）内测定稳态交流响应并计算复阻抗 <span class="math-inline">Z(ω)</span>，从而解析界面结构、电荷传递动力学与液相传质参数的方法。</p>
+<ul><li><strong>核心研究思路</strong>：真实电化学体系 <span class="math-inline"> → </span> 测量宽频复阻抗谱 <span class="math-inline">Z(ω)</span> <span class="math-inline"> → </span> 结合物理机理建立等效电路模型 <span class="math-inline"> → </span> 参数拟合提取 <span class="math-inline">R<sub>Ω</sub>, R<sub>ct</sub>, C<sub>d</sub>, σ</span>（进而换算 <span class="math-inline">i<sub>0</sub>, k<sub>0</sub>, D</span>）。</li><li><strong>核心优势与应用</strong>：① 小振幅扰动几乎不改变电极表面状态，适合原位无损检测；② 宽频域可按响应快慢把界面电荷传递（高频）与液相扩散（低频）清晰分离；③ 适用于锂离子电池、燃料电池、腐蚀与高阻有机涂层评价、生物传感与电催化界面研究。</li></ul>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 1 题　</strong>在 Randles 等效电路中，为什么双电层电容 <span class="math-inline">C<sub>d</sub></span> 与法拉第阻抗 <span class="math-inline">Z<sub>f</sub></span> 是并联关系，而电荷传递电阻 <span class="math-inline">R<sub>ct</sub></span> 与 Warburg 阻抗 <span class="math-inline">Z<sub>w</sub></span> 是串联关系、溶液电阻 <span class="math-inline">R<sub>Ω</sub></span> 又与界面整体串联？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>① 施加电位扰动时，双电层充放电电流 <span class="math-inline">i<sub>c</sub></span> 与跨界面氧化还原法拉第电流 <span class="math-inline">i<sub>f</sub></span> 承受同一界面电位差且总电流 <span class="math-inline">i = i<sub>c</sub> + i<sub>f</sub></span>，故 <span class="math-inline">C<sub>d</sub></span> 与 <span class="math-inline">Z<sub>f</sub></span> 并联；② 法拉第支路中物种须先扩散到表面再发生电子转移，承载同一 <span class="math-inline">i<sub>f</sub></span> 且总极化为两步压降之和，故 <span class="math-inline">R<sub>ct</sub></span> 与 <span class="math-inline">Z<sub>w</sub></span> 串联；③ 全部总电流均须穿过本体溶液才到达界面，故 <span class="math-inline">R<sub>Ω</sub></span> 与整个界面并联模块串联。</p></div></details><div class="quiz-card"><p><strong>第 2 题　</strong>与线性扫描伏安法（LSV）相比，电化学交流阻抗谱（EIS）在研究高阻涂层或慢速腐蚀电极界面时具有哪两项核心优势？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>① <strong>准平衡近无损</strong>：EIS 仅施加极小幅值（<span class="math-inline">&lt;5	ext–10<span class="math-text">mV</span></span>）正弦扰动，不会像 LSV 大幅极化那样破坏电极表面膜层或诱发不可逆副反应；② <strong>多时间尺度频域分离</strong>：一次宽频扫描即可按频率响应快慢同时把溶液欧姆电阻 <span class="math-inline">R<sub>Ω</sub></span>、高阻膜电容/界面 <span class="math-inline">C<sub>d</sub></span>、电荷传递电阻 <span class="math-inline">R<sub>ct</sub></span> 与低频扩散过程 <span class="math-inline">Z<sub>w</sub></span> 分离提取。</p></div></details>
+
+<div class="sec-footer"><button data-check="s1" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="2">下一节 →</button></div>
+</section><section class="panel" id="s2">
+<h2>§7-2　交流电基本性质、串并混联推导（含 Slide 15）与谱图读法</h2>
+<p class="subtitle">PDF p.3–6 · S9–22｜熟练掌握 R/C/L 复阻抗运算、RC 并联半圆与 Slide 15 混联推导，牢记等效电路非唯一性原则。</p>
+<h3>01　正弦交流信号、复阻抗约定与基本线性元件</h3>
+<p>施加正弦交流电势 <span class="math-inline">E = E<sub>m</sub>sin(ω t)</span>，在线性稳态下测得同频交流电流 <span class="math-inline">i = i<sub>m</sub>sin(ω t + θ)</span>，其中角频率 <span class="math-inline">ω = 2π f</span>，相角为 <strong><span class="math-inline">θ</span></strong>，虚数单位 <span class="math-inline">j = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">-1</span></span></span>。复阻抗写作：</p>
+<div class="formula">Z = Z' + j Z'', 　　 |Z| = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">(Z')<sup>2</sup> + (Z'')<sup>2</sup></span></span>, 　　 tanθ = <span class="frac"><span>|Z''|</span><span>Z'</span></span></div>
+<div class="box box-red"><strong>【课件校读】</strong> 按电工学复数约定，电容性阻抗虚部为负值（如 RC 串联 <span class="math-inline">Z = R - j<span class="frac"><span>1</span><span>ω C</span></span></span> 中 <span class="math-inline">Z'' = -<span class="frac"><span>1</span><span>ω C</span></span> &lt; 0</span>）；老师 PPT 在实虚分写公式及 Nyquist 图中，常将容性虚部取正幅值直接记作 <span class="math-inline">Z''</span> 或 <span class="math-inline">Z<sub>im</sub></span>（并备注“负号代表相位，这里只考虑大小”），使容抗半圆画在第一象限纵轴向上方向。下文严格标注 <span class="math-inline">Z<sub>im</sub> = -Z'' &gt; 0</span>，防止代值出错。</div>
+<div class="table-wrap"><table>
+<tr><th>线性元件</th><th>时域电压–电流关系</th><th>复阻抗 <span class="math-inline">Z</span></th><th>相位关系与高低频行为</th></tr>
+<tr><td>电阻 <span class="math-inline">R</span></td><td><span class="math-inline">E = R i</span></td><td><span class="math-inline">Z<sub>R</sub> = R</span></td><td>电流与电压同相（<span class="math-inline">θ = 0°</span>），与频率无关</td></tr>
+<tr><td>电容 <span class="math-inline">C</span></td><td><span class="math-inline">i = C<span class="frac"><span>dE</span><span>dt</span></span></span></td><td><span class="math-inline">Z<sub>C</sub> = <span class="frac"><span>1</span><span>jω C</span></span> = -j<span class="frac"><span>1</span><span>ω C</span></span></span></td><td>电流超前电压 <span class="math-inline">90°</span>；<strong>高频短路</strong>（<span class="math-inline">|Z<sub>C</sub>| → 0</span>）、<strong>低频开路</strong>（<span class="math-inline">|Z<sub>C</sub>| → ∞</span>）</td></tr>
+<tr><td>电感 <span class="math-inline">L</span></td><td><span class="math-inline">E = L<span class="frac"><span>di</span><span>dt</span></span></span></td><td><span class="math-inline">Z<sub>L</sub> = jω L</span></td><td>电流滞后电压 <span class="math-inline">90°</span>；高频开路、低频短路</td></tr>
+</table></div>
+<h3>02　RC 串联与 RC 并联电路的 Nyquist 轨迹推导</h3>
+<ol><li><strong>RC 串联</strong>：<span class="math-inline">Z = R - j<span class="frac"><span>1</span><span>ω C</span></span></span>，即 <span class="math-inline">Z' = R</span>、<span class="math-inline">Z<sub>im</sub> = <span class="frac"><span>1</span><span>ω C</span></span></span>，<span class="math-inline">tanθ = <span class="frac"><span>1</span><span>Rω C</span></span></span>。Nyquist 图为垂直于实轴的直线 <span class="math-inline">Z' = R</span>（高频趋于 <span class="math-inline">(R,0)</span>，低频垂直向上趋于 <span class="math-inline">+∞</span>）。</li></ol>
+<ol><li><strong>RC 并联</strong>：</li></ol>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 求电阻 <span class="math-inline">R</span> 与电容 <span class="math-inline">C</span> 并联电路的总复阻抗 <span class="math-inline">Z</span>，并消去频率 <span class="math-inline">ω</span> 严格证明其 Nyquist 轨迹为半圆。</div>
+<p>① 并联导纳相加：<span class="math-inline"><span class="frac"><span>1</span><span>Z</span></span> = <span class="frac"><span>1</span><span>R</span></span> + jω C = <span class="frac"><span>1 + jω R C</span><span>R</span></span></span>，取倒数并乘分母共轭 <span class="math-inline">(1 - jω R C)</span> 有理化：</p>
+<div class="formula">Z = <span class="frac"><span>R</span><span>1 + jω R C</span></span> = <span class="frac"><span>R</span><span>1 + (ω R C)<sup>2</sup></span></span> - j<span class="frac"><span>ω R<sup>2</sup> C</span><span>1 + (ω R C)<sup>2</sup></span></span></div>
+<p>② 记实部 <span class="math-inline">Z' = <span class="frac"><span>R</span><span>1 + (ω R C)<sup>2</sup></span></span></span>、虚部幅值 <span class="math-inline">Z<sub>im</sub> = <span class="frac"><span>ω R<sup>2</sup> C</span><span>1 + (ω R C)<sup>2</sup></span></span></span>，易见 <span class="math-inline">tanθ = <span class="frac"><span>Z<sub>im</sub></span><span>Z'</span></span> = ω R C</span>。将 <span class="math-inline">ω R C = Z<sub>im</sub>/Z'</span> 回代 <span class="math-inline">Z'</span> 的表达式：</p>
+<div class="formula">Z'[1 + (<span class="frac"><span>Z<sub>im</sub></span><span>Z'</span></span>)<sup>2</sup>] = R ⇒ (Z')<sup>2</sup> - R Z' + Z<sub>im</sub><sup>2</sup> = 0 ⇒ (Z' - <span class="frac"><span>R</span><span>2</span></span>)<sup>2</sup> + Z<sub>im</sub><sup>2</sup> = (<span class="frac"><span>R</span><span>2</span></span>)<sup>2</sup></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> RC 并联 Nyquist 图是圆心在 <span class="math-inline">(R/2, 0)</span>、<strong>直径为 <span class="math-inline">R</span>、半径为 <span class="math-inline">R/2</span></strong> 的第一象限半圆：高频 <span class="math-inline">ω → ∞</span> 落于 <span class="math-inline">(0,0)</span>，低频 <span class="math-inline">ω → 0</span> 落于 <span class="math-inline">(R,0)</span>，半圆最高点满足 <span class="math-inline">ω<sup>*</sup> = 1/(RC)</span>（此时 <span class="math-inline">Z' = Z<sub>im</sub> = R/2</span>）。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT Slide 16 将 RC 并联半圆的半径误标为 <span class="math-inline">R</span>；由圆方程 <span class="math-inline">(Z' - R/2)<sup>2</sup> + Z<sub>im</sub><sup>2</sup> = (R/2)<sup>2</sup></span> 可知，实轴跨度（<strong>直径</strong>）才是 <span class="math-inline">R</span>，<strong>半径应为 <span class="math-inline">R/2</span></strong>。</div>
+<h3>03　Slide 15 随堂混联练习完整演算：<span class="math-inline">(R<sub>1</sub><span class="math-text">串</span>C<sub>1</sub>) ∥ C<sub>2</sub></span></h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 推导 <span class="math-inline">(R<sub>1</sub><span class="math-text">串</span>C<sub>1</sub>)</span> 支路与电容 <span class="math-inline">C<sub>2</sub></span> 并联电路的总阻抗实部 <span class="math-inline">Z'</span>、虚部幅值 <span class="math-inline">Z<sub>im</sub></span>，并分析高频与低频极限以准确绘制 Nyquist 曲线。</div>
+<p>① 先写出两条并联支路的导纳：支路 1 阻抗 <span class="math-inline">Z<sub>1</sub> = R<sub>1</sub> + <span class="frac"><span>1</span><span>jω C<sub>1</sub></span></span> = <span class="frac"><span>1 + jω R<sub>1</sub> C<sub>1</sub></span><span>jω C<sub>1</sub></span></span></span>，导纳 <span class="math-inline">Y<sub>1</sub> = <span class="frac"><span>jω C<sub>1</sub></span><span>1 + jω R<sub>1</sub> C<sub>1</sub></span></span></span>；支路 2 导纳 <span class="math-inline">Y<sub>2</sub> = jω C<sub>2</sub></span>。</p>
+<p>② 总导纳通分相加：</p>
+<div class="formula">Y = Y<sub>1</sub> + Y<sub>2</sub> = <span class="frac"><span>jω C<sub>1</sub> + jω C<sub>2</sub>(1 + jω R<sub>1</sub> C<sub>1</sub>)</span><span>1 + jω R<sub>1</sub> C<sub>1</sub></span></span> = <span class="frac"><span>jω[(C<sub>1</sub> + C<sub>2</sub>) + jω R<sub>1</sub> C<sub>1</sub> C<sub>2</sub>]</span><span>1 + jω R<sub>1</sub> C<sub>1</sub></span></span></div>
+<p>③ 取倒数求总阻抗 <span class="math-inline">Z = 1/Y</span>，分子分母同乘复共轭 <span class="math-inline">[(C<sub>1</sub>+C<sub>2</sub>) - jω R<sub>1</sub> C<sub>1</sub> C<sub>2</sub>]</span> 并利用 <span class="math-inline">1/j = -j</span>：</p>
+<ul><li>分子乘积展开：<span class="math-inline">(1 + jω R<sub>1</sub> C<sub>1</sub>)[(C<sub>1</sub>+C<sub>2</sub>) - jω R<sub>1</sub> C<sub>1</sub> C<sub>2</sub>] = [(C<sub>1</sub> + C<sub>2</sub>) + ω<sup>2</sup> R<sub>1</sub><sup>2</sup> C<sub>1</sub><sup>2</sup> C<sub>2</sub>] + jω R<sub>1</sub> C<sub>1</sub><sup>2</sup></span>（注意虚部 <span class="math-inline">ω R<sub>1</sub> C<sub>1</sub>(C<sub>1</sub>+C<sub>2</sub>) - ω R<sub>1</sub> C<sub>1</sub> C<sub>2</sub> = ω R<sub>1</sub> C<sub>1</sub><sup>2</sup></span> 完美消去 <span class="math-inline">C<sub>2</sub></span> 项）。</li><li>乘以 <span class="math-inline">-j / &#123;ω[(C<sub>1</sub>+C<sub>2</sub>)<sup>2</sup> + (ω R<sub>1</sub> C<sub>1</sub> C<sub>2</sub>)<sup>2</sup>]&#125;</span> 即分离出精确的实部与容性虚部幅值：</li></ul>
+<div class="formula">Z' = <span class="frac"><span>R<sub>1</sub> C<sub>1</sub><sup>2</sup></span><span>(C<sub>1</sub> + C<sub>2</sub>)<sup>2</sup> + (ω R<sub>1</sub> C<sub>1</sub> C<sub>2</sub>)<sup>2</sup></span></span>, 　　 Z<sub>im</sub> = -Z'' = <span class="frac"><span>(C<sub>1</sub> + C<sub>2</sub>) + ω<sup>2</sup> R<sub>1</sub><sup>2</sup> C<sub>1</sub><sup>2</sup> C<sub>2</sub></span><span>ω[(C<sub>1</sub> + C<sub>2</sub>)<sup>2</sup> + (ω R<sub>1</sub> C<sub>1</sub> C<sub>2</sub>)<sup>2</sup>]</span></span></div>
+<p>④ <strong>高低频极限与 Nyquist 画图要点</strong>：</p>
+<ul><li><strong>高频极限（<span class="math-inline">ω → ∞</span>）</strong>：<span class="math-inline">Z' → 0</span>，<span class="math-inline">Z<sub>im</sub> ~ <span class="frac"><span>1</span><span>ω C<sub>2</sub></span></span> → 0</span>，曲线从原点 <span class="math-inline">(0,0)</span> 出发（此时支路 1 受 <span class="math-inline">R<sub>1</sub></span> 限流，高频电流主要经 <span class="math-inline">C<sub>2</sub></span> 短路）；</li><li><strong>低频极限（<span class="math-inline">ω → 0</span>）</strong>：实部收敛至有限常数 <span class="math-inline">Z'<sub>ω → 0</sub> = R<sub>1</sub>(<span class="frac"><span>C<sub>1</sub></span><span>C<sub>1</sub> + C<sub>2</sub></span></span>)<sup>2</sup></span>，虚部幅值 <span class="math-inline">Z<sub>im</sub> ~ <span class="frac"><span>1</span><span>ω(C<sub>1</sub> + C<sub>2</sub>)</span></span> → +∞</span>（此时 <span class="math-inline">R<sub>1</sub></span> 相比极大容抗可忽略，两电容等效并联为总电容 <span class="math-inline">C<sub>1</sub> + C<sub>2</sub></span>）；</li><li><strong>图形特征</strong>：在 Nyquist 平面内从高频原点 <span class="math-inline">(0,0)</span> 向上向右平滑弯曲，随后实部单调逼近垂直渐近线 <span class="math-inline">Z' = R<sub>1</sub>(<span class="frac"><span>C<sub>1</sub></span><span>C<sub>1</sub> + C<sub>2</sub></span></span>)<sup>2</sup></span> 并竖直向上延伸（若外侧再串联 <span class="math-inline">R<sub>Ω</sub></span> 则整条曲线右移 <span class="math-inline">R<sub>Ω</sub></span>）。</li></ul>
+<div class="box box-book"><strong>【一句话核心结论】</strong> <span class="math-inline">(R<sub>1</sub><span class="math-text">串</span>C<sub>1</sub>) ∥ C<sub>2</sub></span> 混联电路没有封闭直流通道，因此低频不落回实轴，而是趋近竖直渐近线 <span class="math-inline">Z' = R<sub>1</sub>[C<sub>1</sub>/(C<sub>1</sub>+C<sub>2</sub>)]<sup>2</sup></span>；其低频等效电容为 <span class="math-inline">C<sub>1</sub>+C<sub>2</sub></span>。</div>
+<h3>04　Nyquist 图 vs Bode 图与等效电路非唯一性原则</h3>
+<div class="table-wrap"><table>
+<tr><th>谱图类型</th><th>坐标轴定义</th><th>核心优势</th><th>主要局限</th></tr>
+<tr><td>Nyquist 图（复平面图）</td><td>横轴 <span class="math-inline">Z'</span>，纵轴 <span class="math-inline">-Z''</span>（PPT 常标 <span class="math-inline">Z''</span> 或 <span class="math-inline">Z<sub>im</sub></span>）</td><td>高频截距 <span class="math-inline">R<sub>Ω</sub></span>、半圆直径 <span class="math-inline">R<sub>ct</sub></span>、低频 <span class="math-inline">45°</span> Warburg 直线几何特征一目了然</td><td><strong>隐去频率信息</strong>（必须另标特征点频率）；高频小阻抗圆弧易被低频大阻抗压缩</td></tr>
+<tr><td>Bode 图（波特图）</td><td>横轴 <span class="math-inline">lg f</span>（或 <span class="math-inline">lgω</span>），双纵轴 <span class="math-inline">lg|Z|</span> 与相角 <span class="math-inline">θ</span></td><td><strong>完整保留全部频率信息</strong>，宽频带高低频段同等清晰，易识别多时间常数</td><td>无法像 Nyquist 图那样直观读取半圆直径</td></tr>
+</table></div>
+<ul><li><strong>等效电路非唯一性原则（S19–22 必考概念）</strong>：不同结构的电路拓扑在特定参数组合下可以给出<strong>数学上完全一致的阻抗频响</strong>。因此，无论采用商业拟合软件还是自编程序解析 EIS 数据，绝不能仅追求数学拟合误差最小，必须以<strong>电化学物理机制</strong>作为构建与筛选等效电路的唯一依据。</li></ul>
+<div class="box box-warn"><strong>【选读提示】</strong> 实际多孔或粗糙固体电极的 Nyquist 半圆常出现压扁（常相位角元件 CPE），某些含中间体吸附体系还会出现第四象限感抗弧；但<strong>本课程 PPT 正文未展开 CPE、感抗弧及弛豫时间常数 <span class="math-inline">τ</span> 的定量公式</strong>，闭卷复习请紧扣理想 Randles 电路与纯电容模型。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 3 题　</strong>某电极体系等效为 <span class="math-inline">R<sub>Ω</sub></span> 串联 <span class="math-inline">(R<sub>ct</sub> ∥ C<sub>d</sub>)</span>，测得 Nyquist 图为标准第一象限半圆：高频左截距 <span class="math-inline">12 Ω</span>，低频右截距 <span class="math-inline">92 Ω</span>，半圆顶点对应频率 <span class="math-inline">f<sup>*</sup> = 100<span class="math-text">Hz</span></span>。求 <span class="math-inline">R<sub>Ω</sub></span>、<span class="math-inline">R<sub>ct</sub></span> 与双电层电容 <span class="math-inline">C<sub>d</sub></span>。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>高频左截距即溶液电阻 <span class="math-inline">R<sub>Ω</sub> = 12 Ω</span>；半圆直径为电荷传递电阻 <span class="math-inline">R<sub>ct</sub> = 92 - 12 = 80 Ω</span>。半圆最高点满足 <span class="math-inline">ω<sup>*</sup> R<sub>ct</sub> C<sub>d</sub> = 1</span>，其中 <span class="math-inline">ω<sup>*</sup> = 2π f<sup>*</sup> = 628.32<span class="math-text">rad/s</span></span>，故 <span class="math-inline">C<sub>d</sub> = 1 / (628.32 × 80) = 1.989 × 10<sup>-5</sup><span class="math-text">F</span> = 19.89 μ<span class="math-text">F</span></span>。</p></div></details><div class="quiz-card"><p><strong>第 4 题（Slide 15 数值核验）　</strong>在 <span class="math-inline">(R<sub>1</sub><span class="math-text">串</span>C<sub>1</sub>) ∥ C<sub>2</sub></span> 混联电路中，已知 <span class="math-inline">R<sub>1</sub> = 100 Ω</span>，<span class="math-inline">C<sub>1</sub> = 10 μ<span class="math-text">F</span></span>，<span class="math-inline">C<sub>2</sub> = 10 μ<span class="math-text">F</span></span>。求：(1) 低频极限下 Nyquist 图垂直渐近线的实部位置 <span class="math-inline">Z'<sub>ω → 0</sub></span> 与等效总电容；(2) <span class="math-inline">f = 100<span class="math-text">Hz</span></span> 时的复阻抗实部 <span class="math-inline">Z'</span> 与虚部幅值 <span class="math-inline">Z<sub>im</sub></span>。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>① 低频渐近线实部 <span class="math-inline">Z'<sub>ω → 0</sub> = R<sub>1</sub>[C<sub>1</sub>/(C<sub>1</sub>+C<sub>2</sub>)]<sup>2</sup> = 100 × (10/20)<sup>2</sup> = 25.0 Ω</span>，低频等效总电容 <span class="math-inline">C<sub>1</sub> + C<sub>2</sub> = 20 μ<span class="math-text">F</span></span>。② <span class="math-inline">f = 100<span class="math-text">Hz</span></span> 时 <span class="math-inline">ω = 200π = 628.32<span class="math-text">rad/s</span></span>，代入精确公式（或复导纳倒数）得 <span class="math-inline">Z' = 22.75 Ω</span>，<span class="math-inline">Z<sub>im</sub> = 86.73 Ω</span>（即 <span class="math-inline">Z = 22.75 - j 86.73 Ω</span>）。</p></div></details>
+
+<div class="sec-footer"><button data-check="s2" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="3">下一节 →</button></div>
+</section><section class="panel" id="s3">
+<h2>§7-3　EIS 基础理论、Randles 总阻抗、Slide 45 算例与 Slide [49] 课后作业</h2>
+<p class="subtitle">PDF p.6–13 · S23–53｜吃透 EIS 三前提、Warburg 系数 σ 推导、高低频极限与作业两套反算对比（近似法 vs 精确 Randles 反演）。</p>
+<h3>01　EIS 测量的三个基本前提（S23 必背）</h3>
+<ol><li><strong>因果性（Causality）</strong>：体系输出的交流响应完全由施加的外部正弦扰动引起，不受外界噪声或体系自发扰动影响；</li><li><strong>稳定性（Stability）</strong>：整个宽频扫描测试期间电极体系状态不随时间漂移，撤去扰动后恢复原态；</li><li><strong>线性（Linearity）</strong>：响应与扰动呈严格线性正比（不产生高次谐波）。因 Butler–Volmer 方程是指数非线性的，必须采用极小扰动幅值：<strong>过电位 <span class="math-inline">η &lt; 5<span class="math-text">mV</span></span>（交流峰-峰值 <span class="math-inline">Δφ &lt; 10<span class="math-text">mV</span></span>）</strong>。</li></ol>
+<h3>02　法拉第阻抗 <span class="math-inline">Z<sub>f</sub></span>、浓度波与 Warburg 阻抗 <span class="math-inline">Z<sub>w</sub></span> 完整推导</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 对可逆体系 <span class="math-inline">O + n e<sup>-</sup> ⇌ R</span> 施加小幅正弦法拉第电流 <span class="math-inline">i = i<sub>m</sub>sin(ω t)</span>，将微极化过电位与半无限交流扩散解联立，推导法拉第阻抗 <span class="math-inline">Z<sub>f</sub> = R<sub>f</sub> - j<span class="frac"><span>1</span><span>ω C<sub>f</sub></span></span></span> 及 Warburg 系数 <span class="math-inline">σ</span>。</div>
+<p>① <strong>线性化过电位时间导数</strong>：在小扰动下把过电位 <span class="math-inline">η(i, C<sub>O</sub>, C<sub>R</sub>)</span> 在平衡态一阶展开，对时间求导：</p>
+<div class="formula"><span class="frac"><span>dη</span><span>dt</span></span> = (<span class="frac"><span>∂η</span><span>∂ i</span></span>)<span class="frac"><span>di</span><span>dt</span></span> + (<span class="frac"><span>∂η</span><span>∂ C<sub>O</sub></span></span>)<span class="frac"><span>dC<sub>O</sub>(0,t)</span><span>dt</span></span> + (<span class="frac"><span>∂η</span><span>∂ C<sub>R</sub></span></span>)<span class="frac"><span>dC<sub>R</sub>(0,t)</span><span>dt</span></span> = R<sub>ct</sub><span class="frac"><span>di</span><span>dt</span></span> + β<sub>O</sub><span class="frac"><span>dC<sub>O</sub>(0,t)</span><span>dt</span></span> + β<sub>R</sub><span class="frac"><span>dC<sub>R</sub>(0,t)</span><span>dt</span></span></div>
+<p>其中微极化电荷传递电阻及由 Nernst 方程求偏导得到的浓度系数（S27–30）为：</p>
+<div class="formula">R<sub>ct</sub> = <span class="frac"><span>RT</span><span>n F i<sub>0</sub></span></span>, 　　 β<sub>O</sub> = <span class="frac"><span>RT</span><span>n F C<sub>O</sub><sup>*</sup></span></span>, 　　 β<sub>R</sub> = -<span class="frac"><span>RT</span><span>n F C<sub>R</sub><sup>*</sup></span></span></div>
+<p>② <strong>正弦通量下的交流扩散解（浓度波）</strong>：以 <span class="math-inline">D<sub>O</sub>(∂ C<sub>O</sub>/∂ x)<sub>x=0</sub> = <span class="frac"><span>i<sub>m</sub>sin(ω t)</span><span>n F A</span></span></span> 与 <span class="math-inline">C<sub>O</sub>(∞,t) = C<sub>O</sub><sup>*</sup></span> 求解 Fick 第二定律 <span class="math-inline">∂<sub>t</sub> C<sub>O</sub> = D<sub>O</sub> ∂<sub>x</sub><sup>2</sup> C<sub>O</sub></span>，稳态周期解呈指数阻尼行波：</p>
+<div class="formula">C<sub>O</sub>(x,t) = C<sub>O</sub><sup>*</sup> - <span class="frac"><span>i<sub>m</sub></span><span>n F A&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt;ω&lt;/span&gt;&lt;/span&gt;</span></span> e<sup>-x<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω/(2D<sub>O</sub>)</span></span></sup>sin(ω t - x<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body"><span class="frac"><span>ω</span><span>2D<sub>O</sub></span></span></span></span> - <span class="frac"><span>π</span><span>4</span></span>)</div>
+<p>由此可见浓度波向溶液内部按<strong>特征衰减深度 <span class="math-inline">λ<sub>D</sub> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">2 D<sub>O</sub>/ω</span></span></span></strong>（S41）迅速衰减：频率 <span class="math-inline">ω</span> 越高，<span class="math-inline">λ<sub>D</sub></span> 越薄，仅电极表面极薄一层参与振荡，扩散影响随之减小。在表面 <span class="math-inline">x=0</span> 处，浓度振荡滞后电流 <span class="math-inline">45°</span>：</p>
+<div class="formula">C<sub>O</sub>(0,t) = C<sub>O</sub><sup>*</sup> - <span class="frac"><span>i<sub>m</sub></span><span>n F A&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt;ω&lt;/span&gt;&lt;/span&gt;</span></span>sin(ω t - <span class="frac"><span>π</span><span>4</span></span>), 　　 C<sub>R</sub>(0,t) = C<sub>R</sub><sup>*</sup> + <span class="frac"><span>i<sub>m</sub></span><span>n F A&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;R&lt;/sub&gt;ω&lt;/span&gt;&lt;/span&gt;</span></span>sin(ω t - <span class="frac"><span>π</span><span>4</span></span>)</div>
+<p>③ <strong>对表面浓度求导并合并系数</strong>：利用 <span class="math-inline">cos(ω t - π/4) = <span class="frac"><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;2&lt;/span&gt;&lt;/span&gt;</span><span>2</span></span>(cosω t + sinω t)</span> 得 <span class="math-inline"><span class="frac"><span>dC<sub>O</sub>(0,t)</span><span>dt</span></span> = -<span class="frac"><span>i<sub>m</sub>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;ω&lt;/span&gt;&lt;/span&gt;</span><span>n F A&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;2 D&lt;sub&gt;O&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;</span></span>(cosω t + sinω t)</span>，<span class="math-inline">R</span> 项符号相反。按阻抗正阻约定（阴极还原电流为正时 <span class="math-inline">η &lt; 0</span>，阻抗定义对应 <span class="math-inline">-<span class="frac"><span>dη</span><span>dt</span></span></span> 与 <span class="math-inline">i</span> 的同向关系），将其与等效串联法拉第网络 <span class="math-inline">Z<sub>f</sub> = R<sub>f</sub> - j<span class="frac"><span>1</span><span>ω C<sub>f</sub></span></span></span> 的关系式 <span class="math-inline"><span class="frac"><span>dE<sub>f</sub></span><span>dt</span></span> = R<sub>f</sub> i<sub>m</sub>ωcos(ω t) + <span class="frac"><span>i<sub>m</sub></span><span>C<sub>f</sub></span></span>sin(ω t)</span> 逐项比对 <span class="math-inline">cos(ω t)</span> 与 <span class="math-inline">sin(ω t)</span> 系数：</p>
+<div class="formula">R<sub>f</sub> = R<sub>ct</sub> + <span class="frac"><span>σ</span><span>ω<sup>1/2</sup></span></span>, 　　 <span class="frac"><span>1</span><span>ω C<sub>f</sub></span></span> = <span class="frac"><span>σ</span><span>ω<sup>1/2</sup></span></span> (C<sub>f</sub> = <span class="frac"><span>1</span><span>σω<sup>1/2</sup></span></span>)</div>
+<p>其中 <strong>Warburg 系数 <span class="math-inline">σ</span></strong>（单位 <span class="math-inline">Ω·<span class="math-text">s</span><sup>-1/2</sup></span>）与 <strong>Warburg 阻抗 <span class="math-inline">Z<sub>w</sub></span></strong> 为：</p>
+<div class="formula">σ = <span class="frac"><span>RT</span><span>n<sup>2</sup> F<sup>2</sup> A&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;2&lt;/span&gt;&lt;/span&gt;</span></span>(<span class="frac"><span>1</span><span>C<sub>O</sub><sup>*</sup> D<sub>O</sub><sup>1/2</sup></span></span> + <span class="frac"><span>1</span><span>C<sub>R</sub><sup>*</sup> D<sub>R</sub><sup>1/2</sup></span></span>), 　　 Z<sub>w</sub> = <span class="frac"><span>σ</span><span>ω<sup>1/2</sup></span></span> - j<span class="frac"><span>σ</span><span>ω<sup>1/2</sup></span></span>, 　　 |Z<sub>w</sub>| = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body"><span class="frac"><span>2</span><span>ω</span></span></span></span> σ</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> Warburg 阻抗实部与容性虚部幅值永远相等（恒定 <span class="math-inline">45°</span> 相位角）；以 <span class="math-inline">R<sub>f</sub></span> 和 <span class="math-inline">1/(ω C<sub>f</sub>)</span> 对 <span class="math-inline">ω<sup>-1/2</sup></span> 作图得两条斜率均为 <span class="math-inline">σ</span> 的平行直线，<span class="math-inline">R<sub>f</sub></span> 直线纵截距直接给出 <span class="math-inline">R<sub>ct</sub></span>（进而求 <span class="math-inline">i<sub>0</sub>, k<sub>0</sub></span>），斜率 <span class="math-inline">σ</span> 反求扩散系数 <span class="math-inline">D</span>。</div>
+<h3>03　Randles 总阻抗与高低频极限（S42–48）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将双电层电容 <span class="math-inline">C<sub>d</sub></span> 并联到法拉第支路 <span class="math-inline">Z<sub>f</sub> = R<sub>ct</sub> + Z<sub>w</sub></span>，外侧再串联溶液电阻 <span class="math-inline">R<sub>Ω</sub></span>，推导 Randles 总阻抗精确表达式及其高频/低频极限图形。</div>
+<p>① 记 <span class="math-inline">p = R<sub>ct</sub> + σω<sup>-1/2</sup></span>、<span class="math-inline">a = σω<sup>-1/2</sup></span>，则 <span class="math-inline">Z<sub>f</sub> = p - ja</span>。并联部分总导纳 <span class="math-inline">Y<sub>p</sub> = <span class="frac"><span>1</span><span>p - ja</span></span> + jω C<sub>d</sub> = <span class="frac"><span>(1 + ω C<sub>d</sub> a) + jω C<sub>d</sub> p</span><span>p - ja</span></span></span>，取倒数有理化并加上 <span class="math-inline">R<sub>Ω</sub></span>，得 Slide 44 精确总阻抗公式（<span class="math-inline">Z<sub>im</sub> = -Z'' &gt; 0</span>）：</p>
+<div class="formula">Z<sub>re</sub> = R<sub>Ω</sub> + <span class="frac"><span>R<sub>ct</sub> + σω<sup>-1/2</sup></span><span>(1 + ω<sup>1/2</sup>σ C<sub>d</sub>)<sup>2</sup> + ω<sup>2</sup> C<sub>d</sub><sup>2</sup>(R<sub>ct</sub> + σω<sup>-1/2</sup>)<sup>2</sup></span></span></div>
+<div class="formula">Z<sub>im</sub> = <span class="frac"><span>ω C<sub>d</sub>(R<sub>ct</sub> + σω<sup>-1/2</sup>)<sup>2</sup> + σω<sup>-1/2</sup> + σ<sup>2</sup> C<sub>d</sub></span><span>(1 + ω<sup>1/2</sup>σ C<sub>d</sub>)<sup>2</sup> + ω<sup>2</sup> C<sub>d</sub><sup>2</sup>(R<sub>ct</sub> + σω<sup>-1/2</sup>)<sup>2</sup></span></span></div>
+<p>② <strong>高频极限（<span class="math-inline">ω → ∞</span>，电荷传递动力学控制区）</strong>：<span class="math-inline">σω<sup>-1/2</sup> → 0</span>，<span class="math-inline">Z<sub>w</sub></span> 短路消失，总阻抗退化为 <span class="math-inline">R<sub>Ω</sub> + (R<sub>ct</sub> ∥ C<sub>d</sub>)</span>：</p>
+<div class="formula">(Z<sub>re</sub> - R<sub>Ω</sub> - <span class="frac"><span>R<sub>ct</sub></span><span>2</span></span>)<sup>2</sup> + Z<sub>im</sub><sup>2</sup> = (<span class="frac"><span>R<sub>ct</sub></span><span>2</span></span>)<sup>2</sup></div>
+<p>Nyquist 图呈现左截距 <span class="math-inline">R<sub>Ω</sub></span>、右截距 <span class="math-inline">R<sub>Ω</sub> + R<sub>ct</sub></span>、直径 <span class="math-inline">R<sub>ct</sub></span> 的动力学半圆，顶点频率 <span class="math-inline">ω<sup>*</sup> = 1/(R<sub>ct</sub> C<sub>d</sub>)</span>。</p>
+<p>③ <strong>低频极限（<span class="math-inline">ω → 0</span>，液相扩散传质控制区）</strong>：将分母按小量 <span class="math-inline"><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span>σ C<sub>d</sub> ≪ 1</span> 展开至一阶，分母为 <span class="math-inline">1 + 2<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span>σ C<sub>d</sub> + O(ω)</span>。实部分子 <span class="math-inline">(R<sub>ct</sub> + σ/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span>)</span> 除以分母得 <span class="math-inline">R<sub>ct</sub> + σω<sup>-1/2</sup> - 2σ<sup>2</sup> C<sub>d</sub></span>；虚部分子 <span class="math-inline">ω C<sub>d</sub>(σ<sup>2</sup>/ω) + σ/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span> + σ<sup>2</sup> C<sub>d</sub> = σ/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span> + 2σ<sup>2</sup> C<sub>d</sub></span> 除以分母得 <span class="math-inline">σω<sup>-1/2</sup> + O(<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span>)</span>（<span class="math-inline">+2σ<sup>2</sup> C<sub>d</sub></span> 与 <span class="math-inline">-2σ<sup>2</sup> C<sub>d</sub></span> 精确抵消！）。由此得：</p>
+<div class="formula">Z<sub>re</sub> ≈ R<sub>Ω</sub> + R<sub>ct</sub> - 2σ<sup>2</sup> C<sub>d</sub> + σω<sup>-1/2</sup>, 　　 Z<sub>im</sub> ≈ σω<sup>-1/2</sup></div>
+<p>两式相减消去 <span class="math-inline">σω<sup>-1/2</sup></span>，得低频 <strong><span class="math-inline">45°</span> 直线方程</strong>：</p>
+<div class="formula">Z<sub>im</sub> = Z<sub>re</sub> - R<sub>Ω</sub> - R<sub>ct</sub> + 2σ<sup>2</sup> C<sub>d</sub></div>
+<p>该直线延长交实轴于 <span class="math-inline">Z<sub>re</sub> = R<sub>Ω</sub> + R<sub>ct</sub> - 2σ<sup>2</sup> C<sub>d</sub></span>。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 完整 Randles 谱图由“高频动力学半圆 + 低频 <span class="math-inline">45°</span> 扩散尾线”组成：若反应极慢（<span class="math-inline">R<sub>ct</sub> ≫ 2σ<sup>2</sup> C<sub>d</sub></span>）则半圆巨大清晰；若反应极快（<span class="math-inline">i<sub>0</sub> → ∞, R<sub>ct</sub> → 0</span>）则半圆收缩消失，全频段几乎只剩 <span class="math-inline">45°</span> Warburg 直线。</div>
+<h3>04　Slide 45 随堂算例完整演算</h3>
+<p><strong>已知条件</strong>：<span class="math-inline">R<sub>Ω</sub> = 10 Ω</span>，<span class="math-inline">R<sub>ct</sub> = 20 Ω</span>，<span class="math-inline">C<sub>d</sub> = 10 μ<span class="math-text">F</span> = 10<sup>-5</sup><span class="math-text">F</span></span>，<span class="math-inline">D<sub>O</sub> = D<sub>R</sub> = 10<sup>-5</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>，<span class="math-inline">C<sub>O</sub><sup>*</sup> = C<sub>R</sub><sup>*</sup> = 1<span class="math-text">mM</span> = 10<sup>-6</sup><span class="math-text">mol/cm</span><sup>3</sup></span>，<span class="math-inline">n = 1</span>，<span class="math-inline">T = 298<span class="math-text">K</span></span>，<span class="math-inline">A = 1<span class="math-text">cm</span><sup>2</sup></span>。</p>
+<ol><li><strong>特征参数计算</strong>：<br>· Warburg 系数：<span class="math-inline">σ = <span class="frac"><span>RT&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;2&lt;/span&gt;&lt;/span&gt;</span><span>n<sup>2</sup> F<sup>2</sup> A C<sup>*</sup> D<sup>1/2</sup></span></span> = <span class="frac"><span>8.3145 × 298 × &lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;2&lt;/span&gt;&lt;/span&gt;</span><span>(96485.33)<sup>2</sup> × 10<sup>-6</sup> × &lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;10&lt;sup&gt;-5&lt;/sup&gt;&lt;/span&gt;&lt;/span&gt;</span></span> = <strong>119.03 Ω· s<sup>-1/2</sup></strong></span>；<br>· 动力学参数：<span class="math-inline">i<sub>0</sub> = <span class="frac"><span>RT</span><span>n F R<sub>ct</sub></span></span> = <strong>1.284&lt;span class="math-text"&gt;mA&lt;/span&gt;</strong></span>，<span class="math-inline">k<sub>0</sub> = <span class="frac"><span>i<sub>0</sub></span><span>n F A C<sup>*</sup></span></span> = <strong>0.01331&lt;span class="math-text"&gt;cm/s&lt;/span&gt;</strong></span>；<br>· 谱图关键截距与顶点：高频左截距 <span class="math-inline">R<sub>Ω</sub> = 10 Ω</span>，理想半圆右截距 <span class="math-inline">R<sub>Ω</sub> + R<sub>ct</sub> = 30 Ω</span>，半圆顶点 <span class="math-inline">ω<sup>*</sup> = 1/(R<sub>ct</sub> C<sub>d</sub>) = 5000<span class="math-text">rad/s</span></span>；低频 <span class="math-inline">45°</span> 直线外推实轴截距 <span class="math-inline">R<sub>Ω</sub> + R<sub>ct</sub> - 2σ<sup>2</sup> C<sub>d</sub> = 30 - 0.283 = <strong>29.72 Ω</strong></span>。</li><li><strong>宽频精确阻抗扫描表（由精确 Randles 式算得）</strong>：</li></ol>
+<div class="table-wrap"><table>
+<tr><th><span class="math-inline">ω</span> (<span class="math-inline"><span class="math-text">rad/s</span></span>)</th><th><span class="math-inline">σω<sup>-1/2</sup></span> (<span class="math-inline">Ω</span>)</th><th><span class="math-inline">Z<sub>re</sub></span> (<span class="math-inline">Ω</span>)</th><th><span class="math-inline">Z<sub>im</sub></span> (<span class="math-inline">Ω</span>)</th><th><span class="math-inline">|Z|</span> (<span class="math-inline">Ω</span>)</th><th><span class="math-inline">tanθ</span></th><th>所处物理区间</th></tr>
+<tr><td><span class="math-inline">1</span></td><td><span class="math-inline">119.03</span></td><td><span class="math-inline">148.70</span></td><td><span class="math-inline">119.08</span></td><td><span class="math-inline">190.50</span></td><td><span class="math-inline">0.801</span></td><td>低频 Warburg <span class="math-inline">45°</span> 扩散线区（<span class="math-inline">Z<sub>re</sub>-Z<sub>im</sub>=29.62 Ω</span>）</td></tr>
+<tr><td><span class="math-inline">40</span></td><td><span class="math-inline">18.82</span></td><td><span class="math-inline">48.23</span></td><td><span class="math-inline">19.27</span></td><td><span class="math-inline">51.94</span></td><td><span class="math-inline">0.399</span></td><td>低频扩散向过渡区演化</td></tr>
+<tr><td><span class="math-inline">100</span></td><td><span class="math-inline">11.90</span></td><td><span class="math-inline">41.13</span></td><td><span class="math-inline">12.74</span></td><td><span class="math-inline">43.05</span></td><td><span class="math-inline">0.310</span></td><td>过渡区</td></tr>
+<tr><td><span class="math-inline">500</span></td><td><span class="math-inline">5.32</span></td><td><span class="math-inline">33.67</span></td><td><span class="math-inline">8.10</span></td><td><span class="math-inline">34.63</span></td><td><span class="math-inline">0.241</span></td><td>半圆与直线谷底过渡区（<span class="math-inline">Z<sub>im</sub></span> 极小值附近）</td></tr>
+<tr><td><span class="math-inline">1000</span></td><td><span class="math-inline">3.76</span></td><td><span class="math-inline">30.97</span></td><td><span class="math-inline">8.43</span></td><td><span class="math-inline">32.10</span></td><td><span class="math-inline">0.272</span></td><td>进入高频半圆右侧</td></tr>
+<tr><td><span class="math-inline">5000</span></td><td><span class="math-inline">1.68</span></td><td><span class="math-inline">19.22</span></td><td><span class="math-inline">10.78</span></td><td><span class="math-inline">22.04</span></td><td><span class="math-inline">0.561</span></td><td>高频半圆顶点附近（理想值 <span class="math-inline">20, 10 Ω</span>）</td></tr>
+<tr><td><span class="math-inline">10000</span></td><td><span class="math-inline">1.19</span></td><td><span class="math-inline">13.69</span></td><td><span class="math-inline">8.05</span></td><td><span class="math-inline">15.88</span></td><td><span class="math-inline">0.588</span></td><td>高频半圆左侧下降段</td></tr>
+<tr><td><span class="math-inline">100000</span></td><td><span class="math-inline">0.38</span></td><td><span class="math-inline">10.05</span></td><td><span class="math-inline">1.00</span></td><td><span class="math-inline">10.10</span></td><td><span class="math-inline">0.099</span></td><td>极高频极限，趋近溶液电阻 <span class="math-inline">R<sub>Ω</sub> = 10 Ω</span></td></tr>
+</table></div>
+<h3>05　Slide [49] 课后作业完整演算（高低频近似法 vs 精确 Randles 反演）</h3>
+<p><strong>原题条件（p.12, Slide [49]）</strong>：可逆反应 <span class="math-inline">O + e<sup>-</sup> ⇌ R</span>，已知 <span class="math-inline">R<sub>Ω</sub> = 10 Ω</span>，<span class="math-inline">C<sub>d</sub> = 10 μ<span class="math-text">F</span></span>，<span class="math-inline">C<sub>O</sub><sup>*</sup> = C<sub>R</sub><sup>*</sup> = 1<span class="math-text">mM</span> = 10<sup>-6</sup><span class="math-text">mol/cm</span><sup>3</sup></span>，<span class="math-inline">n = 1</span>，<span class="math-inline">a = 0.5</span>，<span class="math-inline">T = 25°<span class="math-text">C</span></span>（<span class="math-inline">298.15<span class="math-text">K</span></span>），<span class="math-inline">A = 1<span class="math-text">cm</span><sup>2</sup></span>。测得两点阻抗：</p>
+<ul><li><strong>低频点 1</strong>：<span class="math-inline">f<sub>1</sub> = 0.25<span class="math-text">Hz</span></span>（<span class="math-inline">ω<sub>1</sub> = 2π f<sub>1</sub> = 1.5708<span class="math-text">rad/s</span></span>），<span class="math-inline">|Z<sub>1</sub>| = 228.3 Ω</span>，<span class="math-inline">tanθ<sub>1</sub> = 0.46</span>；</li><li><strong>高频点 2</strong>：<span class="math-inline">f<sub>2</sub> = 300<span class="math-text">Hz</span></span>（<span class="math-inline">ω<sub>2</sub> = 2π f<sub>2</sub> = 1884.96<span class="math-text">rad/s</span></span>），<span class="math-inline">|Z<sub>2</sub>| = 52.0 Ω</span>，<span class="math-inline">tanθ<sub>2</sub> = 1.33</span>。</li></ul>
+<p>求：(1) <span class="math-inline">R<sub>ct</sub>, i<sub>0</sub>, k<sub>0</sub></span>；(2) 扩散系数 <span class="math-inline">D</span>（设 <span class="math-inline">D<sub>O</sub> = D<sub>R</sub> = D</span>，单位 <span class="math-inline"><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>）。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 先将两点由极坐标 <span class="math-inline">(|Z|, tanθ)</span> 转为直角坐标 <span class="math-inline">(Z<sub>re</sub>, Z<sub>im</sub>)</span>，再分别用“考场标准高低频近似法”与“精确 Randles 复导纳逐点反演法”求解并横向校核误差。</div>
+<p>① <strong>坐标分解</strong>（由 <span class="math-inline">Z<sub>re</sub> = |Z|/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">1+tan<sup>2</sup>θ</span></span></span>、<span class="math-inline">Z<sub>im</sub> = Z<sub>re</sub>tanθ</span>）：</p>
+<ul><li>点 1（<span class="math-inline">0.25<span class="math-text">Hz</span></span>）：<span class="math-inline">Z<sub>re,1</sub> = <span class="frac"><span>228.3</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;1+0.46&lt;sup&gt;2&lt;/sup&gt;&lt;/span&gt;&lt;/span&gt;</span></span> = 207.41 Ω</span>，<span class="math-inline">Z<sub>im,1</sub> = 95.41 Ω</span>，<span class="math-inline">Z<sub>re,1</sub> - R<sub>Ω</sub> = 197.41 Ω</span>；</li><li>点 2（<span class="math-inline">300<span class="math-text">Hz</span></span>）：<span class="math-inline">Z<sub>re,2</sub> = <span class="frac"><span>52.0</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;1+1.33&lt;sup&gt;2&lt;/sup&gt;&lt;/span&gt;&lt;/span&gt;</span></span> = 31.25 Ω</span>，<span class="math-inline">Z<sub>im,2</sub> = 41.56 Ω</span>，<span class="math-inline">Z<sub>re,2</sub> - R<sub>Ω</sub> = 21.25 Ω</span>。</li></ul>
+<p>② <strong>方法 A：考场标准高低频近似法（手算快捷、推荐闭卷主用）</strong>：</p>
+<ul><li><strong>由高频点 2 求 <span class="math-inline">R<sub>ct</sub></span></strong>：代入高频半圆方程 <span class="math-inline">(Z<sub>re,2</sub> - R<sub>Ω</sub> - R<sub>ct</sub>/2)<sup>2</sup> + Z<sub>im,2</sub><sup>2</sup> = (R<sub>ct</sub>/2)<sup>2</sup></span>，展开消去 <span class="math-inline">(R<sub>ct</sub>/2)<sup>2</sup></span> 直接解出：</li></ul>
+<div class="formula">R<sub>ct</sub> = <span class="frac"><span>(Z<sub>re,2</sub> - R<sub>Ω</sub>)<sup>2</sup> + Z<sub>im,2</sub><sup>2</sup></span><span>Z<sub>re,2</sub> - R<sub>Ω</sub></span></span> = <span class="frac"><span>21.25<sup>2</sup> + 41.56<sup>2</sup></span><span>21.25</span></span> = <strong>102.54 Ω</strong></div>
+<p>（交叉核验：若用高频相位近似 <span class="math-inline">R<sub>ct</sub> ≈ <span class="frac"><span>Z<sub>im,2</sub></span><span>ω<sub>2</sub> C<sub>d</sub>(Z<sub>re,2</sub>-R<sub>Ω</sub>)</span></span></span> 得 <span class="math-inline">103.76 Ω</span>；若用低频点 1 截距近似 <span class="math-inline">R<sub>ct</sub> ≈ Z<sub>re,1</sub> - R<sub>Ω</sub> - Z<sub>im,1</sub> + 2σ<sup>2</sup> C<sub>d</sub></span> 得 <span class="math-inline">102.29 Ω</span>，三式高度自洽。）</p>
+<ul><li><strong>由 <span class="math-inline">R<sub>ct</sub></span> 求 <span class="math-inline">i<sub>0</sub></span> 与 <span class="math-inline">k<sub>0</sub></span></strong>（因 <span class="math-inline">C<sub>O</sub><sup>*</sup> = C<sub>R</sub><sup>*</sup> = C<sup>*</sup></span>，故 <span class="math-inline">i<sub>0</sub> = n F A k<sub>0</sub> (C<sub>O</sub><sup>*</sup>)<sup>1-a</sup>(C<sub>R</sub><sup>*</sup>)<sup>a</sup> = n F A k<sub>0</sub> C<sup>*</sup></span>，与 <span class="math-inline">a=0.5</span> 无关）：</li></ul>
+<div class="formula">i<sub>0</sub> = <span class="frac"><span>RT</span><span>n F R<sub>ct</sub></span></span> = <span class="frac"><span>0.025693</span><span>102.54</span></span> = <strong>0.251&lt;span class="math-text"&gt;mA&lt;/span&gt;</strong>, 　　 k<sub>0</sub> = <span class="frac"><span>i<sub>0</sub></span><span>n F A C<sup>*</sup></span></span> = <span class="frac"><span>2.506 × 10<sup>-4</sup></span><span>96485.33 × 10<sup>-6</sup></span></span> = <strong>2.60 × 10<sup>-3</sup>&lt;span class="math-text"&gt;cm/s&lt;/span&gt;</strong></div>
+<ul><li><strong>由低频点 1 求 <span class="math-inline">σ</span> 与 <span class="math-inline">D</span></strong>：低频下 <span class="math-inline">Z<sub>im,1</sub> ≈ σω<sub>1</sub><sup>-1/2</sup> ⇒ σ = 95.41 × <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">1.5708</span></span> = <strong>119.58 Ω· s<sup>-1/2</sup></strong></span>。由 <span class="math-inline">σ = <span class="frac"><span>RT&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;2&lt;/span&gt;&lt;/span&gt;</span><span>n<sup>2</sup> F<sup>2</sup> A C<sup>*</sup> D<sup>1/2</sup></span></span></span> 反解 <span class="math-inline">D</span>：</li></ul>
+<div class="formula">D = 2(<span class="frac"><span>RT</span><span>n<sup>2</sup> F<sup>2</sup> A C<sup>*</sup> σ</span></span>)<sup>2</sup> = 2(<span class="frac"><span>0.025693</span><span>96485.33 × 10<sup>-6</sup> × 119.58</span></span>)<sup>2</sup> = <strong>9.92 × 10<sup>-6</sup>&lt;span class="math-text"&gt;cm&lt;/span&gt;<sup>2</sup>/&lt;span class="math-text"&gt;s&lt;/span&gt;</strong> ≈ 1.0 × 10<sup>-5</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></div>
+<p>③ <strong>方法 B：精确 Randles 复导纳逐点反演（严格扣除 <span class="math-inline">R<sub>Ω</sub></span> 与并联 <span class="math-inline">C<sub>d</sub></span>）</strong>：</p>
+<p>对任一测点严格计算精确法拉第阻抗 <span class="math-inline">Z<sub>f</sub> = [<span class="frac"><span>1</span><span>(Z<sub>re</sub>-R<sub>Ω</sub>) - j Z<sub>im</sub></span></span> - jω C<sub>d</sub>]<sup>-1</sup> = (R<sub>ct</sub> + <span class="frac"><span>σ</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;ω&lt;/span&gt;&lt;/span&gt;</span></span>) - j<span class="frac"><span>σ</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;ω&lt;/span&gt;&lt;/span&gt;</span></span></span>，从而由实虚部分别读取 <span class="math-inline">σ = (-Z<sub>f</sub>'')<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span></span> 与 <span class="math-inline">R<sub>ct</sub> = Z<sub>f</sub>' - (-Z<sub>f</sub>'')</span>：</p>
+<div class="table-wrap"><table>
+<tr><th>求解方法</th><th><span class="math-inline">R<sub>ct</sub></span> (<span class="math-inline">Ω</span>)</th><th><span class="math-inline">i<sub>0</sub></span> (mA)</th><th><span class="math-inline">k<sub>0</sub></span> (<span class="math-inline">10<sup>-3</sup><span class="math-text">cm/s</span></span>)</th><th><span class="math-inline">σ</span> (<span class="math-inline">Ω·<span class="math-text">s</span><sup>-1/2</sup></span>)</th><th><span class="math-inline">D</span> (<span class="math-inline">10<sup>-5</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>)</th><th>评价与误差来源</th></tr>
+<tr><td>方法 A：高频半圆 + 低频 <span class="math-inline">Z<sub>im</sub></span> 近似</td><td><span class="math-inline">102.54</span></td><td><span class="math-inline">0.251</span></td><td><span class="math-inline">2.60</span></td><td><span class="math-inline">119.58</span></td><td><span class="math-inline">0.992</span></td><td>考场推荐，与精确值偏差 <span class="math-inline">&lt;2.5%</span></td></tr>
+<tr><td>方法 B（点 1 精确反演，<span class="math-inline">0.25<span class="math-text">Hz</span></span>）</td><td><span class="math-inline">103.06</span></td><td><span class="math-inline">0.249</span></td><td><span class="math-inline">2.58</span></td><td><span class="math-inline">118.98</span></td><td><span class="math-inline">1.002</span></td><td>低频 Warburg 占优，反求 <span class="math-inline">σ</span> 与 <span class="math-inline">D</span> 极准</td></tr>
+<tr><td>方法 B（点 2 精确反演，<span class="math-inline">300<span class="math-text">Hz</span></span>）</td><td><span class="math-inline">100.13</span></td><td><span class="math-inline">0.257</span></td><td><span class="math-inline">2.66</span></td><td>—</td><td>—</td><td>高频 <span class="math-inline">Z<sub>f</sub> = 102.49 - j 2.36 Ω</span>，反求 <span class="math-inline">R<sub>ct</sub></span> 最准；因扩散虚部仅 <span class="math-inline">2.36 Ω</span>，不宜用高频点反求 <span class="math-inline">D</span></td></tr>
+<tr><td>出题真值反向代回核验</td><td><span class="math-inline">100.0</span></td><td><span class="math-inline">0.257</span></td><td><span class="math-inline">2.66</span></td><td><span class="math-inline">119.03</span></td><td><span class="math-inline">1.000</span></td><td>代回精确式得 <span class="math-inline">|Z<sub>1</sub>|=225.5, tanθ<sub>1</sub>=0.467</span>；<span class="math-inline">|Z<sub>2</sub>|=51.9, tanθ<sub>2</sub>=1.334</span>，与题面仅 <span class="math-inline">1%</span> 有效数字圆整差</td></tr>
+</table></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 两点法反算牢记分工：<strong>高频点定 <span class="math-inline">R<sub>ct</sub></span>（进而定 <span class="math-inline">i<sub>0</sub>, k<sub>0</sub></span>），低频点定 <span class="math-inline">σ</span>（进而定 <span class="math-inline">D</span>）</strong>；高低频近似法与精确 Randles 复导纳反演结果在 <span class="math-inline">2%</span> 以内完全一致（本题出题基准为 <span class="math-inline">R<sub>ct</sub> ≈ 100 Ω, D ≈ 1.0 × 10<sup>-5</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>）。</div>
+<h3>06　<span class="math-inline"><span class="math-rm">Ni(OH)<sub>2</sub></span></span> 实测实例、EIS 三大特点与交流伏安法（S50–53）</h3>
+<ul><li><strong><span class="math-inline"><span class="math-rm">Ni(OH)<sub>2</sub></span></span> 电极 EIS 实例（S50–51）</strong>：随外加直流电位变化，Nyquist 图中高频半圆直径（<span class="math-inline">R<sub>ct</sub></span>）与低频扩散斜线明显改变，可直观追踪活性物质氧化还原转变过程中的界面反应阻力与质子/离子固相扩散阻抗。</li><li><strong>EIS 三大特点（S52）</strong>：① 小幅扰动准平衡态测量，不破坏表面结构；② 宽频域多时间尺度分辨，可同步区分 <span class="math-inline">R<sub>Ω</sub>, C<sub>d</sub>, R<sub>ct</sub>, Z<sub>w</sub></span>；③ 满足线性条件时可套用成熟电路与频域传递函数理论。</li><li><strong>交流伏安法简介（S53）</strong>：在线性扫描直流电势上叠加小幅正弦交流电压，以交流电流幅值对直流电势作图，具有高灵敏度并可通过相敏检波有效扣除电容充电背景电流。</li></ul>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 5 题（作业同类实战）　</strong>可逆单电子体系（<span class="math-inline">n=1, A=1<span class="math-text">cm</span><sup>2</sup>, C<sub>O</sub><sup>*</sup>=C<sub>R</sub><sup>*</sup>=2.0<span class="math-text">mM</span>, T=298.15<span class="math-text">K</span>, R<sub>Ω</sub>=5 Ω, C<sub>d</sub>=20 μ<span class="math-text">F</span></span>）的 Randles 阻抗谱测得：高频半圆右截距为 <span class="math-inline">55 Ω</span>，低频 <span class="math-inline">f = 0.10<span class="math-text">Hz</span></span> 处虚部幅值 <span class="math-inline">Z<sub>im</sub> = 80 Ω</span>。按高低频近似求 <span class="math-inline">R<sub>ct</sub>, i<sub>0</sub>, k<sub>0</sub>, σ</span> 与扩散系数 <span class="math-inline">D</span>（设 <span class="math-inline">D<sub>O</sub> = D<sub>R</sub> = D</span>）。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>① <span class="math-inline">R<sub>ct</sub> = 55 - R<sub>Ω</sub> = 50 Ω</span>；② <span class="math-inline">i<sub>0</sub> = RT/(n F R<sub>ct</sub>) = 0.025693 / 50 = 0.514<span class="math-text">mA</span></span>；③ <span class="math-inline">C<sup>*</sup> = 2.0 × 10<sup>-6</sup><span class="math-text">mol/cm</span><sup>3</sup></span>，<span class="math-inline">k<sub>0</sub> = i<sub>0</sub> / (n F A C<sup>*</sup>) = 5.139 × 10<sup>-4</sup> / (96485.33 × 2 × 10<sup>-6</sup>) = 2.66 × 10<sup>-3</sup><span class="math-text">cm/s</span></span>；④ <span class="math-inline">ω = 2π(0.10) = 0.6283<span class="math-text">rad/s</span></span>，<span class="math-inline">σ = Z<sub>im</sub><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">ω</span></span> = 80 × <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">0.6283</span></span> = 63.41 Ω·<span class="math-text">s</span><sup>-1/2</sup></span>；⑤ <span class="math-inline">D = 2[RT/(n<sup>2</sup> F<sup>2</sup> A C<sup>*</sup> σ)]<sup>2</sup> = 8.82 × 10<sup>-6</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>。</p></div></details><div class="quiz-card"><p><strong>第 6 题　</strong>为什么 EIS 实验必须将交流扰动幅值限制在 <span class="math-inline">η &lt; 5<span class="math-text">mV</span></span>（<span class="math-inline">Δφ &lt; 10<span class="math-text">mV</span></span>）？若某 Randles 体系的交换电流 <span class="math-inline">i<sub>0</sub></span> 极大（完全可逆极快反应），其 Nyquist 图的形态会发生什么变化？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>① 电极反应电流–电势关系（B–V 方程）呈指数非线性；只有当 <span class="math-inline">|η| &lt; 5<span class="math-text">mV</span></span>（<span class="math-inline">|nFη/RT| ≪ 1</span>）时才可做一阶线性展开，满足 EIS 线性前提，避免产生高次谐波失真并防止扰动改变界面状态。② <span class="math-inline">i<sub>0</sub></span> 极大时 <span class="math-inline">R<sub>ct</sub> = RT/(n F i<sub>0</sub>) → 0</span>，高频动力学半圆直径趋近于零而消失，Nyquist 图从左截距 <span class="math-inline">R<sub>Ω</sub></span> 附近直接呈现斜率为 1 的低频 <span class="math-inline">45°</span> Warburg 扩散直线。</p></div></details>
+<h3>Python 独立验算摘要</h3>
+<div class="table-wrap"><table>
+<tr><th>节次</th><th>独立核验内容</th><th>实测结果</th></tr>
+<tr><td>§7-2</td><td>RC 并联半圆与 Slide 15 混联 <span class="math-inline">(R<sub>1</sub><span class="math-text">串</span>C<sub>1</sub>) ∥ C<sub>2</sub></span> 复导纳核验</td><td>第 3 题 <span class="math-inline">C<sub>d</sub> = 19.89 μ<span class="math-text">F</span></span>；Slide 15 解析式与复数导纳求逆误差 <span class="math-inline">0.0</span>，<span class="math-inline">100 Ω / 10 μ<span class="math-text">F</span> / 10 μ<span class="math-text">F</span></span> 低频渐近线 <span class="math-inline">25.0 Ω</span>、<span class="math-inline">100<span class="math-text">Hz</span></span> 阻抗 <span class="math-inline">22.75 - j 86.73 Ω</span></td></tr>
+<tr><td>§7-3</td><td>Slide 45 随堂算例全频段扫描与低频截距校验</td><td><span class="math-inline">σ = 119.03 Ω·<span class="math-text">s</span><sup>-1/2</sup></span>，<span class="math-inline">i<sub>0</sub> = 1.284<span class="math-text">mA</span></span>，<span class="math-inline">k<sub>0</sub> = 0.01331<span class="math-text">cm/s</span></span>，<span class="math-inline">R<sub>Ω</sub>+R<sub>ct</sub>-2σ<sup>2</sup> C<sub>d</sub> = 29.72 Ω</span>；<span class="math-inline">ω=0.01</span> 时精确 <span class="math-inline">Z<sub>re</sub>-Z<sub>im</sub>=29.71 Ω</span></td></tr>
+<tr><td>§7-3</td><td>Slide [49] 课后作业：高低频近似 vs 精确 Randles 反演</td><td>近似法 <span class="math-inline">R<sub>ct</sub>=102.54 Ω, i<sub>0</sub>=0.251<span class="math-text">mA</span>, k<sub>0</sub>=2.60 × 10<sup>-3</sup><span class="math-text">cm/s</span>, σ=119.58, D=9.92 × 10<sup>-6</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>；点 2 精确 <span class="math-inline">R<sub>ct</sub>=100.13 Ω</span>、点 1 精确 <span class="math-inline">σ=118.98, D=1.002 × 10<sup>-5</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>；第 5 题 <span class="math-inline">R<sub>ct</sub>=50 Ω, i<sub>0</sub>=0.514<span class="math-text">mA</span>, D=8.82 × 10<sup>-6</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span></td></tr>
+</table></div>
+<p class="subtitle">依据｜老师正立扫描课件《分章课件/第7章_电化学交流阻抗检测.pdf》第 1–13 页（S1–53）及 Python 独立复阻抗精确验算。</p>
+<div class="sec-footer"><button data-check="s3" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="1">回到第一节</button></div>
+</section>
+</main>
+<script>
+const KEY='echem_ch7_prog_v1', TOTAL=3, seek=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+let state={},dark=false,expanded=false,usable=true;
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};dark=localStorage.getItem('echem_theme')==='dark'}catch(e){usable=false}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){usable=false}}
+function sync(){
+  let n=0;
+  list('[data-check]').forEach((b,i)=>{
+    let done=!!state[b.dataset.check];n+=Number(done);
+    b.setAttribute('aria-pressed',String(done));
+    b.textContent=done?'✓ 已吃透 · 取消打卡':'我已吃透';
+    list('.tab-btn')[i].classList.toggle('done-tab',done);
+  });
+  seek('.pill').textContent=(usable?'学习进度 ':'临时进度 ')+n+' / '+TOTAL+' 节';
+  const pb=seek('progress'); if(pb) pb.value=n;
+}
+function show(p){
+  list('.panel').forEach(b=>b.classList.toggle('active',b.id==='s'+p));
+  list('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  const act=seek('.tab-btn.active'); if(act) act.scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+list('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+list('[data-check]').forEach(b=>b.onclick=()=>{const k=b.dataset.check;state[k]=!state[k];store(KEY,JSON.stringify(state));sync()});
+seek('#all').onclick=()=>{expanded=!expanded;list('details').forEach(b=>b.open=expanded);seek('#all').textContent=expanded?'收起全部答案':'展开全部答案'};
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';seek('#theme').textContent=dark?'日间模式':'夜间模式'}
+seek('#theme').onclick=()=>{dark=!dark;store('echem_theme',dark?'dark':'light');theme()};
+theme();sync();show('1');
+</script>
+</body>
+</html>

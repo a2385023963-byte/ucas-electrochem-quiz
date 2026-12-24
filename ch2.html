@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二章　电极电势 · 零基础步进式精讲讲义</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef4ff;
+    --text: #1e293b; --muted: #64748b; --primary: #2563eb; --primary-bg: #dbeafe;
+    --accent: #7c3aed; --success: #059669; --success-bg: #ecfdf5;
+    --warn: #d97706; --warn-bg: #fffbeb; --danger: #dc2626; --danger-bg: #fef2f2;
+    --border: #e2e8f0; --shadow: 0 4px 16px rgba(15,23,42,.06); --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #25334a;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --primary-bg: #1e3a8a;
+    --accent: #a78bfa; --success: #34d399; --success-bg: #064e3b;
+    --warn: #fbbf24; --warn-bg: #451a03; --danger: #f87171; --danger-bg: #450a0a;
+    --border: #334155; --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
+    font-weight: 700; padding: 5px 11px; border-radius: 8px; font-size: 12.5px;
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 700; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--primary);
+  }
+  button, .nav-home {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; transition: all .15s;
+  }
+  button:hover, .nav-home:hover { border-color: var(--primary); color: var(--primary); }
+  nav.tabs {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 22px; display: flex; gap: 7px; overflow-x: auto; position: sticky; top: 58px; z-index: 90;
+  }
+  .tab-btn {
+    white-space: nowrap; border-radius: 999px; padding: 6px 13px; font-size: 13px;
+    background: transparent; border: 1px solid transparent;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.done-tab::after { content: " ✓"; color: var(--success); font-weight: 800; }
+  .tab-btn.active.done-tab::after { color: #a7f3d0; }
+  main { max-width: 980px; margin: 22px auto 60px; padding: 0 18px; }
+  .panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow);
+  }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 21px; margin-bottom: 8px; color: var(--primary); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  h3 { font-size: 16.5px; margin: 24px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+  h3.sub-h2 { font-size: 18px; border-left-color: var(--accent); color: var(--primary); margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 8px; color: var(--accent); }
+  p { margin-bottom: 11px; font-size: 15px; }
+  ul, ol { margin: 6px 0 14px 24px; font-size: 14.8px; }
+  li { margin-bottom: 6px; }
+  .sub-li { margin: 4px 0 4px 12px; font-size: 14.4px; }
+  hr.sec-hr { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+  .box {
+    border-radius: 10px; padding: 14px 17px; margin: 14px 0; font-size: 14.5px;
+    border: 1px solid var(--border);
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box-intuition { background: var(--surface-2); border-left: 4px solid var(--primary); }
+  .box-book { background: var(--success-bg); border-left: 4px solid var(--success); }
+  .box-red { background: var(--danger-bg); border-left: 4px solid var(--danger); }
+  .box-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .box-title { font-weight: 800; margin-bottom: 6px; display: block; font-size: 14.3px; }
+  .formula {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 13px 18px; margin: 12px 0; overflow-x: auto;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 16.5px; line-height: 2.05;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em; padding: 0 1px;
+  }
+  .math-rm, .math-fn { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; }
+  .math-text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 0.88em; font-style: normal; }
+  .math-boxed {
+    display: inline-block; border: 1.8px solid var(--primary); background: var(--primary-bg);
+    padding: 2px 9px; border-radius: 6px; margin: 2px 3px; font-weight: 600;
+  }
+  .math-aligned { display: flex; flex-direction: column; gap: 4px; }
+  .math-line { padding: 1px 0; }
+  table.math-array { width: auto; border: none; margin: 2px 0; background: transparent; }
+  table.math-array td { border: none; padding: 2px 14px 2px 0; background: transparent; }
+  .math-cases { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; }
+  .cases-brace { font-size: 2.2em; line-height: 1; font-weight: 300; }
+  .cases-body { display: inline-flex; flex-direction: column; gap: 3px; text-align: left; }
+  .case-row { display: flex; gap: 14px; }
+  .case-cond { color: var(--muted); font-size: 0.92em; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.18; font-size: 0.92em;
+  }
+  .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 5px 2px; }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .binom { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .binom-col { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 0.86em; padding: 0 2px; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-sym { font-size: 1.05em; margin-right: 1px; }
+  .sqrt-body { border-top: 1.2px solid currentColor; padding: 0 3px; }
+  .math-overbar { border-top: 1.2px solid currentColor; padding-top: 1px; }
+  .math-hat { position: relative; display: inline-block; }
+  .math-hat::before { content: "^"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.8em; }
+  .math-tilde { position: relative; display: inline-block; }
+  .math-tilde::before { content: "~"; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.85em; }
+  .underbrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 4px; }
+  .ub-main { border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+  .ub-lbl { font-size: 0.74em; color: var(--accent); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; padding-top: 2px; }
+  .xarrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1.05; }
+  .xr-top, .xr-bot { font-size: 0.75em; }
+  .xr-line { font-size: 1.15em; }
+  .overset-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px; }
+  .os-top, .os-bot { font-size: 0.72em; }
+  .hl { background: var(--primary-bg); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  .quiz-header { margin-top: 26px; padding-top: 14px; border-top: 2px dashed var(--border); }
+  .quiz-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; margin: 10px 0 6px;
+  }
+  .quiz-card p:last-child { margin-bottom: 0; }
+  details {
+    margin: 8px 0 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; font-size: 14.3px;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--primary); user-select: none; }
+  .details-body { margin-top: 8px; }
+  .details-body p:last-child { margin-bottom: 0; }
+  pre.code-block {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 15px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 12px 0;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 0.92em;
+    background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+  }
+  pre.code-block code { background: transparent; padding: 0; }
+  .sec-footer {
+    margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .check-label {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700;
+    font-size: 14px; color: var(--success);
+  }
+  .check-label input { width: 18px; height: 18px; accent-color: var(--success); }
+  .next-btn { background: var(--primary); color: #fff; border-color: var(--primary); padding: 8px 16px; }
+  .next-btn:hover { opacity: .9; color: #fff; }
+  .svg-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin: 14px 0; text-align: center;
+  }
+  .svg-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) {
+    header, nav.tabs { padding-left: 12px; padding-right: 12px; }
+    .panel { padding: 16px; }
+  }
+
+.top{position:sticky;top:0;z-index:20}
+header,nav.tabs{position:static}
+progress{width:100%;height:5px;display:block;border:0;accent-color:var(--primary)}
+progress::-webkit-progress-bar{background:var(--border)}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--primary),var(--accent))}
+.formula{font-family:"Cambria Math","Microsoft Yahei",serif;overflow-wrap:anywhere;font-size:17px}
+sub,sup{line-height:0;font-size:.75em}
+.tbl{overflow:auto}table{min-width:500px}
+summary{cursor:pointer} .sec-footer button[aria-pressed=true]{background:var(--success-bg);color:var(--success)}
+svg{max-width:100%;font:16px sans-serif}
+@media(max-width:640px){header{gap:5px;padding:6px 10px}.brand h1{font-size:14px}.badge{display:none}.controls{gap:3px}.controls>*{font-size:11px;padding:4px 7px}main{margin:10px auto;padding:0 7px}.formula{font-size:16px;padding:10px}.panel{padding:14px}}
+@media print{.top,.sec-footer{display:none}.panel{display:block;border:0;box-shadow:none;break-before:page}.panel:first-child{break-before:auto}main{padding:0;margin:0}.formula,.box,tr,details{break-inside:avoid}body{background:white;color:black}}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+  <div class="brand">
+    <span class="badge">第 2 章 · 电极电势与能斯特方程</span>
+    <h1>电极电势 · 零基础精讲讲义</h1>
+  </div>
+  <div class="controls">
+    <a class="nav-home" href="index.html">← 返回总目录</a>
+    <span class="pill">学习进度 0 / 5 节</span>
+    <button id="all">展开全部答案</button>
+    <button id="theme">夜间模式</button>
+  </div>
+</header>
+<nav class="tabs"><button class="tab-btn active" data-page="1">§2-1　化学热力学基础</button>
+<button class="tab-btn" data-page="2">§2-2　电化学势</button>
+<button class="tab-btn" data-page="3">§2-3　原电池电动势</button>
+<button class="tab-btn" data-page="4">§2-4　液-液界面电势差</button>
+<button class="tab-btn" data-page="5">§2-5　能斯特方程</button></nav>
+</div>
+<main>
+<section class="panel active" id="s1">
+<h2>§2-1　电极电势的化学热力学基础</h2>
+<p class="subtitle">课件 p.1–10（S2–37）｜打通 Born–Haber 循环与 SHE 标尺换算，吃透变价加权、溶剂重组能、配合物、pH/Pourbaix 图与难溶盐电极。</p>
+<h3>01　电极电势 <span class="math-inline">φ</span> 与电子电化学势 <span class="math-inline">μ̄<sub>e</sub></span> 的物理定义（S2–7）</h3>
+<ul><li><strong>电势</strong>：单位正电荷在电场中具有的电势能，单位 <span class="math-inline">V = J·C<sup>-1</sup></span>。单个电子带电荷 <span class="math-inline">-e<sub>0</sub></span>，其中 <span class="math-inline">e<sub>0</sub> = 1.6 × 10<sup>-19</sup> C</span> 为元电荷正值。</li><li><strong>电子电化学势 <span class="math-inline">μ̄<sub>e</sub></span></strong>：本章按单个电子的能量计，以真空静止自由电子能量为零点，常用单位 <span class="math-inline">eV</span>。</li><li><strong>电极电势 <span class="math-inline">φ</span></strong>：相对选定参比电极给出的还原电势，单位 <span class="math-inline">V</span>；上标 <span class="math-inline">θ</span> 表示标准态（<span class="math-inline">φ<sup>θ</sup></span>）。单个电极无法构成闭合测量回路，接入另一电极与引线必然引入额外相界面，因此只能测得相对电势差。</li></ul>
+<div class="formula">同一参比下：　 φ  越正  ⇒  μ̄<sub>e</sub>  越低  ⇒  电极越倾向接受电子（氧化性越强）</div>
+<ul><li><strong>尺度换算提醒</strong>：单个电子电荷量大小 <span class="math-inline">e<sub>0</sub></span> 跨越 <span class="math-inline">1 V</span> 对应 <span class="math-inline">1 eV</span>；能量用 <span class="math-inline">J</span> 时除以 <span class="math-inline">e<sub>0</sub></span> 得 <span class="math-inline">V</span>，用 <span class="math-inline">eV</span> 计则直接对应数值差。单粒子尺度用 <span class="math-inline">k<sub>b</sub>, e<sub>0</sub></span>，摩尔尺度用 <span class="math-inline">R = N<sub>A</sub> k<sub>b</sub>, F = N<sub>A</sub> e<sub>0</sub></span>。</li></ul>
+<h3>02　Born–Haber 循环计算 <span class="math-inline">Fe</span> 与 <span class="math-inline">Ag</span> 的电子能级（S8–12）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从固体金属 <span class="math-inline">M(s)</span> 生成水合离子 <span class="math-inline">M<sup>z+</sup>(aq)</span> 与 <span class="math-inline">z</span> 个真空自由电子出发，利用状态函数路径无关性，求出平衡电极中的电子电化学势 <span class="math-inline">μ̄<sub>e</sub></span>。以下 <span class="math-inline">Δ G<sub>水合</sub></span> 按课件取离子水合放热的正幅值。</div>
+<p>① 构造三步路径：金属气化吸能 <span class="math-inline">Δ G<sub>gas</sub></span>；气态原子逐级电离吸能 <span class="math-inline">I = I<sub>1</sub> + ·s + I<sub>z</sub></span>；气态离子进入水溶液释放水合能 <span class="math-inline">Δ G<sub>水合</sub></span>（故取负号）：</p>
+<div class="formula">M(s) → M(g) → M<sup>z+</sup>(g) + ze<sup>-</sup>(真空) → M<sup>z+</sup>(aq) + ze<sup>-</sup>(真空)</div>
+<div class="formula">Δ G<sub>e</sub> = Δ G<sub>gas</sub> + I - Δ G<sub>水合</sub></div>
+<p>② 界面平衡时，将 <span class="math-inline">z</span> 个真空电子放回电极内部能量变化为 <span class="math-inline">zμ̄<sub>e</sub></span>。闭合循环净自由能变化为零，即 <span class="math-inline">Δ G<sub>e</sub> + zμ̄<sub>e</sub> = 0</span>：</p>
+<div class="formula">μ̄<sub>e</sub> = -<span class="frac"><span>Δ G<sub>e</sub></span><span>z</span></span></div>
+<p>③ 代入课件 S9–12 数据（单位均为 <span class="math-inline">eV</span>）：</p>
+<div class="table-wrap"><table>
+<tr><th>电极电对</th><th><span class="math-inline">Δ G<sub>gas</sub> + I - Δ G<sub>水合</sub></span> (<span class="math-inline">eV</span>)</th><th><span class="math-inline">μ̄<sub>e</sub> = -Δ G<sub>e</sub> / z</span> (<span class="math-inline">eV</span>)</th></tr>
+<tr><td><span class="math-inline">Fe<sup>2+</sup>/Fe</span></td><td><span class="math-inline">3.64 + (7.9 + 16.3) - 20.29 = 7.55</span></td><td><span class="math-inline">-7.55 / 2 = -3.775 ≈ -3.78</span></td></tr>
+<tr><td><span class="math-inline">Ag<sup>+</sup>/Ag</span></td><td><span class="math-inline">2.64 + 7.60 - 5.03 = 5.21</span></td><td><span class="math-inline">-5.21 / 1 = -5.21</span></td></tr>
+</table></div>
+<p>④ 与孤立中性金属电子能级对照：<span class="math-inline">Fe</span> 由 <span class="math-inline">-4.50 eV</span> 升至约 <span class="math-inline">-3.78 eV</span>，说明该模型下 <span class="math-inline">Fe</span> 溶解把电子留在金属内、金属侧带负电；<span class="math-inline">Ag</span> 由 <span class="math-inline">-4.26 eV</span> 降至 <span class="math-inline">-5.21 eV</span>，说明 <span class="math-inline">Ag<sup>+</sup></span> 析出消耗金属电子、金属侧带正电。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 先算出每生成 <span class="math-inline">1</span> 个水合金属离子所需的净能量 <span class="math-inline">Δ G<sub>e</sub></span>，再除以电子数 <span class="math-inline">z</span> 并取负号，即得该电极的绝对电子能级 <span class="math-inline">μ̄<sub>e</sub></span>。</div>
+<h3>03　氢电极标尺与 <span class="math-inline">4.5 eV</span> 换算式（S13–18）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 按 S13–16 计算半分子 <span class="math-inline">H<sub>2</sub></span> 生成 <span class="math-inline">1</span> 个水合 <span class="math-inline">H<sup>+</sup></span> 与 <span class="math-inline">1</span> 个真空电子的能量，将 SHE 定义为 <span class="math-inline">0 V</span>，导出 <span class="math-inline">φ</span> 与 <span class="math-inline">μ̄<sub>e</sub></span> 的转换关系。</div>
+<p>① 以 <span class="math-inline"><span class="frac"><span>1</span><span>2</span></span>H<sub>2</sub></span> 为基准，移出水相与断键能各取一半，电离能与水合能按单个 <span class="math-inline">H</span> 计，代入课件数据：</p>
+<div class="formula">Δ G<sub>e</sub> = <span class="frac"><span>0.4</span><span>2</span></span> + <span class="frac"><span>4.2</span><span>2</span></span> + 13.6 - 11.4 = 4.5 eV　　 μ̄<sub>e</sub>(SHE) = -4.5 eV</div>
+<p>② 单个电子带电 <span class="math-inline">-e<sub>0</sub></span>，相对 SHE 的电子能级差等于 <span class="math-inline">-e<sub>0</sub>φ</span>，即 <span class="math-inline">μ̄<sub>e</sub> - (-4.5 eV) = -e<sub>0</sub>φ</span>，整理得课件核心转换式：</p>
+<div class="formula">φ = -<span class="frac"><span>μ̄<sub>e</sub> + 4.5 eV</span><span>e<sub>0</sub></span></span>　　 μ̄<sub>e</sub> = -4.5 eV - e<sub>0</sub>φ</div>
+<p>③ 代入上节未舍入循环值：<span class="math-inline">Fe<sup>2+</sup>/Fe</span> 估算 <span class="math-inline">φ = -(-3.775 + 4.5) = -0.725 V</span>，<span class="math-inline">Ag<sup>+</sup>/Ag</span> 估算 <span class="math-inline">φ = -(-5.21 + 4.5) = +0.71 V</span>。若查实验标准值 <span class="math-inline">φ<sup>θ</sup>(Fe<sup>2+</sup>/Fe) = -0.44 V</span>，反推实验电子能级 <span class="math-inline">μ̄<sub>e</sub> = -4.5 - (-0.44) = -4.06 eV</span>。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> <span class="math-inline">φ</span> 增大方向与绝对电子能级 <span class="math-inline">μ̄<sub>e</sub></span> 恰好相反；粗略 Born–Haber 估算值与实验电势表值不可混用。</div>
+<div class="box box-red"><strong>【闭卷易错】</strong> S15 亦提及外文文献常用的 <span class="math-inline">-4.44 eV</span> 绝对零点，本课计算统一采用 <span class="math-inline">-4.5 eV</span>。S16 课堂思考题：SHE 用镀铂黑铂片是为了增大真实面积、加速氢吸附/交换以减小微电流极化，并不改变热力学标准电势。S18 比较金属水中还原性须综合气化、电离与水合三项（如 <span class="math-inline">Li<sup>+</sup></span> 极强水合能使其标准电势最负，不能单凭气相电离能判断）。</div>
+<h3>04　变价离子自由能加权与 <span class="math-inline">Cu<sup>+</sup></span> 歧化（S19–23）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 先由循环求 <span class="math-inline">Fe<sup>3+</sup>/Fe<sup>2+</sup></span> 单电子能级，再由自由能加和导出 <span class="math-inline">Fe<sup>3+</sup>/Fe</span> 三电子标准电势，并判断是否可制成稳定可逆电极。</div>
+<p>① 对 <span class="math-inline">Fe<sup>2+</sup>(aq) → Fe<sup>3+</sup>(aq) + e<sup>-</sup>(真空)</span>，先脱水合 <span class="math-inline">Fe<sup>2+</sup></span>、再付出第三电离能 <span class="math-inline">I<sub>3</sub></span>、再减去 <span class="math-inline">Fe<sup>3+</sup></span> 水合释放能：</p>
+<div class="formula">Δ G<sub>e</sub> = 20.29 + 30.8 - 46.48 = 4.61 eV 　 ⇒ 　 μ̄<sub>e</sub> ≈ -4.61 eV</div>
+<p>② 查 S20 实验值 <span class="math-inline">φ<sup>θ</sup>(Fe<sup>3+</sup>/Fe<sup>2+</sup>) = +0.77 V</span>（对应 <span class="math-inline">μ̄<sub>e</sub> = -4.5 - 0.77 = -5.27 eV</span>）。将两步实验还原电势统一化为标准自由能 <span class="math-inline">Δ G<sup>θ</sup> = -nFφ<sup>θ</sup></span>：</p>
+<div class="formula">Fe<sup>3+</sup> + e<sup>-</sup> → Fe<sup>2+</sup>　　 Δ G<sub>1</sub><sup>θ</sup> = -F × 0.77</div>
+<div class="formula">Fe<sup>2+</sup> + 2e<sup>-</sup> → Fe　　 Δ G<sub>2</sub><sup>θ</sup> = -2F × (-0.44)</div>
+<p>③ 两式相加消去 <span class="math-inline">Fe<sup>2+</sup></span> 得 <span class="math-inline">Fe<sup>3+</sup> + 3e<sup>-</sup> → Fe</span>，令 <span class="math-inline">Δ G<sup>θ</sup> = Δ G<sub>1</sub><sup>θ</sup> + Δ G<sub>2</sub><sup>θ</sup></span> 并同除以 <span class="math-inline">-3F</span>：</p>
+<div class="formula">φ<sup>θ</sup>(Fe<sup>3+</sup>/Fe) = <span class="frac"><span>0.77 + 2 × (-0.44)</span><span>3</span></span> = -0.0367 V ≈ -0.04 V</div>
+<p>④ 将 <span class="math-inline">Fe</span> 直接插入 <span class="math-inline">Fe<sup>3+</sup></span> 溶液时，自发发生 <span class="math-inline">2Fe<sup>3+</sup> + Fe → 3Fe<sup>2+</sup></span>（<span class="math-inline">EMF = 0.77 - (-0.44) = 1.21 V</span>），故不能直接建立稳定的 <span class="math-inline">Fe<sup>3+</sup>/Fe</span> 单一可逆电极。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 具备加和性的是自由能而非电极电势，跨价态合并电势必须按各步电子数加权；算出的热力学电势也不保证能构成稳定可逆电极。</div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 用 S21 给出的 <span class="math-inline">φ<sup>θ</sup>(Cu<sup>+</sup>/Cu) = +0.52 V</span> 与 <span class="math-inline">φ<sup>θ</sup>(Cu<sup>2+</sup>/Cu) = +0.34 V</span>，判断标准水溶液中 <span class="math-inline">Cu<sup>+</sup></span> 的歧化倾向。</div>
+<p>① 设 <span class="math-inline">φ<sup>θ</sup>(Cu<sup>2+</sup>/Cu<sup>+</sup>) = y</span>，按电子数加权得 <span class="math-inline">y + 0.52 = 2 × 0.34</span>，解得 <span class="math-inline">y = +0.16 V</span>。</p>
+<p>② 对歧化反应 <span class="math-inline">2Cu<sup>+</sup> → Cu<sup>2+</sup> + Cu</span>，一份 <span class="math-inline">Cu<sup>+</sup></span> 还原（<span class="math-inline">+0.52 V</span>），一份 <span class="math-inline">Cu<sup>+</sup></span> 氧化（取其还原电势 <span class="math-inline">+0.16 V</span> 作减项）：</p>
+<div class="formula">EMF = 0.52 - 0.16 = +0.36 V > 0</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 标准水溶液中 <span class="math-inline">Cu<sup>+</sup></span> 歧化电动势为 <span class="math-inline">+0.36 V</span>，热力学上自发歧化；若引入优先稳定 <span class="math-inline">Cu<sup>+</sup></span> 的配体，须重新计算。</div>
+<h3>05　溶剂化过程与溶剂重组能 <span class="math-inline">λ</span>（S24–27）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 基于 Franck–Condon 原理，从 <span class="math-inline">Fe<sup>2+</sup></span> 与 <span class="math-inline">Fe<sup>3+</sup></span> 两种不同平衡水合构型 <span class="math-inline">r<sub>2</sub>, r<sub>3</sub></span> 出发，推导课件中电子能级取两垂直跃迁能中值的由来。</div>
+<p>① 电子转移时间尺度远快于水分子核坐标重排。氧化刚完成瞬间生成非平衡构型 <span class="math-inline">Fe<sup>3+</sup>(r<sub>2</sub>)</span>，还原刚完成瞬间生成非平衡构型 <span class="math-inline">Fe<sup>2+</sup>(r<sub>3</sub>)</span>。</p>
+<p>② 两者随后弛豫至各自平衡水合壳层，各释放溶剂重组能 <span class="math-inline">λ</span>。在课件对称近似下，两条垂直跃迁能间隔写作 <span class="math-inline">Δ G<sub>1</sub> = G<sub>0</sub> + λ = 6.7 eV</span> 与 <span class="math-inline">Δ G<sub>2</sub> = G<sub>0</sub> - λ = 2.5 eV</span>，联立求解：</p>
+<div class="formula">G<sub>0</sub> = <span class="frac"><span>Δ G<sub>1</sub> + Δ G<sub>2</sub></span><span>2</span></span> = <span class="frac"><span>6.7 + 2.5</span><span>2</span></span> = 4.6 eV　　 λ = <span class="frac"><span>Δ G<sub>1</sub> - Δ G<sub>2</sub></span><span>2</span></span> = <span class="frac"><span>6.7 - 2.5</span><span>2</span></span> = 2.1 eV</div>
+<div class="formula">μ̄<sub>e</sub> = -<span class="frac"><span>Δ G<sub>1</sub> + Δ G<sub>2</sub></span><span>2</span></span> = -4.6 eV</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 垂直电子转移保持原有水合壳层不变，溶剂重组发生在转移之后；中值 <span class="math-inline">-4.6 eV</span> 是对称近似估算，不可替代实验值 <span class="math-inline">-5.27 eV</span>。</div>
+<h3>06　配合物生成对电极电势的影响（S28–30）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 以配合物累积稳定常数（形成常数）<span class="math-inline">K</span> 为定义，将能斯特方程（详见 §2-5）中的游离金属离子活度改写为配合物与自由配体活度。</div>
+<p>① 对 <span class="math-inline">M<sup>z+</sup> + mL ⇌ ML<sub>m</sub></span>，定义形成常数 <span class="math-inline">K = <span class="frac"><span>a(ML<sub>m</sub>)</span><span>a(M<sup>z+</sup>)a(L)<sup>m</sup></span></span></span>，解出 <span class="math-inline">a(M<sup>z+</sup>) = <span class="frac"><span>a(ML<sub>m</sub>)</span><span>K a(L)<sup>m</sup></span></span></span>。</p>
+<p>② 代入 <span class="math-inline">M<sup>z+</sup> + ze<sup>-</sup> ⇌ M(s)</span> 的能斯特方程并展开对数：</p>
+<div class="formula">φ = φ<sup>θ</sup>(水合) + <span class="frac"><span>RT</span><span>zF</span></span>ln a(ML<sub>m</sub>) - <span class="frac"><span>RT</span><span>zF</span></span>ln K - <span class="frac"><span>mRT</span><span>zF</span></span>ln a(L)</div>
+<div class="formula">φ<sup>θ</sup>(络合) = φ<sup>θ</sup>(水合) - <span class="frac"><span>RT</span><span>zF</span></span>ln K</div>
+<p>③ 若氧化态 <span class="math-inline">O</span> 与还原态 <span class="math-inline">R</span> 均形成配合物且配体数 <span class="math-inline">m</span> 相同，自由配体项 <span class="math-inline">a(L)<sup>m</sup></span> 消去（<span class="math-inline">K<sub>Ox</sub>, K<sub>Red</sub></span> 均为形成常数）：</p>
+<div class="formula"><span class="frac"><span>a(O)</span><span>a(R)</span></span> = <span class="frac"><span>a(OL<sub>m</sub>)</span><span>a(RL<sub>m</sub>)</span></span> · <span class="frac"><span>K<sub>Red</sub></span><span>K<sub>Ox</sub></span></span> 　 ⇒ 　 φ<sup>θ</sup>(络合) = φ<sup>θ</sup>(水合) - <span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>K<sub>Ox</sub></span><span>K<sub>Red</sub></span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 使用形成常数时，谁被络合稳定得越多，反应就越偏向那一侧：氧化态更稳定（<span class="math-inline">K<sub>Ox</sub> > K<sub>Red</sub></span>）使标准还原电势降低，还原态更稳定则使电势升高。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S30 末行将铁氰化钾/亚铁氰化钾电对误印作 <span class="math-inline">+<span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>K(Fe(CN)<sub>6</sub><sup>3-</sup>)</span><span>K(Fe(CN)<sub>6</sub><sup>4-</sup>)</span></span></span>。按形成常数定义，若前面保留加号应写 <span class="math-inline">+<span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>K(Fe(CN)<sub>6</sub><sup>4-</sup>)</span><span>K(Fe(CN)<sub>6</sub><sup>3-</sup>)</span></span></span>，若分子为氧化态则前面须写减号；若题给解离常数（不稳定常数）须先取倒数。</div>
+<h3>07　pH 值影响与电势–pH 图（Pourbaix 图，S31–34）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 对消耗 <span class="math-inline">m</span> 个 <span class="math-inline">H<sup>+</sup></span>、转移 <span class="math-inline">n</span> 个电子的还原反应，固定其他组分活度与分压，求 <span class="math-inline">298.15 K</span> 下电极电势 <span class="math-inline">φ</span> 随 <span class="math-inline">pH</span> 的变化斜率及水的热力学稳定界线。</div>
+<p>① 利用 <span class="math-inline">pH = -lg a(H<sup>+</sup>)</span>，即 <span class="math-inline">ln a(H<sup>+</sup>) = -ln(10)·pH</span>，从能斯特方程中提出氢离子项：</p>
+<div class="formula">φ = 常数 + <span class="frac"><span>mRT</span><span>nF</span></span>ln a(H<sup>+</sup>) = 常数 - <span class="frac"><span>m</span><span>n</span></span>·<span class="frac"><span>RTln 10</span><span>F</span></span> pH</div>
+<p>② S31 示例 <span class="math-inline">IO<sub>3</sub><sup>-</sup> + 6H<sup>+</sup> + 6e<sup>-</sup> ⇌ I<sup>-</sup> + 3H<sub>2</sub>O</span> 中 <span class="math-inline">m/n = 6/6 = 1</span>。同理令水活度与两气体相对分压均为 <span class="math-inline">1</span>，在 <span class="math-inline">298.15 K</span>（<span class="math-inline"><span class="frac"><span>RTln 10</span><span>F</span></span> = 0.05916 V</span>）下得水的两条平行边界：</p>
+<div class="formula">2H<sup>+</sup> + 2e<sup>-</sup> ⇌ H<sub>2</sub>　　 φ = -0.05916 pH　 (V)</div>
+<div class="formula">O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>-</sup> ⇌ 2H<sub>2</sub>O　　 φ = 1.229 - 0.05916 pH　 (V)</div>
+<p>③ 当 <span class="math-inline">pH = 7</span> 时，下界为 <span class="math-inline">-0.414 V</span>，上界为 <span class="math-inline">+0.815 V</span>；两线之间为水的热力学稳定区，下界以下有析氢倾向，上界以上有析氧倾向（实际析气还受过电势影响）。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> <span class="math-inline">φ–pH</span> 直线斜率完全由质子与电子计量比 <span class="math-inline">m/n</span> 决定，水的析氢与析氧两条界线均随 <span class="math-inline">pH</span> 每升高 <span class="math-inline">1</span> 单位下降约 <span class="math-inline">59.16 mV</span>。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S32 将水稳定区两式斜率均误印作 <span class="math-inline">-<span class="frac"><span>2.303RT</span><span>2F</span></span> pH</span>，漏掉了分子中 <span class="math-inline">H<sup>+</sup></span> 的计量系数（<span class="math-inline">2/2 = 1</span> 与 <span class="math-inline">4/4 = 1</span>），正确系数应为 <span class="math-inline">-<span class="frac"><span>2.303RT</span><span>F</span></span> pH</span>。</div>
+<ul><li><strong>Pourbaix 图线型与分区</strong>：水平线（纯电子转移，不含 <span class="math-inline">H<sup>+</sup>/OH<sup>-</sup></span>）、垂直线（纯酸碱/沉淀平衡，不涉电子转移）、斜线（同时涉质子与电子）。以 <span class="math-inline">Zn</span>、<span class="math-inline">Fe</span> 为例分为<strong>免蚀区</strong>（金属单质稳定）、<strong>腐蚀区</strong>（可溶离子稳定，强碱中两性金属 <span class="math-inline">Zn</span> 亦进入腐蚀区）与<strong>可能钝化区</strong>（表面生成氧化物/氢氧化物固相，保护性还取决于膜是否致密）。</li><li><strong>Pourbaix 图四项局限性（S34 必背）</strong>：① 仅反映热力学可能性，无法给出腐蚀速率；② 溶液中离子活度变化会移动边界线；③ 未计入额外配位剂/杂质离子（如 <span class="math-inline">Cl<sup>-</sup></span>）的影响；④ 实际界面体系可能偏离平衡态。</li></ul>
+<h3>08　金属及其难溶盐电极（S35–37）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将沉淀溶解平衡 <span class="math-inline">AgCl(s) ⇌ Ag<sup>+</sup> + Cl<sup>-</sup></span> 并入 <span class="math-inline">Ag<sup>+</sup>/Ag</span> 电极，解释 <span class="math-inline">Ag/AgCl/Cl<sup>-</sup></span> 为何电势显著下降且仅响应 <span class="math-inline">Cl<sup>-</sup></span> 活度。</div>
+<p>① 在 S35–37 的 Born–Haber 循环中，<span class="math-inline">Ag(s) + Cl<sup>-</sup>(aq) → AgCl(s) + e<sup>-</sup>(真空)</span> 的净能量为：</p>
+<div class="formula">Δ G<sub>e</sub> = Δ G<sub>gas</sub>(Ag) + I + Δ G(Cl<sup>-</sup>) - Δ G(AgCl) - Δ G<sub>gas</sub>(AgCl)</div>
+<p>② 等价热力学路径：由溶度积 <span class="math-inline">K<sub>sp</sub> = a(Ag<sup>+</sup>)a(Cl<sup>-</sup>)</span> 解出 <span class="math-inline">a(Ag<sup>+</sup>) = K<sub>sp</sub>/a(Cl<sup>-</sup>)</span>，代入 <span class="math-inline">Ag<sup>+</sup> + e<sup>-</sup> ⇌ Ag</span> 能斯特方程：</p>
+<div class="formula">φ = φ<sup>θ</sup>(Ag<sup>+</sup>/Ag) + <span class="frac"><span>RT</span><span>F</span></span>ln K<sub>sp</sub> - <span class="frac"><span>RT</span><span>F</span></span>ln a(Cl<sup>-</sup>) = φ<sup>θ</sup>(AgCl/Ag) - <span class="frac"><span>RT</span><span>F</span></span>ln a(Cl<sup>-</sup>)</div>
+<p>③ 因 <span class="math-inline">K<sub>sp</sub>(AgCl) ≈ 1.77 × 10<sup>-10</sup></span> 极小，<span class="math-inline"><span class="frac"><span>RT</span><span>F</span></span>ln K<sub>sp</sub> ≈ -0.577 V</span>，使 <span class="math-inline">φ<sup>θ</sup></span> 由 <span class="math-inline">+0.80 V</span> 降至约 <span class="math-inline">+0.22 V</span>（S55 给出 <span class="math-inline">μ̄<sub>e</sub> = -4.72 eV</span>，同样换算得 <span class="math-inline">+0.22 V</span>）。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 定温且 <span class="math-inline">Ag</span> 与 <span class="math-inline">AgCl</span> 两固相共存时，电极电势仅取决于 <span class="math-inline">Cl<sup>-</sup></span> 活度且随 <span class="math-inline">a(Cl<sup>-</sup>)</span> 升高而降低；标准值 <span class="math-inline">+0.22 V</span> 对应 <span class="math-inline">a(Cl<sup>-</sup>)=1</span>，与饱和 <span class="math-inline">KCl</span> 参比的 <span class="math-inline">+0.197 V</span> 条件不同。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 1 题　</strong>利用 S9–12 数据（Fe：气化 3.64、I₁+I₂=24.2、水合 20.29；Ag：气化 2.64、I₁=7.60、水合 5.03，均 eV）重算两者的 ΔG_e、μ̄_e 与估算 φ。为何 Fe 的循环估算值不能直接拿去和实验值 φ^θ(Fe³⁺/Fe²⁺)=+0.77 V 加权求 φ^θ(Fe³⁺/Fe)？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>Fe：ΔG_e = 3.64 + 24.2 − 20.29 = 7.55 eV，μ̄_e = −3.775 eV，估算 φ = −(−3.775 + 4.5) = −0.725 V。Ag：ΔG_e = 2.64 + 7.60 − 5.03 = 5.21 eV，μ̄_e = −5.21 eV，估算 φ = +0.71 V。+0.77 V 是实验标准电势，与之配套的 Fe²⁺/Fe 实验值为 −0.44 V；Born–Haber 循环估算值含粗略近似误差，不可与实验值混算。</p></div></details><div class="quiz-card"><p><strong>第 2 题　</strong>已知实验值 φ^θ(Fe²⁺/Fe) = −0.44 V、φ^θ(Fe³⁺/Fe²⁺) = +0.77 V，计算 φ^θ(Fe³⁺/Fe)，并判断把纯 Fe 插入 Fe³⁺ 溶液能否得到该稳定可逆电极。若某配体对某变价电对的氧化态结合能力更强（同配位数），标准还原电势如何变化？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>按电子数加权：φ^θ(Fe³⁺/Fe) = [2×(−0.44) + 1×0.77] / 3 = −0.0367 V ≈ −0.04 V。不能制成稳定可逆电极，因为 Fe³⁺ 会自发氧化 Fe 生成 Fe²⁺（EMF = 1.21 V）。同配位数下若 K_Ox > K_Red，修正项 −(RT/nF)ln(K_Ox/K_Red) < 0，故标准还原电势降低。</p></div></details>
+
+<div class="sec-footer"><button data-check="s1" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="2">下一节 →</button></div>
+</section><section class="panel" id="s2">
+<h2>§2-2　电化学势</h2>
+<p class="subtitle">课件 p.10–14（S38–56）｜严格区分外电势 ψ、表面电势 χ、逸势 α 与电化学势 μ̄，逐一推导五类相界面的电化学平衡。</p>
+<h3>01　外电势 <span class="math-inline">ψ</span>、表面电势 <span class="math-inline">χ</span>、逸势 <span class="math-inline">α</span> 与电化学势 <span class="math-inline">μ̄</span>（S38–42）</h3>
+<div class="table-wrap"><table>
+<tr><th>符号与名称</th><th>单粒子物理含义</th><th>对电荷为 <span class="math-inline">z<sub>i</sub> e<sub>0</sub></span> 的粒子贡献项</th></tr>
+<tr><td><span class="math-inline">ψ</span>（外电势）</td><td>将单位正电荷从无限远真空移至相外紧邻表面处的静电势变化</td><td><span class="math-inline">z<sub>i</sub> e<sub>0</sub> ψ</span></td></tr>
+<tr><td><span class="math-inline">χ</span>（表面电势）</td><td>跨过相表面偶极层的静电势变化</td><td><span class="math-inline">z<sub>i</sub> e<sub>0</sub> χ</span></td></tr>
+<tr><td><span class="math-inline">μ<sub>i</sub></span>（化学势）</td><td>由物种本性、相态与浓度决定的纯化学贡献</td><td><span class="math-inline">μ<sub>i</sub></span>（单粒子计）</td></tr>
+<tr><td><span class="math-inline">α<sub>i</sub></span>（<strong>逸势</strong>，Real potential）</td><td>将化学势与表面电势项打包（本课核心符号，不引入内电势 <span class="math-inline">ϕ</span>）</td><td><span class="math-inline">α<sub>i</sub> = μ<sub>i</sub> + z<sub>i</sub> χ e<sub>0</sub></span></td></tr>
+<tr><td><span class="math-inline">μ̄<sub>i</sub></span>（电化学势）</td><td>计入外电势项后的总能量贡献</td><td><span class="math-inline">μ̄<sub>i</sub> = α<sub>i</sub> + z<sub>i</sub> ψ e<sub>0</sub></span></td></tr>
+</table></div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 由带电粒子从真空进入相内部的总能量变化出发，写出一般离子电化学势 <span class="math-inline">μ̄<sub>i</sub></span> 与金属中电子电化学势 <span class="math-inline">μ̄<sub>e</sub></span>（关联功函数 <span class="math-inline">W<sub>e</sub></span>）。</div>
+<p>① 将化学项与跨表面偶极层项合并定义为逸势 <span class="math-inline">α<sub>i</sub></span>，再加上相外静电势项（价数 <span class="math-inline">z<sub>i</sub></span> 带正负号）：</p>
+<div class="formula">α<sub>i</sub> = μ<sub>i</sub> + z<sub>i</sub> χ e<sub>0</sub>　　 μ̄<sub>i</sub> = μ<sub>i</sub> + z<sub>i</sub> χ e<sub>0</sub> + z<sub>i</sub> ψ e<sub>0</sub> = α<sub>i</sub> + z<sub>i</sub> ψ e<sub>0</sub></div>
+<p>② 对电子取 <span class="math-inline">z = -1</span>。中性金属（<span class="math-inline">ψ = 0</span>）将电子从费米能级移出至表面外真空所需最小功为功函数 <span class="math-inline">W<sub>e</sub></span>（或 <span class="math-inline">Φ</span>），故移入能即电子逸势 <span class="math-inline">α<sub>e</sub> = -W<sub>e</sub></span>：</p>
+<div class="formula">W<sub>e</sub> = -(μ<sub>e</sub> - χ<sub>e</sub> e<sub>0</sub>)　　 α<sub>e</sub> = -W<sub>e</sub> = μ<sub>e</sub> - χ<sub>e</sub> e<sub>0</sub></div>
+<div class="formula">μ̄<sub>e</sub> = μ<sub>e</sub> - χ<sub>e</sub> e<sub>0</sub> - ψ e<sub>0</sub> = α<sub>e</sub> - ψ e<sub>0</sub></div>
+<p>③ 若改用摩尔尺度 <span class="math-inline">μ<sub>i</sub> = μ<sub>i</sub><sup>θ</sup> + RTln a<sub>i</sub></span>，电性项对应改写为 <span class="math-inline">z<sub>i</sub> F χ</span> 与 <span class="math-inline">z<sub>i</sub> F ψ</span>；单粒子尺度中活度项为 <span class="math-inline">k<sub>b</sub> Tln a<sub>i</sub></span>，两者不可重复计入。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 逸势 <span class="math-inline">α</span> 包含化学势与表面偶极层贡献，电化学势 <span class="math-inline">μ̄</span> 再叠加外电势贡献；电子因带负电，两项电势贡献前均取负号。</div>
+<ul><li><strong>S41 课堂思考</strong>：将孤立金属球充电至相对无穷远几千伏的高电势，并不等于电子就能跨过表面逸出（几 <span class="math-inline">eV</span> 功函数）。必须区分球体相对无穷远的外电势差与金属表面局域势垒及表面电场强度，不能直接把千伏与几电子伏作数值比较。</li></ul>
+<h3>02　同种粒子跨相平衡通式（S43–44）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 设带电粒子（<span class="math-inline">z ≠ 0</span>）可在相 <span class="math-inline">1</span> 与相 <span class="math-inline">2</span> 之间自由交换，由平衡条件导出两相外电势差 <span class="math-inline">Δψ<sup>1/2</sup> = ψ<sub>1</sub> - ψ<sub>2</sub></span> 的通用公式。</div>
+<p>① 将 <span class="math-inline">1</span> 个粒子由相 <span class="math-inline">1</span> 移至相 <span class="math-inline">2</span> 的能量变化为 <span class="math-inline">μ̄<sub>2</sub> - μ̄<sub>1</sub></span>。达到动态平衡时净转移驱动力为零，即 <span class="math-inline">μ̄<sub>1</sub> = μ̄<sub>2</sub></span>：</p>
+<div class="formula">α<sub>1</sub> + z e<sub>0</sub> ψ<sub>1</sub> = α<sub>2</sub> + z e<sub>0</sub> ψ<sub>2</sub></div>
+<p>② 移项合并外电势项，两边同除以带符号电量 <span class="math-inline">z e<sub>0</sub></span>：</p>
+<div class="formula">z e<sub>0</sub>(ψ<sub>1</sub> - ψ<sub>2</sub>) = α<sub>2</sub> - α<sub>1</sub> 　 ⇒ 　 Δψ<sup>1/2</sup> = ψ<sub>1</sub> - ψ<sub>2</sub> = <span class="frac"><span>α<sub>2</sub> - α<sub>1</sub></span><span>z e<sub>0</sub></span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 跨相平衡要求可交换粒子的电化学势 <span class="math-inline">μ̄</span> 相等，而两相外电势 <span class="math-inline">ψ</span> 可以不同（形成接触或界面电势差）；中性粒子 <span class="math-inline">z=0</span> 时退化为化学势相等。</div>
+<h3>03　界面一：金属 <span class="math-inline">M</span> 与金属 <span class="math-inline">M'</span>（S45）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 两金属接触时可交换粒子为电子（<span class="math-inline">z = -1</span>），求接触电势差 <span class="math-inline">Δψ<sup>M/M'</sup></span>。</div>
+<p>① 令两金属电子电化学势相等：<span class="math-inline">α<sub>e</sub><sup>M</sup> - e<sub>0</sub>ψ<sup>M</sup> = α<sub>e</sub><sup>M'</sup> - e<sub>0</sub>ψ<sup>M'</sup></span>，整理得：</p>
+<div class="formula">e<sub>0</sub>(ψ<sup>M</sup> - ψ<sup>M'</sup>) = α<sub>e</sub><sup>M</sup> - α<sub>e</sub><sup>M'</sup></div>
+<p>② 代入 <span class="math-inline">α<sub>e</sub> = -W<sub>e</sub></span>，得 <span class="math-inline">Δψ<sup>M/M'</sup> = <span class="frac"><span>W<sub>e</sub><sup>M'</sup> - W<sub>e</sub><sup>M</sup></span><span>e<sub>0</sub></span></span></span>。代入 S40 数据 <span class="math-inline">W<sub>e</sub><sup>Cu</sup> = 4.65 eV</span>、<span class="math-inline">W<sub>e</sub><sup>Zn</sup> = 4.30 eV</span>，得 <span class="math-inline">ψ<sup>Cu</sup> - ψ<sup>Zn</sup> = 4.30 - 4.65 = -0.35 V</span>。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 功函数较低的 <span class="math-inline">Zn</span> 电子能级较高，接触瞬间电子由 <span class="math-inline">Zn</span> 流向 <span class="math-inline">Cu</span>，平衡后两金属 <span class="math-inline">μ̄<sub>e</sub></span> 相等且 <span class="math-inline">Cu</span> 外电势比 <span class="math-inline">Zn</span> 低 <span class="math-inline">0.35 V</span>。</div>
+<h3>04　界面二：金属 <span class="math-inline">Fe</span> 与其盐溶液 <span class="math-inline">S</span>（S46–48）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 按课件固相离子模型，令 <span class="math-inline">Fe<sup>2+</sup></span> 在铁相与溶液相 <span class="math-inline">S</span> 间达平衡，求出铁电极中的电子电化学势 <span class="math-inline">μ̄<sub>e</sub><sup>Fe</sup></span> 并验证其与 §2-1 循环式一致。</div>
+<p>① 由 <span class="math-inline">Fe<sup>2+</sup></span>（<span class="math-inline">z = +2</span>）跨相平衡 <span class="math-inline">α<sub>Fe<sup>2+</sup></sub><sup>Fe</sup> + 2e<sub>0</sub>ψ<sup>Fe</sup> = α<sub>Fe<sup>2+</sup></sub><sup>S</sup> + 2e<sub>0</sub>ψ<sup>S</sup></span> 解出 <span class="math-inline">ψ<sup>Fe</sup></span>：</p>
+<div class="formula">ψ<sup>Fe</sup> = ψ<sup>S</sup> + <span class="frac"><span>α<sub>Fe<sup>2+</sup></sub><sup>S</sup> - α<sub>Fe<sup>2+</sup></sub><sup>Fe</sup></span><span>2e<sub>0</sub></span></span></div>
+<p>② 代入 <span class="math-inline">μ̄<sub>e</sub><sup>Fe</sup> = α<sub>e</sub><sup>Fe</sup> - e<sub>0</sub>ψ<sup>Fe</sup></span> 消去 <span class="math-inline">e<sub>0</sub></span>：</p>
+<div class="formula">μ̄<sub>e</sub><sup>Fe</sup> = α<sub>e</sub><sup>Fe</sup> - <span class="frac"><span>α<sub>Fe<sup>2+</sup></sub><sup>S</sup> - α<sub>Fe<sup>2+</sup></sub><sup>Fe</sup></span><span>2</span></span> - e<sub>0</sub>ψ<sup>S</sup></div>
+<p>③ 按 S48 以气相为零并用焓估算：<span class="math-inline">α<sub>Fe<sup>2+</sup></sub><sup>Fe</sup> = -(Δ H<sub>gas</sub> + I + 2α<sub>e</sub><sup>Fe</sup>)</span>、<span class="math-inline">α<sub>Fe<sup>2+</sup></sub><sup>S</sup> = -Δ H<sub>水合</sub></span>，代入上式后前后 <span class="math-inline">α<sub>e</sub><sup>Fe</sup></span> 精确抵消：</p>
+<div class="formula">μ̄<sub>e</sub><sup>Fe</sup> = -<span class="frac"><span>Δ H<sub>gas</sub> + I - Δ H<sub>水合</sub></span><span>2</span></span> - e<sub>0</sub>ψ<sup>S</sup></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 取溶液外电势 <span class="math-inline">ψ<sup>S</sup> = 0</span> 即严格还原 §2-1 Born–Haber 循环公式（严格热力学表达应将焓换为相应自由能）。</div>
+<h3>05　界面三：气体电极 <span class="math-inline">Pt | H<sub>2</sub> | H<sup>+</sup></span>（S49–50）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 沿用 S49–50 记号（上标 <span class="math-inline">H<sub>2</sub></span> 表示氢相，<span class="math-inline">S</span> 表示溶液相，忽略氢相表面电势），联立电子平衡与质子平衡，证明氢电极平衡电子能级与惰性电极 <span class="math-inline">Pt</span> 材料无关。</div>
+<p>① <span class="math-inline">Pt</span> 与氢相之间的电子平衡：<span class="math-inline">μ̄<sub>e</sub><sup>Pt</sup> = α<sub>e</sub><sup>Pt</sup> - e<sub>0</sub>ψ<sup>Pt</sup> = μ<sub>e</sub><sup>H<sub>2</sub></sup> - e<sub>0</sub>ψ<sup>H<sub>2</sub></sup></span>。</p>
+<p>② 氢相与溶液之间的质子平衡：<span class="math-inline">μ<sub>H<sup>+</sup></sub><sup>H<sub>2</sub></sup> + e<sub>0</sub>ψ<sup>H<sub>2</sub></sup> = α<sub>H<sup>+</sup></sub><sup>S</sup> + e<sub>0</sub>ψ<sup>S</sup></span>，解得 <span class="math-inline">e<sub>0</sub>ψ<sup>H<sub>2</sub></sup> = α<sub>H<sup>+</sup></sub><sup>S</sup> - μ<sub>H<sup>+</sup></sub><sup>H<sub>2</sub></sup> + e<sub>0</sub>ψ<sup>S</sup></span>。</p>
+<p>③ 将第②步代入第①步右侧消去 <span class="math-inline">e<sub>0</sub>ψ<sup>H<sub>2</sub></sup></span>：</p>
+<div class="formula">μ̄<sub>e</sub><sup>Pt</sup> = μ<sub>e</sub><sup>H<sub>2</sub></sup> + μ<sub>H<sup>+</sup></sub><sup>H<sub>2</sub></sup> - α<sub>H<sup>+</sup></sub><sup>S</sup> - e<sub>0</sub>ψ<sup>S</sup></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 最终表达式完全不含惰性电极 <span class="math-inline">Pt</span> 的任何材料参数，证明惰性载体只影响反应动力学与极化，而不改变热力学平衡电势。</div>
+<h3>06　界面四：惰性电极 <span class="math-inline">Pt</span> 与变价离子 <span class="math-inline">Fe<sup>3+</sup>, Fe<sup>2+</sup></span>（S51–52）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 由界面氧化还原反应平衡 <span class="math-inline">Fe<sup>3+</sup> + e<sup>-</sup> ⇌ Fe<sup>2+</sup></span> 直接写出 <span class="math-inline">Pt</span> 电极的电子电化学势（注意不同价态离子不能当作同种粒子跨相平衡）。</div>
+<p>① 反应平衡要求反应物电化学势之和等于生成物电化学势：<span class="math-inline">μ̄<sub>Fe<sup>3+</sup></sub><sup>S</sup> + μ̄<sub>e</sub><sup>Pt</sup> = μ̄<sub>Fe<sup>2+</sup></sub><sup>S</sup></span>。</p>
+<p>② 移项并展开两离子的外电势项（<span class="math-inline">+2e<sub>0</sub>ψ<sup>S</sup> - 3e<sub>0</sub>ψ<sup>S</sup> = -e<sub>0</sub>ψ<sup>S</sup></span>）：</p>
+<div class="formula">μ̄<sub>e</sub><sup>Pt</sup> = (α<sub>Fe<sup>2+</sup></sub><sup>S</sup> + 2e<sub>0</sub>ψ<sup>S</sup>) - (α<sub>Fe<sup>3+</sup></sub><sup>S</sup> + 3e<sub>0</sub>ψ<sup>S</sup>) = α<sub>Fe<sup>2+</sup></sub><sup>S</sup> - α<sub>Fe<sup>3+</sup></sub><sup>S</sup> - e<sub>0</sub>ψ<sup>S</sup> = -Δ G<sub>e</sub> - e<sub>0</sub>ψ<sup>S</sup></div>
+<p>③ 代入 S52 循环近似 <span class="math-inline">Δ G<sub>e</sub> ≈ Δ H<sub>水合</sub>(Fe<sup>2+</sup>) + I<sub>3</sub> - Δ H<sub>水合</sub>(Fe<sup>3+</sup>)</span> 并令 <span class="math-inline">ψ<sup>S</sup>=0</span>，与 §2-1 结果一致。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 惰性电极上变价电对的平衡电子能级仅由溶液中氧化态与还原态离子的逸势差决定，同样与 <span class="math-inline">Pt</span> 材质无关。</div>
+<h3>07　界面五：金属/难溶盐/溶液 <span class="math-inline">Ag | AgCl | Cl<sup>-</sup></span>（S53–56）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 联立 <span class="math-inline">Ag/AgCl</span> 界面的 <span class="math-inline">Ag<sup>+</sup></span> 平衡与 <span class="math-inline">AgCl/S</span> 界面的 <span class="math-inline">Cl<sup>-</sup></span> 平衡，消去中间相外电势 <span class="math-inline">ψ<sup>AgCl</sup></span>，求 <span class="math-inline">μ̄<sub>e</sub><sup>Ag</sup></span>。</div>
+<p>① 分别对 <span class="math-inline">Ag<sup>+</sup></span>（<span class="math-inline">z=+1</span>）与 <span class="math-inline">Cl<sup>-</sup></span>（<span class="math-inline">z=-1</span>，因负号交换分子顺序）应用跨相平衡通式：</p>
+<div class="formula">ψ<sup>Ag</sup> - ψ<sup>AgCl</sup> = <span class="frac"><span>α<sub>Ag<sup>+</sup></sub><sup>AgCl</sup> - α<sub>Ag<sup>+</sup></sub><sup>Ag</sup></span><span>e<sub>0</sub></span></span>　　 ψ<sup>AgCl</sup> - ψ<sup>S</sup> = <span class="frac"><span>α<sub>Cl<sup>-</sup></sub><sup>AgCl</sup> - α<sub>Cl<sup>-</sup></sub><sup>S</sup></span><span>e<sub>0</sub></span></span></div>
+<p>② 两式相加消去 <span class="math-inline">ψ<sup>AgCl</sup></span>，同乘 <span class="math-inline">e<sub>0</sub></span> 解出 <span class="math-inline">e<sub>0</sub>ψ<sup>Ag</sup></span>：</p>
+<div class="formula">e<sub>0</sub>ψ<sup>Ag</sup> = α<sub>Ag<sup>+</sup></sub><sup>AgCl</sup> - α<sub>Ag<sup>+</sup></sub><sup>Ag</sup> + α<sub>Cl<sup>-</sup></sub><sup>AgCl</sup> - α<sub>Cl<sup>-</sup></sub><sup>S</sup> + e<sub>0</sub>ψ<sup>S</sup></div>
+<p>③ 代入 <span class="math-inline">μ̄<sub>e</sub><sup>Ag</sup> = α<sub>e</sub><sup>Ag</sup> - e<sub>0</sub>ψ<sup>Ag</sup></span>（定温下两固相各项均为常数）：</p>
+<div class="formula">μ̄<sub>e</sub><sup>Ag</sup> = α<sub>e</sub><sup>Ag</sup> - (α<sub>Ag<sup>+</sup></sub><sup>AgCl</sup> - α<sub>Ag<sup>+</sup></sub><sup>Ag</sup> + α<sub>Cl<sup>-</sup></sub><sup>AgCl</sup> - α<sub>Cl<sup>-</sup></sub><sup>S</sup>) - e<sub>0</sub>ψ<sup>S</sup></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 溶液中 <span class="math-inline">α<sub>Cl<sup>-</sup></sub><sup>S</sup></span> 在 <span class="math-inline">μ̄<sub>e</sub><sup>Ag</sup></span> 前取正号，换算为还原电势 <span class="math-inline">φ</span> 时反号，因此 <span class="math-inline">Cl<sup>-</sup></span> 活度升高导致电极电势降低。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 3 题　</strong>已知某二价阳离子在相 1 中的逸势比相 2 低 0.60 eV（即 α₂ − α₁ = +0.60 eV），求平衡外电势差 ψ₁ − ψ₂。若换为逸势差完全相同的一价阴离子，ψ₁ − ψ₂ 又为多少？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>由通式 Δψ^(1/2) = ψ₁ − ψ₂ = (α₂ − α₁)/(z e₀)：二价阳离子 z = +2，得 +0.60 / (+2) = +0.30 V；一价阴离子 z = −1，得 +0.60 / (−1) = −0.60 V。</p></div></details><div class="quiz-card"><p><strong>第 4 题　</strong>Cu 与 Zn 的功函数分别为 4.65 eV 和 4.30 eV。两者直接接触瞬间电子向哪一侧转移？平衡后什么物理量相等？将氢电极的 Pt 换成另一种理想惰性电子导体，热力学平衡电势会改变吗？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>中性 Zn 逸势 α_e = −4.30 eV 高于 Cu 的 −4.65 eV，故接触瞬间电子由 Zn 向 Cu 转移；平衡后两金属电子电化学势 μ̄_e 相等，且 ψ^Cu − ψ^Zn = −0.35 V。氢电极平衡能级表达式已消去惰性载体材料参数，因此理想平衡电势不变。</p></div></details>
+
+<div class="sec-footer"><button data-check="s2" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="3">下一节 →</button></div>
+</section><section class="panel" id="s3">
+<h2>§2-3　原电池电动势</h2>
+<p class="subtitle">课件 p.15–16（S57–64）｜吃透同材质引线抵消逸势、EMF 界面阶梯与三串联电容模型、串并联规律及车用 300 V 电池组分析。</p>
+<h3>01　<span class="math-inline">EMF</span> 定义与为何必须使用同材质引线（S57–58）</h3>
+<p><strong>原电池电动势（<span class="math-inline">EMF</span>）</strong>在本课中指两电极均处于热力学平衡、无净电流通过时，电池两端同材质引线间的电势差大小（正值，单位 <span class="math-inline">V</span>；全章统一记为 <span class="math-inline">EMF</span>）。若开路状态下仍存在不可逆混合反应或显著液接扩散，实测开路电压未必等于理想可逆 <span class="math-inline">EMF</span>。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 对完整测量回路 <span class="math-inline">Cu' | Zn | S<sub>1</sub> | S<sub>2</sub> | Cu</span>（左端 <span class="math-inline">Cu'</span> 为焊在锌片上的铜引线），证明只有两端采用同材质引线，伏特表才准确测得两电极间电子电化学势差。</div>
+<p>① 两端引线同材质、同温度、同表面状态，故逸势相等：<span class="math-inline">α<sub>e</sub><sup>Cu</sup> = α<sub>e</sub><sup>Cu'</sup></span>。分别代入 <span class="math-inline">μ̄<sub>e</sub> = α<sub>e</sub> - e<sub>0</sub>ψ</span> 后相减，逸势项精确抵消：</p>
+<div class="formula">μ̄<sub>e</sub><sup>Cu</sup> - μ̄<sub>e</sub><sup>Cu'</sup> = -e<sub>0</sub>(ψ<sup>Cu</sup> - ψ<sup>Cu'</sup>)</div>
+<p>② 取绝对值并除以 <span class="math-inline">e<sub>0</sub></span>（正端 <span class="math-inline">Cu</span> 电子能级更低、外电势更高）：</p>
+<div class="formula">EMF = <span class="frac"><span>|μ̄<sub>e</sub><sup>Cu</sup> - μ̄<sub>e</sub><sup>Cu'</sup>|</span><span>e<sub>0</sub></span></span> = |ψ<sup>Cu</sup> - ψ<sup>Cu'</sup>| = ψ<sup>Cu</sup> - ψ<sup>Cu'</sup></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 同材质端子使逸势项相消，仪表才能读出两端外电势差；单个相界面的绝对电势差始终无法孤立测量。</div>
+<h3>02　界面电势阶梯与三串联电容模型（S58–60）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将总电势差 <span class="math-inline">ψ<sup>Cu</sup> - ψ<sup>Cu'</sup></span> 按路径 <span class="math-inline">Cu' → Zn → S<sub>1</sub> → S<sub>2</sub> → Cu</span> 逐段拆解，规定 <span class="math-inline">Δψ<sup>A/B</sup> = ψ<sup>A</sup> - ψ<sup>B</sup></span>，并关联各相界面的逸势与串联电容模型。</div>
+<p>① 在 <span class="math-inline">ψ<sup>Cu</sup> - ψ<sup>Cu'</sup></span> 中依次加减 <span class="math-inline">ψ<sup>S<sub>2</sub></sup>, ψ<sup>S<sub>1</sub></sup>, ψ<sup>Zn</sup></span>（每个内部节点一正一负抵消）：</p>
+<div class="formula">EMF = (ψ<sup>Cu</sup> - ψ<sup>S<sub>2</sub></sup>) + (ψ<sup>S<sub>2</sub></sup> - ψ<sup>S<sub>1</sub></sup>) + (ψ<sup>S<sub>1</sub></sup> - ψ<sup>Zn</sup>) + (ψ<sup>Zn</sup> - ψ<sup>Cu'</sup>)</div>
+<p>② S58–60 暂忽略液接电势（令 <span class="math-inline">ψ<sup>S<sub>2</sub></sup> = ψ<sup>S<sub>1</sub></sup></span>），保留三处界面电势差（任一段交换上下标须取负号）：</p>
+<div class="formula">EMF = Δψ<sup>Cu/S<sub>2</sub></sup> + Δψ<sup>S<sub>1</sub>/Zn</sup> + Δψ<sup>Zn/Cu'</sup></div>
+<p>③ 代入 §2-2 推导的金属/溶液与金属/金属界面公式，全部追溯到各相逸势：</p>
+<div class="formula">EMF = <span class="frac"><span>α<sub>Cu<sup>2+</sup></sub><sup>S<sub>2</sub></sup> - α<sub>Cu<sup>2+</sup></sub><sup>Cu</sup></span><span>2e<sub>0</sub></span></span> - <span class="frac"><span>α<sub>Zn<sup>2+</sup></sub><sup>S<sub>1</sub></sup> - α<sub>Zn<sup>2+</sup></sub><sup>Zn</sup></span><span>2e<sub>0</sub></span></span> + <span class="frac"><span>α<sub>e</sub><sup>Zn</sup> - α<sub>e</sub><sup>Cu'</sup></span><span>e<sub>0</sub></span></span></div>
+<p>④ <strong>串联电容模型</strong>：三处界面均存在分离电荷与电势跃变，开路时等效为三个带极性方向的串联双电层电容；小扰动下各串联电容增量电荷同为 <span class="math-inline">δ Q</span>，故 <span class="math-inline">δ V = Σ δ Q / C<sub>i</sub></span>，即 <span class="math-inline"><span class="frac"><span>1</span><span>C<sub>串</sub></span></span> = Σ <span class="frac"><span>1</span><span>C<sub>i</sub></span></span></span>。持续向外放电还必须依赖电极氧化还原反应与液相传质。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> <span class="math-inline">EMF</span> 是全回路所有串联界面电势差的代数和；若液接电势不可忽略，只需将 <span class="math-inline">Δψ<sup>S<sub>2</sub>/S<sub>1</sub></sup></span> 按同一方向加回路径即可。</div>
+<h3>03　原电池串联与车用 <span class="math-inline">300 V</span> 电池组分析（S61–62）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将两节电池首尾相连，利用公共连接导体达到电子平衡的条件，推导串联总电动势并判断单体内局部电极电势是否发生改变。</div>
+<p>① 设两节同向串联电池端点外电势依次为 <span class="math-inline">ψ<sub>0</sub>, ψ<sub>1</sub>, ψ<sub>2</sub></span>。公共导体接触后电子电化学势拉平，两节端电压直接相加消去公共节点 <span class="math-inline">ψ<sub>1</sub></span>：</p>
+<div class="formula">EMF<sub>总</sub> = (ψ<sub>1</sub> - ψ<sub>0</sub>) + (ψ<sub>2</sub> - ψ<sub>1</sub>) = ψ<sub>2</sub> - ψ<sub>0</sub> = EMF<sub>1</sub> + EMF<sub>2</sub></div>
+<p>② 串联只是把各单体内部所有相的外电势整体平移同一常数 <span class="math-inline">Δψ</span>，因此任一界面局部电势差 <span class="math-inline">(ψ<sub>A</sub> + Δψ) - (ψ<sub>B</sub> + Δψ) = ψ<sub>A</sub> - ψ<sub>B</sub></span> 保持不变。</p>
+<p>③ <strong>S62 车用 <span class="math-inline">300 V</span> 电池组解析</strong>：以 <span class="math-inline">100</span> 节 <span class="math-inline">3.20 V</span> 单体串联为例，组端总电压达 <span class="math-inline">320 V</span>；末节电池两端相对电池组负端虽分别为 <span class="math-inline">316.8 V</span> 与 <span class="math-inline">320 V</span>，但跨越末节自身的压差仍仅为 <span class="math-inline">3.20 V</span>——高压绝不是加在单个电极界面上。任意相邻两相同单体内同种本地参比电极之间外电势约差一节单体电压，而单体内某极相对本地参比的电极电势仅由该单体局部状态决定。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 串联叠加的是电池组总端电压，各单体的电势阶梯整体平移，单个电极界面的局部电势差并不因串联节数增加而击穿。</div>
+<h3>04　原电池并联环流与常见电池分类（S63–64）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将电动势分别为 <span class="math-inline">EMF<sub>1</sub> > EMF<sub>2</sub></span>、内阻为 <span class="math-inline">r<sub>1</sub>, r<sub>2</sub> > 0</span> 的两节电池同极并联且外电路开路，求初始内部环流大小与方向。</div>
+<p>① 设电流 <span class="math-inline">I</span> 自电池 1 正端流向电池 2 正端：电池 1 处于放电态，端电压 <span class="math-inline">V<sub>1</sub> = EMF<sub>1</sub> - I r<sub>1</sub></span>；电池 2 处于受充态，端电压 <span class="math-inline">V<sub>2</sub> = EMF<sub>2</sub> + I r<sub>2</sub></span>。</p>
+<p>② 并联两端电压相等（<span class="math-inline">V<sub>1</sub> = V<sub>2</sub></span>），解出初始环流：</p>
+<div class="formula">EMF<sub>1</sub> - I r<sub>1</sub> = EMF<sub>2</sub> + I r<sub>2</sub> 　 ⇒ 　 I = <span class="frac"><span>EMF<sub>1</sub> - EMF<sub>2</sub></span><span>r<sub>1</sub> + r<sub>2</sub></span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 同电动势并联无初始环流，可增大总容量与供流能力；电动势不等时高电动势电池向低电动势电池内部充电发热。</div>
+<ul><li><strong>常见原电池举例（S64）</strong>：<strong>一次电池</strong>（设计为不可反复充电）包括锌银电池、碱性锌锰电池、锌空电池；<strong>二次电池</strong>（可反复充放电）包括铅酸蓄电池、镍氢电池、镍镉电池、锂离子电池。</li></ul>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 5 题　</strong>某锌铜电池的三段界面电势差按 S60 路径方向（右减左）代数和为 1.100 V，若实测液接电势差 Δψ^(S₂/S₁) = ψ^(S₂) − ψ^(S₁) = −0.012 V，求实际电池电动势。若改记 Δψ^(S₁/S₂) = +0.012 V，算式应如何写？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>按同一路径（右端减左端）加回液接项：EMF = 1.100 + (−0.012) = 1.088 V。若改用反向记号 Δψ^(S₁/S₂) = +0.012 V，则算式写作 1.100 − Δψ^(S₁/S₂) = 1.100 − 0.012 = 1.088 V，结果完全一致。</p></div></details><div class="quiz-card"><p><strong>第 6 题　</strong>将 100 节标称 3.20 V 的单体电池同向串联成 320 V 车用电池组，第 100 节单体自身两端跨压为多少？另有两节电动势 1.50 V 与 1.40 V、内阻均为 0.10 Ω 的电池同极并联（外部开路），求简化模型下的初始环流大小与方向。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>第 100 节单体两端相对总负端分别为 316.8 V 和 320.0 V，其自身跨端电压仍为 320.0 − 316.8 = 3.20 V。并联初始环流 I = (1.50 − 1.40) / (0.10 + 0.10) = 0.50 A，方向由 1.50 V 电池正端流向 1.40 V 电池正端（高电动势向低电动势充电）。</p></div></details>
+
+<div class="sec-footer"><button data-check="s3" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="4">下一节 →</button></div>
+</section><section class="panel" id="s4">
+<h2>§2-4　液-液界面电势差</h2>
+<p class="subtitle">课件 p.17–19（S65–73）｜吃透 PEM 膜与多孔膜机制差异、Henderson 公式及 1:1 盐特例推导、液接对 EMF 的方向判断与盐桥原理。</p>
+<h3>01　液接电势的成因：PEM 膜 vs 多孔膜（S65–66）</h3>
+<p>当电化学池两室采用不同电解质或不同浓度溶液、以半透膜或多孔膜分隔时，界面两侧离子浓度差引起离子扩散。由于阴阳离子扩散速率不同，界面两侧出现微弱电荷分离并形成双电层，所对应的电势差称为<strong>液接电势</strong>（液体接界电势，本章理论推导主记 <span class="math-inline">Δψ</span>，盐桥算例记 <span class="math-inline">E<sub>j</sub></span>，实验测量图记 <span class="math-inline">Δφ<sub>D</sub></span>）。</p>
+<div class="table-wrap"><table>
+<tr><th>隔膜类型</th><th>左侧 <span class="math-inline">2 M HCl</span> / 右侧 <span class="math-inline">1 M HCl</span> 界面机制</th><th>热力学稳定性</th></tr>
+<tr><td>PEM 膜（质子交换膜）</td><td>仅允许 <span class="math-inline">H<sup>+</sup></span> 向右扩散，右侧带正电、左侧带负电；建立指向左的电场驱动 <span class="math-inline">H<sup>+</sup></span> 向左迁移，直至 <span class="math-inline">H<sup>+</sup></span> 扩散与迁移精确平衡</td><td>阴离子受阻，<span class="math-inline">H<sup>+</sup></span> 可建立准平衡膜电势</td></tr>
+<tr><td>多孔膜</td><td><span class="math-inline">H<sup>+</sup></span> 与 <span class="math-inline">Cl<sup>-</sup></span> 同时向右扩散，但 <span class="math-inline">D<sub>H<sup>+</sup></sub> ≫ D<sub>Cl<sup>-</sup></sub></span>，导致右侧正电、左侧负电；向左电场减慢 <span class="math-inline">H<sup>+</sup></span> 净扩散、加速 <span class="math-inline">Cl<sup>-</sup></span> 净扩散，界面形成暂稳双电层</td><td><strong>热力学不稳定体系</strong>，两液扩散持续进行直至完全混匀</td></tr>
+</table></div>
+<h3>02　液接电势三类划分与 Henderson 公式（S67–68）</h3>
+<p><strong>一、三类液接电势（S67）</strong>：</p>
+<ol><li>电解质相同、浓度不同，如 <span class="math-inline">HCl(a<sub>1</sub>) | HCl(a<sub>2</sub>)</span> —— <strong>浓差电势</strong>；</li><li>浓度相同、电解质不同（或有一种离子不同），如 <span class="math-inline">HCl(a) | KCl(a)</span>；</li><li>浓度和电解质完全不同，如 <span class="math-inline">HCl(a<sub>1</sub>) | CuSO<sub>4</sub>(a<sub>2</sub>)</span>。</li></ol>
+<p><strong>二、Henderson 通用公式（S67）</strong>：设液接界面左侧为 <span class="math-inline">α</span> 相、右侧为 <span class="math-inline">β</span> 相，记 <span class="math-inline">Δψ = ψ(β) - ψ(α)</span>，各离子迁移率大小记为 <span class="math-inline">u<sub>i</sub></span>（正值）：</p>
+<div class="formula">Δψ = <span class="frac"><span>Σ <span class="frac"><span>|z<sub>i</sub>| u<sub>i</sub></span><span>z<sub>i</sub></span></span> [c<sub>i</sub>(β) - c<sub>i</sub>(α)]</span><span>Σ |z<sub>i</sub>| u<sub>i</sub> [c<sub>i</sub>(β) - c<sub>i</sub>(α)]</span></span>·<span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>Σ |z<sub>i</sub>| u<sub>i</sub> c<sub>i</sub>(α)</span><span>Σ |z<sub>i</sub>| u<sub>i</sub> c<sub>i</sub>(β)</span></span></div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S67 将公式中的离子迁移率 <span class="math-inline">u<sub>i</sub></span> 全部误印作化学势符号 <span class="math-inline">μ<sub>i</sub></span>，阅读与背诵时务必改回离子迁移率 <span class="math-inline">u<sub>i</sub></span>（绝对值形式），切勿与化学势 <span class="math-inline">μ<sub>i</sub></span> 混淆。</div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从 Henderson 通用公式出发，对 <span class="math-inline">1:1</span> 型单一电解质浓差界面（左侧 <span class="math-inline">a<sub>1</sub></span>、右侧 <span class="math-inline">a<sub>2</sub></span>，以 <span class="math-inline">HCl</span> 为例）消去公共浓度因子，并结合 Nernst–Einstein 方程写出迁移数形式与扩散系数形式。</div>
+<p>① 对 <span class="math-inline">1:1</span> 型电解质 <span class="math-inline">HCl</span>，阳离子 <span class="math-inline">z<sub>+</sub> = +1</span>、阴离子 <span class="math-inline">z<sub>-</sub> = -1</span>，且同侧 <span class="math-inline">c<sub>+</sub> = c<sub>-</sub> = c</span>。代入 Henderson 公式分子与分母：</p>
+<div class="formula">分子 = (+1)u<sub>+</sub>(c<sub>2</sub> - c<sub>1</sub>) + (-1)u<sub>-</sub>(c<sub>2</sub> - c<sub>1</sub>) = (u<sub>+</sub> - u<sub>-</sub>)(c<sub>2</sub> - c<sub>1</sub>)</div>
+<div class="formula">分母 = u<sub>+</sub>(c<sub>2</sub> - c<sub>1</sub>) + u<sub>-</sub>(c<sub>2</sub> - c<sub>1</sub>) = (u<sub>+</sub> + u<sub>-</sub>)(c<sub>2</sub> - c<sub>1</sub>)</div>
+<p>② 约去 <span class="math-inline">(c<sub>2</sub> - c<sub>1</sub>)</span>，识别出迁移数定义 <span class="math-inline">t<sub>+</sub> = <span class="frac"><span>u<sub>+</sub></span><span>u<sub>+</sub> + u<sub>-</sub></span></span></span>、<span class="math-inline">t<sub>-</sub> = <span class="frac"><span>u<sub>-</sub></span><span>u<sub>+</sub> + u<sub>-</sub></span></span></span>；对数项内同时约去 <span class="math-inline">(u<sub>+</sub> + u<sub>-</sub>)</span>，并用活度 <span class="math-inline">a</span> 替代浓度 <span class="math-inline">c</span>、交换分子分母同时给前面变号：</p>
+<div class="formula">Δψ = (t<sub>+</sub> - t<sub>-</sub>)<span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>a<sub>1</sub></span><span>a<sub>2</sub></span></span> = (t<sub>-</sub> - t<sub>+</sub>)<span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>a<sub>2</sub></span><span>a<sub>1</sub></span></span></div>
+<p>③ 由 Nernst–Einstein 方程 <span class="math-inline">D<sub>i</sub> = <span class="frac"><span>RT</span><span>|z<sub>i</sub>| F</span></span> u<sub>i</sub></span>（<span class="math-inline">1:1</span> 盐中 <span class="math-inline">u<sub>i</sub> ∝ D<sub>i</sub></span>），代入 <span class="math-inline">t<sub>+</sub> = <span class="frac"><span>D<sub>+</sub></span><span>D<sub>+</sub> + D<sub>-</sub></span></span></span> 与 <span class="math-inline">t<sub>-</sub> = <span class="frac"><span>D<sub>-</sub></span><span>D<sub>+</sub> + D<sub>-</sub></span></span></span>：</p>
+<div class="formula">Δψ = <span class="frac"><span>D<sub>Cl<sup>-</sup></sub> - D<sub>H<sup>+</sup></sub></span><span>D<sub>Cl<sup>-</sup></sub> + D<sub>H<sup>+</sup></sub></span></span>·<span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>a<sub>2</sub></span><span>a<sub>1</sub></span></span></div>
+<p>④ <strong>符号自检</strong>：对 <span class="math-inline">HCl(0.1 M) | HCl(0.01 M)</span>（<span class="math-inline">a<sub>1</sub> = 0.1, a<sub>2</sub> = 0.01</span>，用第一章极限迁移数 <span class="math-inline">t<sub>H<sup>+</sup></sub> = 0.8207, t<sub>Cl<sup>-</sup></sub> = 0.1793</span>，<span class="math-inline">298.15 K</span> 下 <span class="math-inline">RT/F = 0.025693 V</span>）：<span class="math-inline">Δψ = (0.1793 - 0.8207) × 0.025693 × ln(0.1) = +37.94 mV > 0</span>，稀溶液侧 <span class="math-inline">β</span> 带正电，与 <span class="math-inline">H<sup>+</sup></span> 扩散更快完全吻合。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> <span class="math-inline">1:1</span> 盐浓差液接电势正比于 <span class="math-inline">(t<sub>-</sub> - t<sub>+</sub>)</span>（等价于 <span class="math-inline"><span class="frac"><span>D<sub>-</sub> - D<sub>+</sub></span><span>D<sub>-</sub> + D<sub>+</sub></span></span></span>）；阴阳离子迁移速率越接近，液接电势越趋近于零。</div>
+<h3>03　液接电势对原电池 <span class="math-inline">EMF</span> 的影响与测量（S69–71）</h3>
+<ul><li><strong>串联接入</strong>：液接电势以<strong>串联</strong>形式接入电池电势阶梯图与等效电容回路（位于 <span class="math-inline">S<sub>1</sub></span> 与 <span class="math-inline">S<sub>2</sub></span> 之间），即总 <span class="math-inline">EMF</span> 增加一项 <span class="math-inline">Δψ<sup>S<sub>2</sub>/S<sub>1</sub></sup> = ψ<sup>S<sub>2</sub></sup> - ψ<sup>S<sub>1</sub></sup></span>。</li><li><strong>提升还是削弱判断规则（S70）</strong>：</li><li>溶液相界面双电层电场方向由<strong>正极侧指向负极侧</strong>（<span class="math-inline">S<sub>2</sub></span> 侧正、<span class="math-inline">S<sub>1</sub></span> 侧负，<span class="math-inline">Δψ<sup>S<sub>2</sub>/S<sub>1</sub></sup> > 0</span>）时，<strong>提升</strong>电池电动势；</li><li>溶液相界面双电层电场方向由<strong>负极侧指向正极侧</strong>（<span class="math-inline">S<sub>2</sub></span> 侧负、<span class="math-inline">S<sub>1</sub></span> 侧正，<span class="math-inline">Δψ<sup>S<sub>2</sub>/S<sub>1</sub></sup> < 0</span>）时，<strong>削弱</strong>电池电动势。</li><li><strong>物理本质与量级（S70）</strong>：液接电势源于离子浓度差，<strong>只涉及混合熵变、没有内能变化</strong>，数值通常在<strong>几十毫伏以内</strong>。</li><li><strong>实验测量（S71）</strong>：用两个相同参比电极夹持多孔膜测得 <span class="math-inline">Δφ<sub>D</sub> = (t<sub>-</sub> - t<sub>+</sub>)<span class="frac"><span>RT</span><span>zF</span></span>ln<span class="frac"><span>a<sub>2</sub></span><span>a<sub>1</sub></span></span></span>；改用仅透过阳离子的阳离子交换膜（<span class="math-inline">t<sub>+</sub> = 1, t<sub>-</sub> = 0</span>）时，测得幅值达最大 <span class="math-inline">|Δφ<sub>D</sub>| = |<span class="frac"><span>RT</span><span>zF</span></span>ln<span class="frac"><span>a<sub>2</sub></span><span>a<sub>1</sub></span></span>|</span>。</li></ul>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S70 左图（提升电动势情形）下方误将 <span class="math-inline">Δψ<sup>S<sub>2</sub>/S<sub>1</sub></sup> > 0</span> 印作 <span class="math-inline">Δψ<sup>S<sub>1</sub>/S<sub>1</sub></sup> > 0</span>，结合图注电荷分布与右图 <span class="math-inline">Δψ<sup>S<sub>2</sub>/S<sub>1</sub></sup> < 0</span>，应校正为 <span class="math-inline">Δψ<sup>S<sub>2</sub>/S<sub>1</sub></sup> > 0</span>。</div>
+<h3>04　盐桥的原理、选型与使用注意（S72–73）</h3>
+<p><strong>盐桥</strong>是在 U 形管内填充高浓度盐溶液与琼脂制成的胶状物。在盐桥与电池电解液的两个接触界面上，由于盐桥内离子浓度远高于电解液，担负界面电荷传输的主要是盐桥中正负迁移数极接近的离子，从而将液接电势压低至近乎为零。</p>
+<div class="table-wrap"><table>
+<tr><th>常见盐桥电解质（S72）</th><th><span class="math-inline">KCl</span></th><th><span class="math-inline">KNO<sub>3</sub></span></th><th><span class="math-inline">CsCl</span></th><th><span class="math-inline">NH<sub>4</sub>I</span>（PPT 写 <span class="math-inline">H<sub>4</sub>N-I</span>）</th></tr>
+<tr><td>迁移数 <span class="math-inline">t<sub>+</sub>, t<sub>-</sub></span></td><td><span class="math-inline">t<sub>+</sub> = 0.49, t<sub>-</sub> = 0.51</span></td><td><span class="math-inline">t<sub>+</sub> = 0.51, t<sub>-</sub> = 0.49</span></td><td><span class="math-inline">t<sub>+</sub> = 0.51, t<sub>-</sub> = 0.49</span></td><td><span class="math-inline">t<sub>+</sub> = 0.49, t<sub>-</sub> = 0.51</span></td></tr>
+</table></div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 复核 S72 盐桥浓差算例 <span class="math-inline">Hg | Hg<sub>2</sub>Cl<sub>2</sub> | KCl(0.1 M) | KCl(0.01 M) | Hg<sub>2</sub>Cl<sub>2</sub> | Hg</span>（<span class="math-inline">t<sub>K<sup>+</sup></sub>=0.49, t<sub>Cl<sup>-</sup></sub>=0.51</span>），定量验证 KCl 盐桥为何能把液接电势降至约 <span class="math-inline">1 mV</span>。</div>
+<p>① 代入 <span class="math-inline">1:1</span> 盐公式（取 <span class="math-inline">298.15 K</span> 精确值 <span class="math-inline">RT/F = 0.025693 V</span>）：</p>
+<div class="formula">E<sub>j</sub> = (t<sub>-</sub> - t<sub>+</sub>)<span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>a<sub>2</sub></span><span>a<sub>1</sub></span></span> = (0.51 - 0.49) × 0.025693 × ln<span class="frac"><span>0.01</span><span>0.1</span></span></div>
+<p>② 算得前系数为 <span class="math-inline">5.139 × 10<sup>-4</sup> V</span>，乘以 <span class="math-inline">ln(0.1) = -2.3026</span> 得：</p>
+<div class="formula">E<sub>j</sub> = -1.183 × 10<sup>-3</sup> V ≈ -1.18 mV</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 同样是 <span class="math-inline">10</span> 倍浓度比，<span class="math-inline">HCl</span> 液接电势高达约 <span class="math-inline">38 mV</span>，而 <span class="math-inline">KCl</span> 因 <span class="math-inline">t<sub>+</sub> ≈ t<sub>-</sub> ≈ 0.5</span> 降至仅约 <span class="math-inline">1.2 mV</span>，极大提高电动势测量精度。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S72 存在两处细节误差：① 甘汞简写为 <code>HgCl</code>，规范化学式为 <span class="math-inline">Hg<sub>2</sub>Cl<sub>2</sub></span>；② 取 <span class="math-inline">RT/F ≈ 0.025 V</span> 时 <span class="math-inline">(0.51-0.49)× 0.025</span> 应为 <span class="math-inline">5.00 × 10<sup>-4</sup> V</span>（PPT 印作 <code>5.07×10⁻⁴</code>；若按 <span class="math-inline">298.15 K</span> 精确 <span class="math-inline">RT/F = 0.025693 V</span> 则为 <span class="math-inline">5.14 × 10<sup>-4</sup> V</span>）。</div>
+<p><strong>盐桥三条必背使用注意（S73）</strong>：</p>
+<ol><li>盐桥离子不得与电池电解液发生化学反应（如 <span class="math-inline">AgNO<sub>3</sub></span> 体系<strong>禁止</strong>用 <span class="math-inline">KCl</span> 盐桥，否则生成 <span class="math-inline">AgCl</span> 沉淀，应改用 <span class="math-inline">KNO<sub>3</sub></span> 盐桥）；</li><li>盐桥仅用于<strong>电势测量</strong>而非大电流电荷传输，<strong>不可长时间大电流工作</strong>，否则盐桥内盐浓度下降、性能劣化；</li><li>盐桥内的盐会持续向电解液扩散，长期浸泡会改变待测电解液成分。</li></ol>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 7 题　</strong>298.15 K 下（RT/F = 0.025693 V），分别计算 HCl(0.10 M) | HCl(0.010 M)（取 t(H⁺)=0.821, t(Cl⁻)=0.179）与 KCl(0.10 M) | KCl(0.010 M)（取 t(K⁺)=0.49, t(Cl⁻)=0.51）的液接电势 Δψ = ψ(稀) − ψ(浓)（忽略活度系数差异），并说明 HCl 界面哪一侧带正电。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>HCl：Δψ = (0.179 − 0.821) × 0.025693 × ln(0.010/0.10) = (−0.642) × 0.025693 × (−2.3026) = +0.03798 V ≈ +38.0 mV，稀溶液侧（0.010 M）带正电（因 H⁺ 扩散远快于 Cl⁻）。KCl：Δψ = (0.51 − 0.49) × 0.025693 × ln(0.1) = −0.001183 V ≈ −1.18 mV，绝对值比 HCl 小三十余倍。</p></div></details><div class="quiz-card"><p><strong>第 8 题　</strong>某电池液接界面在正极侧 S₂ 带负电、负极侧 S₁ 带正电，该液接电势会提升还是削弱电池 EMF？测量含 AgNO₃ 的半电池时为何不能选用饱和 KCl 盐桥，应改选什么盐桥？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>S₂ 带负电、S₁ 带正电说明双电层电场由负极侧指向正极侧（Δψ^(S₂/S₁) < 0），会削弱电池 EMF。含 AgNO₃ 的溶液中 Ag⁺ 会与 KCl 盐桥漏出的 Cl⁻ 立即生成 AgCl 白色沉淀，既污染体系又堵塞液接界，应改选迁移数同样接近 0.5 且不与 Ag⁺ 反应的 KNO₃ 盐桥。</p></div></details>
+
+<div class="sec-footer"><button data-check="s4" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="5">下一节 →</button></div>
+</section><section class="panel" id="s5">
+<h2>§2-5　能斯特方程</h2>
+<p class="subtitle">课件 p.19–20（S74–80）｜吃透能斯特方程通用形式、基于理想溶液混合熵的统计热力学零跳步推导、Zn²⁺/Zn 随堂算例与两条适用边界。</p>
+<h3>01　能斯特方程通用形式（S74）</h3>
+<p>对写成<strong>还原方向</strong>的通用可逆电极反应 <span class="math-inline">Σ ν<sub>i</sub> O<sub>i</sub> + n e<sup>-</sup> ⇌ Σ η<sub>i</sub> R<sub>i</sub></span>，电极电势与参与物种活度之间的定量关系由德国物理化学家 W. H. Nernst 于 1889 年建立：</p>
+<div class="formula">φ = φ<sup>θ</sup> + <span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>Π a<sub>O<sub>i</sub></sub><sup>ν<sub>i</sub></sup></span><span>Π a<sub>R<sub>i</sub></sub><sup>η<sub>i</sub></sup></span></span></div>
+<p>其中 <span class="math-inline">φ<sup>θ</sup></span> 为标准电极电势，<span class="math-inline">n</span> 为配平反应式中的转移电子数，<span class="math-inline">a<sub>O<sub>i</sub></sub>, a<sub>R<sub>i</sub></sub></span> 分别为氧化态与还原态物种的相对活度（纯固体与纯液体活度取 <span class="math-inline">1</span>，气体用相对分压 <span class="math-inline">p/p<sup>θ</sup></span>）。</p>
+<h3>02　基于混合熵的统计热力学推导（S75–77）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 以 <span class="math-inline">Fe<sup>2+</sup>(水合) → Fe<sup>3+</sup>(水合) + e<sup>-</sup></span> 为例，按 S75–77 将水合离子移入真空拆分为“移出溶液（混合熵变）”与“剥离水合壳（焓变定值）”两步，零跳步导出能斯特方程。</div>
+<p>① 理想溶液中 <span class="math-inline">n<sub>i</sub></span> 个（取单粒子尺度 <span class="math-inline">n<sub>i</sub> = 1</span> 对应 <span class="math-inline">1</span> 个电子）溶质粒子形成的混合熵为 <span class="math-inline">Δ S<sub>混</sub> = -k<sub>b</sub> ln x<sub>i</sub></span>（<span class="math-inline">x<sub>i</sub></span> 为摩尔分数）。粒子移入真空后混合熵归零，故移出溶液的熵变为 <span class="math-inline">Δ S = 0 - (-k<sub>b</sub> ln x<sub>i</sub>) = +k<sub>b</sub> ln x<sub>i</sub></span>。</p>
+<p>② 结合剥离结合水的定值焓变 <span class="math-inline">Δ H</span>，写出单粒子移入真空的自由能变化 <span class="math-inline">Δ G = Δ H - TΔ S</span>：</p>
+<div class="formula">Δ G(Fe<sup>2+</sup>) = Δ H(Fe<sup>2+</sup>) - k<sub>b</sub> T ln x<sub>Fe<sup>2+</sup></sub></div>
+<div class="formula">Δ G(Fe<sup>3+</sup>) = Δ H(Fe<sup>3+</sup>) - k<sub>b</sub> T ln x<sub>Fe<sup>3+</sup></sub></div>
+<p>③ 代入 §2-1 单电子循环式 <span class="math-inline">Δ G<sub>e</sub> = Δ G(Fe<sup>2+</sup>) + I<sub>3</sub> - Δ G(Fe<sup>3+</sup>)</span>，将与浓度无关的理化本性项合并为 <span class="math-inline">Δ G<sub>e</sub><sup>θ</sup> = Δ H(Fe<sup>2+</sup>) + I<sub>3</sub> - Δ H(Fe<sup>3+</sup>)</span>：</p>
+<div class="formula">Δ G<sub>e</sub> = Δ G<sub>e</sub><sup>θ</sup> + k<sub>b</sub> T ln x<sub>Fe<sup>3+</sup></sub> - k<sub>b</sub> T ln x<sub>Fe<sup>2+</sup></sub> = Δ G<sub>e</sub><sup>θ</sup> + k<sub>b</sub> T ln<span class="frac"><span>x<sub>Fe<sup>3+</sup></sub></span><span>x<sub>Fe<sup>2+</sup></sub></span></span></div>
+<p>④ 由 <span class="math-inline">μ̄<sub>e</sub> = -Δ G<sub>e</sub></span> 代入 SHE 相对标尺转换式 <span class="math-inline">φ = -<span class="frac"><span>μ̄<sub>e</sub> + 4.5 e<sub>0</sub></span><span>e<sub>0</sub></span></span></span>（能量以 <span class="math-inline">J</span> 计）：</p>
+<div class="formula">φ = -4.5 + <span class="frac"><span>Δ G<sub>e</sub><sup>θ</sup></span><span>e<sub>0</sub></span></span> + <span class="frac"><span>k<sub>b</sub> T</span><span>e<sub>0</sub></span></span>ln<span class="frac"><span>x<sub>Fe<sup>3+</sup></sub></span><span>x<sub>Fe<sup>2+</sup></sub></span></span></div>
+<p>⑤ 识别前两项之和即为标准电极电势 <span class="math-inline">φ<sup>θ</sup></span>；对第三项分子分母同乘阿伏伽德罗常数 <span class="math-inline">N<sub>A</sub></span>（<span class="math-inline">N<sub>A</sub> k<sub>b</sub> = R, N<sub>A</sub> e<sub>0</sub> = F</span>），并在非理想溶液中以活度 <span class="math-inline">a<sub>i</sub></span> 替代摩尔分数 <span class="math-inline">x<sub>i</sub></span>（对 <span class="math-inline">n</span> 电子反应除以 <span class="math-inline">n</span>）：</p>
+<div class="formula">φ = φ<sup>θ</sup> + <span class="frac"><span>RT</span><span>F</span></span>ln<span class="frac"><span>a<sub>Fe<sup>3+</sup></sub></span><span>a<sub>Fe<sup>2+</sup></sub></span></span> 　  —(一般 n 电子)→ 　 φ = φ<sup>θ</sup> + <span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>Π a<sub>O<sub>i</sub></sub><sup>ν<sub>i</sub></sup></span><span>Π a<sub>R<sub>i</sub></sub><sup>η<sub>i</sub></sup></span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 能斯特方程把电极电势清晰地拆成两部分：由水合能与电离能决定的材料本性项 <span class="math-inline">φ<sup>θ</sup></span>，以及由浓度决定的混合熵变项 <span class="math-inline"><span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>a<sub>O</sub></span><span>a<sub>R</sub></span></span></span>。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S77 推导存在两处笔误：① 第一行对数内多印了常数因子 <span class="math-inline">k</span>（写作 <span class="math-inline">ln k x<sub>Fe<sup>3+</sup></sub> - ln k x<sub>Fe<sup>2+</sup></sub></span>，虽在比值中自动消去但无必要）；② 下两行将粒子数 <span class="math-inline">n<sub>i</sub></span> 留在分母未消去，导致单电子反应 <span class="math-inline">Fe<sup>3+</sup>/Fe<sup>2+</sup></span> 末行误写为 <span class="math-inline"><span class="frac"><span>TR</span><span>n<sub>i</sub> F</span></span></span>——实际上 <span class="math-inline">n<sub>i</sub></span> 个离子对应转移 <span class="math-inline">n<sub>i</sub></span> 个电子，单电子转移时 <span class="math-inline">n<sub>i</sub></span> 分子分母消去，真正留在分母的是每反应单位的转移电子数 <span class="math-inline">n</span>（本例 <span class="math-inline">n=1</span>）。</div>
+<h3>03　能斯特方程的物理含义与随堂算例（S78–79）</h3>
+<ol><li><strong><span class="math-inline">φ<sup>θ</sup></span> 起主导作用</strong>：<span class="math-inline">φ<sup>θ</sup></span> 集中反映了气化能、电离能与离子水合能等材料固有理化性质，决定了电极电势所在的基本区间（例如 <span class="math-inline">Fe<sup>3+</sup>/Fe<sup>2+</sup></span> 在 <span class="math-inline">+0.77 V</span> 附近，<span class="math-inline">Cr<sup>3+</sup>/Cr<sup>2+</sup></span> 在 <span class="math-inline">-0.41 V</span> 附近）。</li><li><strong>浓度项仅起有限调节作用</strong>：<span class="math-inline"><span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>a<sub>O</sub></span><span>a<sub>R</sub></span></span></span> 本质是熵变贡献。以 <span class="math-inline">298.15 K</span> 单电子电对为例，氧化态与还原态活度比每改变 <span class="math-inline">10</span> 倍，电势仅变化 <span class="math-inline">59.16 mV</span>；即使比值从 <span class="math-inline">0.01</span> 暴增 <span class="math-inline">10<sup>4</sup></span> 倍至 <span class="math-inline">100</span>，电势总跨度也只有 <span class="math-inline">0.237 V</span>（S79 图直观展示了这一特性）。</li></ol>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 复核 S78 课堂算例：已知 <span class="math-inline">φ<sup>θ</sup>(Zn<sup>2+</sup>/Zn) = -0.76 V</span>，<span class="math-inline">T = 298 K</span>，<span class="math-inline">R = 8.314 J·mol<sup>-1</sup>·K<sup>-1</sup></span>，<span class="math-inline">F = 96500 C·mol<sup>-1</sup></span>，计算 <span class="math-inline">a<sub>Zn<sup>2+</sup></sub> = 0.001</span> 与 <span class="math-inline">a<sub>Zn<sup>2+</sup></sub> = 1</span> 时的电极电势。</div>
+<p>① <span class="math-inline">Zn<sup>2+</sup> + 2e<sup>-</sup> ⇌ Zn(s)</span> 中 <span class="math-inline">n = 2</span>，纯锌活度为 <span class="math-inline">1</span>：</p>
+<div class="formula">φ(Zn<sup>2+</sup>/Zn) = φ<sup>θ</sup>(Zn<sup>2+</sup>/Zn) + <span class="frac"><span>RT</span><span>2F</span></span>ln a<sub>Zn<sup>2+</sup></sub></div>
+<p>② 代入 <span class="math-inline">a<sub>Zn<sup>2+</sup></sub> = 0.001</span>（<span class="math-inline">ln 0.001 = -6.9078</span>）：</p>
+<div class="formula">φ = -0.76 + <span class="frac"><span>8.314 × 298</span><span>2 × 96500</span></span>ln(0.001) = -0.76 - 0.0887 = -0.8487 ≈ -0.85 V</div>
+<p>（采用 CODATA 精确常数 <span class="math-inline">298.15 K, F=96485.33 C·mol<sup>-1</sup></span> 同样得 <span class="math-inline">-0.8487 ≈ -0.85 V</span>。）</p>
+<p>③ 当 <span class="math-inline">a<sub>Zn<sup>2+</sup></sub> = 1</span> 时，<span class="math-inline">ln 1 = 0</span>，故 <span class="math-inline">φ = φ<sup>θ</sup> = -0.76 V</span>。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 二价离子活度降低三个数量级（<span class="math-inline">1 → 10<sup>-3</sup></span>），电极电势仅负移约 <span class="math-inline">0.089 V</span>（即 <span class="math-inline">3 × 29.6 mV</span>）。</div>
+<h3>04　能斯特方程的两条适用条件（S79 闭卷必背）</h3>
+<ol><li><strong>必须处于平衡状态</strong>：即电极上没有净电流通过（开路且无自发混合竞争反应）；一旦通电产生极化，电极电势偏离能斯特平衡值。</li><li><strong>表面必须同时存在一定量的氧化态和还原态物种</strong>：当其中任意一态浓度趋近于零时，公式虽在数学上给出 <span class="math-inline">±∞</span>，但物理上电极已无法建立稳定的可逆平衡，不能直接套用能斯特方程。</li></ol>
+<div class="box box-red"><strong>【闭卷易错】</strong> 考场大题常设陷阱：“将纯铁片浸入纯水（或不含 <span class="math-inline">Fe<sup>2+</sup></span> 的稀酸）中，代入 <span class="math-inline">a(Fe<sup>2+</sup>) → 0</span> 得出 <span class="math-inline">φ → -∞</span>”。正确回答应指出：<strong>此时电极表面缺少相应离子，不满足能斯特方程的第二条适用条件</strong>，且在酸中还会发生析氢竞争反应，只能表现为混合电势。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 9 题　</strong>298.15 K 下（RT/F = 0.025693 V），已知 φ^θ(Fe³⁺/Fe²⁺) = +0.77 V。分别计算 a(Fe³⁺)/a(Fe²⁺) = 100 与 0.01 时的电极电势，并据此说明浓度调节对电势的影响特点。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>当活度比为 100 时，φ = 0.77 + 0.025693 × ln(100) = 0.77 + 0.1183 = +0.888 V；当活度比为 0.01 时，φ = 0.77 + 0.025693 × ln(0.01) = 0.77 − 0.1183 = +0.652 V。活度比横跨 10000 倍，电势总跨度仅 0.237 V，可见浓度（混合熵项）只起有限调节作用，电势区间仍由材料本性 φ^θ 主导。</p></div></details><div class="quiz-card"><p><strong>第 10 题　</strong>298 K 下计算 Zn²⁺/Zn（φ^θ = −0.76 V）在 a(Zn²⁺) = 1.0 × 10⁻⁴ 时的平衡电极电势。若将纯锌片浸入几乎不含 Zn²⁺ 的脱氧纯水中，能否用能斯特方程算出一个趋近 −∞ 的稳定平衡电势？说明理由。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>φ = −0.76 + (8.314 × 298)/(2 × 96500) × ln(10⁻⁴) = −0.76 − 0.1182 = −0.878 V（约 −0.88 V）。不能算出 −∞ 的稳定平衡电势：能斯特方程要求电极处于平衡且表面同时存在一定量的氧化态与还原态物种；纯水中初始几乎无 Zn²⁺，不满足可逆体系条件，实际锌片会微量溶解并与水发生竞争反应。</p></div></details>
+<h3>Python 独立验算摘要</h3>
+<div class="table-wrap"><table>
+<tr><th>节次</th><th>核验内容</th><th>实测结果</th></tr>
+<tr><td>§2-1</td><td>Born–Haber 循环（Fe²⁺/Fe、Ag⁺/Ag、SHE、Fe³⁺/Fe²⁺）</td><td>Fe：ΔG_e=7.55 eV, μ̄_e=−3.775 eV, φ_估=−0.725 V；Ag：ΔG_e=5.21 eV, μ̄_e=−5.21 eV, φ_估=+0.71 V；SHE：4.50 eV；Fe³⁺/Fe²⁺：ΔG_e=4.61 eV</td></tr>
+<tr><td>§2-1</td><td>变价加权、Cu⁺ 歧化与溶剂重组能</td><td>φ^θ(Fe³⁺/Fe)=−0.0367≈−0.04 V；φ^θ(Cu²⁺/Cu⁺)=+0.16 V，歧化 EMF=+0.36 V；G₀=4.60 eV，λ=2.10 eV</td></tr>
+<tr><td>§2-1</td><td>Pourbaix 水稳定界（298.15 K, pH=7）与 AgCl/Ag</td><td>2.303RT/F=0.05916 V；pH=7 下界 −0.414 V、上界 +0.815 V；μ̄_e=−4.72 eV → +0.22 V（K_sp 校核 +0.223 V）</td></tr>
+<tr><td>§2-2</td><td>Cu/Zn 接触电势差与跨相平衡算例</td><td>ψ^Cu − ψ^Zn = 4.30 − 4.65 = −0.35 V；α₂−α₁=+0.60 eV 时 z=+2 得 +0.30 V，z=−1 得 −0.60 V</td></tr>
+<tr><td>§2-3</td><td>含液接 EMF、100 节串联与并联环流</td><td>1.100 − 0.012 = 1.088 V；100 × 3.20 = 320 V（末节跨压 3.20 V）；I = (1.50−1.40)/0.20 = 0.50 A</td></tr>
+<tr><td>§2-4</td><td>液接电势对比（0.10 M | 0.010 M, 298.15 K）</td><td>KCl（t₊=0.49, t₋=0.51）：E_j = −1.18 mV（前系数 5.14×10⁻⁴ V，修正 PPT 5.07×10⁻⁴）；HCl（t₊=0.821, t₋=0.179）：+38.0 mV</td></tr>
+<tr><td>§2-5</td><td>能斯特算例（Zn²⁺/Zn 与 Fe³⁺/Fe²⁺）</td><td>Zn²⁺/Zn：a=10⁻³ 得 −0.849≈−0.85 V，a=10⁻⁴ 得 −0.878 V；Fe³⁺/Fe²⁺ 活度比 0.01→100 对应 +0.652 V → +0.888 V（跨度 0.237 V）</td></tr>
+</table></div>
+<p class="subtitle">依据｜老师正立扫描课件《第2章_电势能.pdf》（p.1–20，S1–80），严格对齐 EMF、φ、φ^θ、μ̄_e、逸势 α_e/α_i、e₀ 等原版符号体系。</p>
+<div class="sec-footer"><button data-check="s5" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="1">回到第一节</button></div>
+</section>
+</main>
+<script>
+const KEY='echem_ch2_prog_v1', seek=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+let state={},dark=false,expanded=false,usable=true;
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};dark=localStorage.getItem('echem_theme')==='dark'}catch(e){usable=false}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){usable=false}}
+function sync(){
+  let n=0;
+  list('[data-check]').forEach((b,i)=>{
+    let done=!!state[b.dataset.check];n+=Number(done);
+    b.setAttribute('aria-pressed',String(done));
+    b.textContent=done?'✓ 已吃透 · 取消打卡':'我已吃透';
+    list('.tab-btn')[i].classList.toggle('done-tab',done);
+  });
+  seek('.pill').textContent=(usable?'学习进度 ':'临时进度 ')+n+' / 5 节';
+}
+function show(p){
+  list('.panel').forEach(b=>b.classList.toggle('active',b.id==='s'+p));
+  list('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  seek('.tab-btn.active').scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+list('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+list('[data-check]').forEach(b=>b.onclick=()=>{const k=b.dataset.check;state[k]=!state[k];store(KEY,JSON.stringify(state));sync()});
+seek('#all').onclick=()=>{expanded=!expanded;list('details').forEach(b=>b.open=expanded);seek('#all').textContent=expanded?'收起全部答案':'展开全部答案'};
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';seek('#theme').textContent=dark?'日间模式':'夜间模式'}
+seek('#theme').onclick=()=>{dark=!dark;store('echem_theme',dark?'dark':'light');theme()};
+theme();sync();show('1');
+</script>
+</body>
+</html>

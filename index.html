@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电化学原理及应用B · 全8章零基础精讲讲义总目录（2027-01-06 闭卷）</title>
+<style>
+  :root { --bg:#f4f7fb;--surface:#ffffff;--surface-2:#eef4ff;--text:#1e293b;--muted:#64748b;--primary:#2563eb;--primary-bg:#dbeafe;--accent:#7c3aed;--success:#059669;--success-bg:#ecfdf5;--warn:#d97706;--warn-bg:#fffbeb;--danger:#dc2626;--danger-bg:#fef2f2;--border:#e2e8f0;--shadow:0 6px 20px rgba(15,23,42,.07);--radius:14px; }
+  [data-theme="dark"] { --bg:#0f172a;--surface:#1e293b;--surface-2:#26354d;--text:#f1f5f9;--muted:#94a3b8;--primary:#60a5fa;--primary-bg:#1e3a8a;--accent:#a78bfa;--success:#34d399;--success-bg:#064e3b;--warn:#fbbf24;--warn-bg:#451a03;--danger:#f87171;--danger-bg:#450a0a;--border:#334155;--shadow:0 6px 20px rgba(0,0,0,.35); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  header{background:var(--surface);border-bottom:1px solid var(--border);padding:15px 24px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .badge{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:800;padding:5px 12px;border-radius:8px;font-size:12.5px}
+  .brand h1{font-size:18px;font-weight:800}
+  .controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .pill{background:var(--surface-2);border:1px solid var(--border);padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--primary)}
+  .pill-danger{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+  button{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600}
+  button:hover{border-color:var(--primary);color:var(--primary)}
+  main{max-width:1140px;margin:22px auto 60px;padding:0 18px}
+  .hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow);margin-bottom:20px}
+  .hero h2{font-size:20px;color:var(--primary);margin-bottom:8px}
+  .hero p{font-size:14px;color:var(--muted);margin-bottom:12px}
+  .exam-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .exam-tag{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+  .exam-tag.hot{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+  .prog-bar-wrap{height:12px;background:var(--border);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+  .prog-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--success));width:0%;transition:width .4s ease}
+  .prog-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;flex-wrap:wrap;gap:8px}
+  .quick-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin-top:16px}
+  .tool-link{display:flex;flex-direction:column;gap:3px;text-decoration:none;background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;padding:10px 13px;color:var(--text);transition:transform .14s ease}
+  .tool-link:hover{transform:translateY(-2px);border-color:var(--primary)}
+  .tool-link.accent{border-left-color:var(--accent)}
+  .tool-link.success{border-left-color:var(--success)}
+  .tool-link.warn{border-left-color:var(--warn)}
+  .tool-link strong{font-size:13.8px;color:var(--primary)}
+  .tool-link.accent strong{color:var(--accent)}
+  .tool-link.success strong{color:var(--success)}
+  .tool-link.warn strong{color:var(--warn)}
+  .tool-link span{font-size:12.4px;color:var(--muted)}
+  .sprint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;margin-top:14px}
+  .sprint-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13px}
+  .sprint-card strong{display:block;color:var(--text);margin-bottom:3px;font-size:13.5px}
+  .section-title{font-size:16.8px;font-weight:800;margin:24px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .15s ease}
+  .card:hover{transform:translateY(-2px)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .ch-num{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--primary-bg);color:var(--primary)}
+  .ch-badge-ready{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--success-bg);color:var(--success)}
+  .ch-badge-wait{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
+  .ch-stat{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+  .ch-stat.done{background:var(--success-bg);color:var(--success)}
+  .card h3{font-size:16.2px;margin-top:6px;color:var(--text)}
+  .card p{font-size:13.3px;color:var(--muted);margin-top:4px}
+  .mini-bar-wrap{height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:8px}
+  .mini-bar{height:100%;background:var(--success);width:0%}
+  .card-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--border)}
+  .btn-open{text-decoration:none;font-size:12.8px;font-weight:700;padding:6px 12px;border-radius:8px;background:var(--primary);color:#fff}
+  .btn-md{text-decoration:none;font-size:12.4px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--border);color:var(--text);background:var(--bg)}
+  .extra-box{margin-top:22px;background:var(--warn-bg);border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:10px;padding:14px 18px;font-size:13.6px}
+  .extra-box ul{margin:6px 0 0 18px}
+  .extra-box li{margin-bottom:5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">Antigravity × Codex · 闭卷冲刺总控台</span>
+    <h1>国科大《电化学原理及应用B》全8章零基础精讲与刷题总目录</h1>
+  </div>
+  <div class="controls">
+    <span class="pill pill-danger">📅 2027-01-06 闭卷考试</span>
+    <span class="pill" id="overallPill">总进度：0 / 35 节</span>
+    <button id="refreshBtn">🔄 刷新进度</button>
+    <button id="themeBtn">🌙 夜间模式</button>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h2>⚡ 闭卷冲刺总控台（1–9 章正立原件课件 + 73 页期末复习精华 + 飞书 5 套模拟卷）</h2>
+    <div class="exam-strip">
+      <span class="exam-tag hot">🕒 考试时间：2027-01-06（闭卷）</span>
+      <span class="exam-tag">📚 课号：180082070304P2004H-02</span>
+      <span class="exam-tag">🎯 182 题背单词式逐题刷题库 + 5 套 100 分完整模拟卷</span>
+      <span class="exam-tag">🧪 Python 独立验算 · 严守老师 PPT 符号约定</span>
+    </div>
+    <p>本总控台统一聚合全课程 8 大精讲模块（第 8 章含原课件第 8 章腐蚀防护 + 第 9 章环保/合成/传感器应用）、纯离线背单词刷题库、已逐页目视旋正的分章课件以及 4 份去空白页期末复习精华。各章“我已吃透”打卡自动在此汇总。</p>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="overallBar"></div></div>
+    <div class="prog-meta"><span id="overallText">已完成 0 / 35 个核心小节（0%）</span><span>点击下方卡片直接打开刷题库、分章讲义或原版正立 PDF</span></div>
+
+    <div class="quick-tools">
+      <a class="tool-link accent" href="quiz.html">
+        <strong>🎯 全8章背单词式刷题库（立即可刷！）</strong>
+        <span>72 名词 · 50 选择 · 60 填空 · 底部固定拇指栏 · 左右滑切题</span>
+      </a>
+      <a class="tool-link success" href="quiz.html#exam" onclick="localStorage.setItem('echem_open_tab','4')">
+        <strong>📝 5 套 100 分完整模拟卷 + 随机 50 分快测</strong>
+        <span>概念选择自动判分 · 填空/简答/计算/论述完整参考答案</span>
+      </a>
+      <a class="tool-link warn" href="quiz.html#calc" onclick="localStorage.setItem('echem_open_tab','5')">
+        <strong>✍️ 6 大压轴计算推导模板 + 恒电流原图</strong>
+        <span>Born-Haber · GCS · B-V/Tafel · Cottrell/Sand · EIS · Pourbaix</span>
+      </a>
+    </div>
+
+    <div class="sprint-grid">
+      <div class="sprint-card"><strong>Day 1｜骨架 + 热力学/双电层（第1–3章）</strong>先刷刷题库 Tab 1 全8章总览 + 1–3章背单词，吃透 Born-Haber、逸势、能斯特、GCS 与 Stern 串联电容。</div>
+      <div class="sprint-card"><strong>Day 2｜核心大头：动力学与传质（第4–5章）</strong>死磕老师原版 B-V（阴极为正、β 给还原）、Tafel 外推、Fick/Cottrell/Sand 方程与阳极恒电流 φ-t 曲线。</div>
+      <div class="sprint-card"><strong>Day 3｜测试技术与腐蚀应用（第6–8章）</strong>拿下 CV 可逆判据、Randles-Sevcik、EIS 高频半圆与低频 45° 截距、析氢/吸氧与阴阳极保护。</div>
+      <div class="sprint-card"><strong>最后 0.5 天｜模拟卷限时 + 收藏难题清零</strong>连刷刷题库 Tab 5 中的 2–3 套 100 分模拟卷，用「⭐ 只刷收藏难题」与「🔁 错题回炉」收口。</div>
+    </div>
+  </div>
+
+  <div class="section-title">📘 上篇：电化学热力学、界面双电层与电极动力学（第 1–4 章 · 20 节）</div>
+  <div class="grid" id="gridUpper"></div>
+
+  <div class="section-title">🔬 下篇：液相传质、伏安/EIS 测试技术与腐蚀应用（第 5–8 章 · 15 节）</div>
+  <div class="grid" id="gridLower"></div>
+
+  <div class="extra-box">
+    <strong>⚠️ 逐页校读全部 139 页老师原版课件发现的 5 大必防考场口径与印刷坑：</strong>
+    <ul>
+      <li><b>第 4 章 Butler–Volmer 符号铁律</b>：老师采用 Bard <b>阴极还原为正</b>约定（<code>i = i_c − i_a</code>，<code>η = φ − φ_eq &lt; 0</code> 为阴极极化），并把 <b>β 赋给还原分支</b> <code>exp(−βnFη/RT)</code>、<code>1−β</code> 赋给氧化分支（与部分中文教材 α/β 写法互换，做题务必先看清题干约定）。</li>
+      <li><b>第 2 章特色符号</b>：电动势一律记 <code>EMF</code>，外电势 <code>ψ</code>、表面电势 <code>χ</code>，合并化学势为<b>逸势</b> <code>α_e = −W_e = μ_e − χe₀</code>；另 PPT 32 水稳定线斜率误印 <code>/2F</code>，正确为 <code>−0.059 pH</code>；PPT 30 络合比 <code>K_Ox/K_Red</code> 写反。</li>
+      <li><b>第 5 章 Levich 方程与 S59 笔误</b>：PPT S68 漏写 π 且把 <code>D^{2/3}</code> 误印为 <code>D^{1/3}</code>，正确式为 <code>i_L = 0.62 n F A D^{2/3} ν^{-1/6} ω^{1/2} c*</code>；S59 小过电势系数正确应为 <code>−RT/(nF)</code>。</li>
+      <li><b>第 6 章伏安笔误</b>：Randles–Ševčík 常数应为 <code>0.4463</code>（PPT 文本框误印 <code>0.4663</code>）；不可逆 <code>i_p = 2.99×10⁵ n(αn_a)^{1/2} A C_O* D_O^{1/2} v^{1/2}</code>，PPT 多写了一个 <code>F</code>。</li>
+      <li><b>第 7–8 章校读</b>：第 7 章 Nyquist 图纵轴常直接标正幅值 <code>Z'' / Z_im</code>（实为 <code>−Z''</code>）；原第 7 章 PDF 第 14–26 页实为第八章《电化学腐蚀与防护》、第 27–37 页为第九章《电化学技术与环境保护》，其中吸氧反应均应为 <code>+ 4e⁻</code>（PPT 误印 <code>+ 3e⁻</code>）。</li>
+    </ul>
+  </div>
+</main>
+<script>
+const CHAPTERS = [
+  { id:1, part:'upper', ready:true, tag:'✅ 4节 · 8题验算', title:'第一章 电化学体系——电化学池', secs:4, key:'echem_ch1_prog_v1', html:'ch1.html', desc:'电池表示法、正负极vs阴阳极、三电极体系、SHE/NHE/SCE/AgCl、可逆电极分类、法拉第定律、摩尔电导率、迁移数与 Nernst-Planck。' },
+  { id:2, part:'upper', ready:true, tag:'✅ 5节 · 10题验算', title:'第二章 电极电势', secs:5, key:'echem_ch2_prog_v1', html:'ch2.html', desc:'Born-Haber 循环与 φ=−(μ̄_e+4.5)/e₀、溶剂重组能、配合物/pH/难溶盐影响、逸势 α 与五类相界面平衡、EMF 串联模型、Henderson 液接电势、能斯特方程。' },
+  { id:3, part:'upper', ready:true, tag:'✅ 6节 · 12题验算', title:'第三章 电极界面双电层', secs:6, key:'echem_ch3_prog_v1', html:'ch3.html', desc:'双电层成因、Helmholtz/Gouy-Chapman/Stern 完整推导与 x_DL/q_M/C_S、零电荷电位 φ₀ 与零标电位 φ_a、特异性吸附与电毛细曲线、超级电容第一思考题、Zeta 与半导体空间电荷层。' },
+  { id:4, part:'upper', ready:true, tag:'✅ 5节 · 10题验算', title:'第四章 电极反应动力学', secs:5, key:'echem_ch4_prog_v1', html:'ch4.html', desc:'Bard 阴极为正约定、线性活化能与对称因子 β、Butler-Volmer 完整推导、线性微极化 R_ct 与 Tafel 拟合、第二思考题 Cu/Pt 估算、HER 火山图、Frumkin 效应与半导体单向整流。' },
+  { id:5, part:'lower', ready:true, tag:'✅ 4节 · 8题验算', title:'第五章 电极反应的传质过程', secs:4, key:'echem_ch5_prog_v1', html:'ch5.html', desc:'对流/迁移/扩散与 PNP 方程、支持电解质作用、半无限扩散与 Cottrell/计时电量/超微电极、Sand 方程与恒电流 φ-t 曲线（含阳极作业图）、RDE Levich 与 RRDE。' },
+  { id:6, part:'lower', ready:true, tag:'✅ 3节 · 6题验算', title:'第六章 伏安检测技术', secs:3, key:'echem_ch6_prog_v1', html:'ch6.html', desc:'脉冲伏安法与 Tomes 判据 56.4/n mV、LSV 与 Randles-Sevcik 方程、不可逆峰位偏移、循环伏安 CV 三判据、Nicholson 校正与 EC/CE/EE 耦联机理诊断。' },
+  { id:7, part:'lower', ready:true, tag:'✅ 3节 · 6题验算', title:'第七章 电化学交流阻抗检测', secs:3, key:'echem_ch7_prog_v1', html:'ch7.html', desc:'EIS 三前提、R/C/L 串并混联复阻抗、Nyquist 与 Bode 读图、法拉第阻抗 Z_f 与 Warburg 系数 σ 推导、Randles 高频半圆与低频 45° 直线及课后作业反算。' },
+  { id:8, part:'lower', ready:true, tag:'✅ 5节 · 10题验算', title:'第八章 电化学腐蚀与防护及应用', secs:5, key:'echem_ch8_prog_v1', html:'ch8.html', desc:'覆盖原课件第八章（p.14–26）腐蚀电池、析氢/吸氧电位与双刃剑、7大检测法、阴阳极保护与钝化 + 原第九章（p.27–37）水处理、有机电合成与传感器。' }
+];
+const totalSecs = CHAPTERS.reduce((a,c)=>a+c.secs,0);
+function getDone(ch){
+  try{
+    const obj = JSON.parse(localStorage.getItem(ch.key)||'{}')||{};
+    return Object.values(obj).filter(Boolean).length;
+  }catch(e){return 0;}
+}
+function render(){
+  let allDone = 0;
+  const gU = document.getElementById('gridUpper'), gL = document.getElementById('gridLower');
+  gU.innerHTML=''; gL.innerHTML='';
+  CHAPTERS.forEach(ch=>{
+    const done = Math.min(getDone(ch), ch.secs);
+    allDone += done;
+    const pct = Math.round(done/ch.secs*100);
+    const badgeCls = ch.ready ? 'ch-badge-ready' : 'ch-badge-wait';
+    const card = `<article class="card">
+      <div>
+        <div class="card-top">
+          <span class="ch-num">第 ${ch.id} 章 · ${ch.secs} 节</span>
+          <span class="${badgeCls}">${ch.tag}</span>
+          <span class="ch-stat ${done===ch.secs?'done':''}">${done}/${ch.secs} 节 (${pct}%)</span>
+        </div>
+        <h3>${ch.title}</h3>
+        <p>${ch.desc}</p>
+        <div class="mini-bar-wrap"><div class="mini-bar" style="width:${pct}%"></div></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open" href="${ch.html}">📖 打开本章精讲讲义</a>
+        <a class="btn-md" href="quiz.html" onclick="localStorage.setItem('echem_open_ch',String(${ch.id}))">🎯 专刷本章题库</a>
+      </div>
+    </article>`;
+    (ch.part==='upper'?gU:gL).insertAdjacentHTML('beforeend', card);
+  });
+  const totalPct = Math.round(allDone/totalSecs*100);
+  document.getElementById('overallPill').textContent = `总进度：${allDone} / ${totalSecs} 节`;
+  document.getElementById('overallText').textContent = `已完成 ${allDone} / ${totalSecs} 个核心小节（${totalPct}%）`;
+  document.getElementById('overallBar').style.width = totalPct + '%';
+}
+let dark = false;
+try{ dark = localStorage.getItem('echem_theme')==='dark'; }catch(e){}
+function applyTheme(){
+  document.documentElement.dataset.theme = dark?'dark':'light';
+  document.getElementById('themeBtn').textContent = dark?'☀️ 日间模式':'🌙 夜间模式';
+}
+document.getElementById('themeBtn').onclick = ()=>{
+  dark=!dark; try{localStorage.setItem('echem_theme',dark?'dark':'light')}catch(e){} applyTheme();
+};
+document.getElementById('refreshBtn').onclick = render;
+applyTheme(); render();
+</script>
+</body>
+</html>

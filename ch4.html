@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四章　电极反应动力学 · 零基础步进式精讲讲义</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef4ff;
+    --text: #1e293b; --muted: #64748b; --primary: #2563eb; --primary-bg: #dbeafe;
+    --accent: #7c3aed; --success: #059669; --success-bg: #ecfdf5;
+    --warn: #d97706; --warn-bg: #fffbeb; --danger: #dc2626; --danger-bg: #fef2f2;
+    --border: #e2e8f0; --shadow: 0 4px 16px rgba(15,23,42,.06); --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #25334a;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --primary-bg: #1e3a8a;
+    --accent: #a78bfa; --success: #34d399; --success-bg: #064e3b;
+    --warn: #fbbf24; --warn-bg: #451a03; --danger: #f87171; --danger-bg: #450a0a;
+    --border: #334155; --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
+    font-weight: 700; padding: 5px 11px; border-radius: 8px; font-size: 12.5px;
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 700; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--primary);
+  }
+  button, .nav-home {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; transition: all .15s;
+  }
+  button:hover, .nav-home:hover { border-color: var(--primary); color: var(--primary); }
+  nav.tabs {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 22px; display: flex; gap: 7px; overflow-x: auto; position: sticky; top: 58px; z-index: 90;
+  }
+  .tab-btn {
+    white-space: nowrap; border-radius: 999px; padding: 6px 13px; font-size: 13px;
+    background: transparent; border: 1px solid transparent;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.done-tab::after { content: " ✓"; color: var(--success); font-weight: 800; }
+  .tab-btn.active.done-tab::after { color: #a7f3d0; }
+  main { max-width: 980px; margin: 22px auto 60px; padding: 0 18px; }
+  .panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow);
+  }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 21px; margin-bottom: 8px; color: var(--primary); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  h3 { font-size: 16.5px; margin: 24px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+  h3.sub-h2 { font-size: 18px; border-left-color: var(--accent); color: var(--primary); margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 8px; color: var(--accent); }
+  p { margin-bottom: 11px; font-size: 15px; }
+  ul, ol { margin: 6px 0 14px 24px; font-size: 14.8px; }
+  li { margin-bottom: 6px; }
+  .sub-li { margin: 4px 0 4px 12px; font-size: 14.4px; }
+  hr.sec-hr { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+  .box {
+    border-radius: 10px; padding: 14px 17px; margin: 14px 0; font-size: 14.5px;
+    border: 1px solid var(--border);
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box-intuition { background: var(--surface-2); border-left: 4px solid var(--primary); }
+  .box-book { background: var(--success-bg); border-left: 4px solid var(--success); }
+  .box-red { background: var(--danger-bg); border-left: 4px solid var(--danger); }
+  .box-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .box-title { font-weight: 800; margin-bottom: 6px; display: block; font-size: 14.3px; }
+  .formula {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 13px 18px; margin: 12px 0; overflow-x: auto;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 16.5px; line-height: 2.05;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em; padding: 0 1px;
+  }
+  .math-rm, .math-fn { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; }
+  .math-text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 0.88em; font-style: normal; }
+  .math-boxed {
+    display: inline-block; border: 1.8px solid var(--primary); background: var(--primary-bg);
+    padding: 2px 9px; border-radius: 6px; margin: 2px 3px; font-weight: 600;
+  }
+  .math-aligned { display: flex; flex-direction: column; gap: 4px; }
+  .math-line { padding: 1px 0; }
+  table.math-array { width: auto; border: none; margin: 2px 0; background: transparent; }
+  table.math-array td { border: none; padding: 2px 14px 2px 0; background: transparent; }
+  .math-cases { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; }
+  .cases-brace { font-size: 2.2em; line-height: 1; font-weight: 300; }
+  .cases-body { display: inline-flex; flex-direction: column; gap: 3px; text-align: left; }
+  .case-row { display: flex; gap: 14px; }
+  .case-cond { color: var(--muted); font-size: 0.92em; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.18; font-size: 0.92em;
+  }
+  .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 5px 2px; }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .binom { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .binom-col { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 0.86em; padding: 0 2px; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-sym { font-size: 1.05em; margin-right: 1px; }
+  .sqrt-body { border-top: 1.2px solid currentColor; padding: 0 3px; }
+  .math-overbar { border-top: 1.2px solid currentColor; padding-top: 1px; }
+  .math-hat { position: relative; display: inline-block; }
+  .math-hat::before { content: "^"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.8em; }
+  .math-tilde { position: relative; display: inline-block; }
+  .math-tilde::before { content: "~"; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.85em; }
+  .underbrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 4px; }
+  .ub-main { border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+  .ub-lbl { font-size: 0.74em; color: var(--accent); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; padding-top: 2px; }
+  .xarrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1.05; }
+  .xr-top, .xr-bot { font-size: 0.75em; }
+  .xr-line { font-size: 1.15em; }
+  .overset-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px; }
+  .os-top, .os-bot { font-size: 0.72em; }
+  .hl { background: var(--primary-bg); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  .quiz-header { margin-top: 26px; padding-top: 14px; border-top: 2px dashed var(--border); }
+  .quiz-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; margin: 10px 0 6px;
+  }
+  .quiz-card p:last-child { margin-bottom: 0; }
+  details {
+    margin: 8px 0 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; font-size: 14.3px;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--primary); user-select: none; }
+  .details-body { margin-top: 8px; }
+  .details-body p:last-child { margin-bottom: 0; }
+  pre.code-block {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 15px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 12px 0;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 0.92em;
+    background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+  }
+  pre.code-block code { background: transparent; padding: 0; }
+  .sec-footer {
+    margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .check-label {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700;
+    font-size: 14px; color: var(--success);
+  }
+  .check-label input { width: 18px; height: 18px; accent-color: var(--success); }
+  .next-btn { background: var(--primary); color: #fff; border-color: var(--primary); padding: 8px 16px; }
+  .next-btn:hover { opacity: .9; color: #fff; }
+  .svg-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin: 14px 0; text-align: center;
+  }
+  .svg-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) {
+    header, nav.tabs { padding-left: 12px; padding-right: 12px; }
+    .panel { padding: 16px; }
+  }
+
+.top{position:sticky;top:0;z-index:20}
+header,nav.tabs{position:static}
+progress{width:100%;height:5px;display:block;border:0;accent-color:var(--primary)}
+progress::-webkit-progress-bar{background:var(--border)}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--primary),var(--accent))}
+.formula{font-family:"Cambria Math","Microsoft Yahei",serif;overflow-wrap:anywhere;font-size:17px}
+sub,sup{line-height:0;font-size:.75em}
+.tbl{overflow:auto}table{min-width:500px}
+summary{cursor:pointer} .sec-footer button[aria-pressed=true]{background:var(--success-bg);color:var(--success)}
+svg{max-width:100%;font:16px sans-serif}
+@media(max-width:640px){header{gap:5px;padding:6px 10px}.brand h1{font-size:14px}.badge{display:none}.controls{gap:3px}.controls>*{font-size:11px;padding:4px 7px}main{margin:10px auto;padding:0 7px}.formula{font-size:16px;padding:10px}.panel{padding:14px}}
+@media print{.top,.sec-footer{display:none}.panel{display:block;border:0;box-shadow:none;break-before:page}.panel:first-child{break-before:auto}main{padding:0;margin:0}.formula,.box,tr,details{break-inside:avoid}body{background:white;color:black}}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+  <div class="brand">
+    <span class="badge">第 4 章 · 电极反应动力学</span>
+    <h1>电极反应动力学 · 零基础精讲讲义</h1>
+  </div>
+  <div class="controls">
+    <a class="nav-home" href="index.html">← 返回总目录</a>
+    <span class="pill">学习进度 0 / 5 节</span>
+    <button id="all">展开全部答案</button>
+    <button id="theme">夜间模式</button>
+  </div>
+</header>
+<progress max="5" value="0" aria-label="学习进度"></progress>
+<nav class="tabs"><button class="tab-btn active" data-page="1">§4-1　动力学基本概念</button>
+<button class="tab-btn" data-page="2">§4-2　电极反应活化能</button>
+<button class="tab-btn" data-page="3">§4-3　Butler-Volmer与习题</button>
+<button class="tab-btn" data-page="4">§4-4　复杂动力学与Frumkin</button>
+<button class="tab-btn" data-page="5">§4-5　半导体电极极化</button></nav>
+</div>
+<main>
+<section class="panel active" id="s1">
+<h2>§4-1　电极反应动力学基本概念与电流符号约定</h2>
+<p class="subtitle">对应课件 S2–12｜本章最核心纪律：严守老师 PPT 的 Bard 阴极为正约定（i = i_c − i_a，η < 0 为阴极极化），切勿与其他教材符号混用。</p>
+<h3>01　极化产生法拉第电流的物理机制（S2–4）</h3>
+<p>处于平衡态的电极正、逆电荷转移速率相等，净法拉第电流为零。无论是<strong>原电池</strong>接通负载放电流出电子，还是<strong>电解池</strong>接通外电源强迫注入/抽取电子，都会改变电极的静电势 <span class="math-inline">ψ</span> 及界面相间电势差 <span class="math-inline">Δψ</span>，打破可转移粒子在两相间的电化学势平衡（即产生<strong>极化</strong>），从而驱动净电极反应与法拉第电流 <span class="math-inline">i</span>。电极反应动力学的核心任务就是定量建立<strong>界面电势偏离（超电势 <span class="math-inline">η</span>）与法拉第电流（<span class="math-inline">i</span> 或电流密度 <span class="math-inline">j</span>）之间的函数关系</strong>。</p>
+<h3>02　均相化学动力学回顾（S5–7）</h3>
+<ol><li><strong>一级可逆反应</strong> <span class="math-inline">A <span class="xarrow"><span class="xr-top">k<sub>f</sub></span><span class="xr-line">⇌</span><span class="xr-bot">k<sub>b</sub></span></span> B</span>：平衡时满足 <span class="math-inline">k<sub>f</sub> C<sub>A</sub><sup><span class="math-rm">eq</span></sup> = k<sub>b</sub> C<sub>B</sub><sup><span class="math-rm">eq</span></sup></span>，趋近平衡的弛豫时间常数由 <span class="math-inline">1/(k<sub>f</sub> + k<sub>b</sub>)</span> 决定。</li><li><strong>一级连串反应</strong> <span class="math-inline">A <span class="xarrow"><span class="xr-top">k<sub>1</sub></span><span class="xr-line">→</span></span> B <span class="xarrow"><span class="xr-top">k<sub>2</sub></span><span class="xr-line">→</span></span> C</span>：若仅起始含 <span class="math-inline">A</span>，中间产物 <span class="math-inline">B</span> 的浓度先升高至极大值后衰减，最终全部转化为 <span class="math-inline">C</span>，是理解多步电极反应速控步（RDS）与中间体累积的动力学基础。</li></ol>
+<h3>03　非均相电极反应速率与 Bard 电流约定（S8–12）</h3>
+<p>考察发生在电极表面的非均相电子转移反应：</p>
+<div class="formula">O + n e<sup>-</sup> <span class="xarrow"><span class="xr-top">k<sub>c</sub></span><span class="xr-line">⇌</span><span class="xr-bot">k<sub>a</sub></span></span> R</div>
+<p>电极表面处的阴极还原速率 <span class="math-inline">v<sub>c</sub></span> 与阳极氧化速率 <span class="math-inline">v<sub>a</sub></span> 均按单位电极面积（<span class="math-inline"><span class="math-rm">mol· cm<sup>-2</sup>· s<sup>-1</sup></span></span>）计量：</p>
+<div class="formula">v<sub>c</sub> = k<sub>c</sub> C<sub>O</sub>(0,t), 　　 v<sub>a</sub> = k<sub>a</sub> C<sub>R</sub>(0,t)</div>
+<p>其中 <span class="math-inline">C<sub>O</sub>(0,t)</span>、<span class="math-inline">C<sub>R</sub>(0,t)</span> 为紧邻电极表面（<span class="math-inline">x=0</span>）的氧化态、还原态浓度（常用 <span class="math-inline"><span class="math-rm">mol· cm<sup>-3</sup></span></span>），因此<strong>非均相电极反应速率常数 <span class="math-inline">k<sub>c</sub>, k<sub>a</sub></span> 的量纲为速度量纲 <span class="math-inline"><span class="math-rm">cm· s<sup>-1</sup></span></span></strong>（金属表面自由电子浓度极高且恒定，已并入速率常数中，S11）。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 由法拉第定律 <span class="math-inline">Q = n F N<sub><span class="math-rm">mol</span></sub></span> 与课件 S8–10 的 <strong>Bard 阴极为正约定</strong>，写出净法拉第电流 <span class="math-inline">i</span> 与表面浓度的关系。</div>
+<p>① 面积为 <span class="math-inline">A</span> 的电极上，单位时间阴极还原消耗 <span class="math-inline">O</span> 的物质的量为 <span class="math-inline">A v<sub>c</sub></span>，对应阴极还原电流 <span class="math-inline">i<sub>c</sub> = n F A v<sub>c</sub> = n F A k<sub>c</sub> C<sub>O</sub>(0,t) > 0</span>（电流方向规定为由电极流向外电路）；阳极氧化对应分电流大小为 <span class="math-inline">i<sub>a</sub> = n F A v<sub>a</sub> = n F A k<sub>a</sub> C<sub>R</sub>(0,t)</span>（外电路流向电极）。</p>
+<p>② 按课件 S9–10 约定取阴极还原电流为正、阳极氧化电流为负，净法拉第电流为：</p>
+<div class="formula">i = i<sub>c</sub> - i<sub>a</sub> = n F A [k<sub>c</sub> C<sub>O</sub>(0,t) - k<sub>a</sub> C<sub>R</sub>(0,t)]</div>
+<p>③ 速率常数服从 Arrhenius 指数形式 <span class="math-inline">k<sub>i</sub> = k<sub>i0</sub>exp(-E<sub>a</sub> / k<sub>B</sub> T)</span>。在恒温条件下，改变电极电势 <span class="math-inline">φ</span> 会线性调制反应活化能 <span class="math-inline">E<sub>a</sub></span>，从而实现跨多个数量级的速率指数调控。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 本章全程遵循 <strong>Bard 约定</strong>：<span class="math-inline">i = i<sub>c</sub> - i<sub>a</sub></span>，阴极还原电流为正（<span class="math-inline">i > 0</span>，对应 <span class="math-inline">η = φ - φ<sub>eq</sub> < 0</span>），阳极氧化电流为负（<span class="math-inline">i < 0</span>，对应 <span class="math-inline">η > 0</span>），非均相速率常数单位为 <span class="math-inline"><span class="math-rm">cm· s<sup>-1</sup></span></span>。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 1 题　</strong>写出非均相电极反应 O + ne⁻ ⇌ R 中速率常数 k_c 的常用单位，并说明当表面浓度 C_O(0,t) 单位为 mol/L、电极面积 A 为 cm² 时，代入 i_c = nFA k_c C_O(0,t) 必须做哪一步单位换算？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>非均相速率常数 k_c 的常用单位为 cm·s⁻¹（面积速率 v_c 单位 mol·cm⁻²·s⁻¹ 除以体积浓度 mol·cm⁻³）。代入电流公式时，必须将 mol/L 除以 1000（即乘 10⁻³）换算为 mol·cm⁻³，才能与 A(cm²) 和 k_c(cm·s⁻¹) 消去长度单位，直接得到安培（A）。</p></div></details><div class="quiz-card"><p><strong>第 2 题　</strong>在老师课件的 Bard 符号约定下，若某电极实测电位 φ 比平衡电位 φ_eq 负 80 mV，写出超电势 η 的数值与符号，并判断净电流 i 的正负号及电极发生的净反应方向。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>η = φ − φ_eq = −80 mV < 0（阴极极化）。在 Bard 约定下 i = i_c − i_a，阴极极化使还原速率大于氧化速率（i_c > i_a），故净电流 i > 0，电极发生净还原反应（O + ne⁻ → R）。</p></div></details>
+
+<div class="sec-footer"><button data-check="s1" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="2">下一节 →</button></div>
+</section><section class="panel" id="s2">
+<h2>§4-2　电极反应活化能与 Butler–Volmer 线性模型</h2>
+<p class="subtitle">对应课件 S13–23｜理解电极电势如何平移反应物/产物自由能曲线，以及如何由两直线交点零跳步导得含 β 与 1−β 的活化能公式。</p>
+<h3>01　过渡态理论与电化学 Morse 势能曲线（S13–16）</h3>
+<p>化学反应沿反应坐标需越过自由能势垒 <span class="math-inline">Δ G<sup>‡</sup></span> 形成寿命极短（<span class="math-inline">∼ 10<sup>-12</sup><span class="math-text"> s</span></span>）的活化络合物（过渡态），Eyring–Polanyi 速率方程写作：</p>
+<div class="formula">k = <span class="frac"><span>k<sub>B</sub> T</span><span>h</span></span>exp(-<span class="frac"><span>Δ G<sup>‡</sup></span><span>RT</span></span>)</div>
+<p>在分子尺度，反应物与产物势能阱可用 Morse 势函数 <span class="math-inline">E(x) = D<sub>e</sub>[e<sup>-2a(x-x<sub>0</sub>)</sup> - 2e<sup>-a(x-x<sub>0</sub>)</sup>]</span> 描述，<strong>电化学反应的过渡态位于氧化态 <span class="math-inline">O + ne<sup>-</sup></span> 与还原态 <span class="math-inline">R</span> 两条势能曲线的交点处</strong>。</p>
+<h3>02　电极电势对反应自由能的平移作用（S17–20）</h3>
+<p>考虑 <span class="math-inline">O + ne<sup>-</sup> leftharpoons R</span>：电极中的电子具有静电势能 <span class="math-inline">-n e<sub>0</sub> ψ</span>（<span class="math-inline">e<sub>0</sub> > 0</span>）。当电极静电势改变为 <span class="math-inline">ψ</span>（相对某一参考电势变化 <span class="math-inline">Δφ = Δψ</span>）时，含电子侧（<span class="math-inline">O + ne<sup>-</sup></span>）的自由能曲线整体上下平移，而溶液侧还原态 <span class="math-inline">R</span> 的自由能基准不变：</p>
+<div class="formula">Δ G<sub>1</sub> = Δ G<sub>0</sub> - n ψ e<sub>0</sub> = Δ G' - n Δφ e<sub>0</sub></div>
+<ul><li>当 <span class="math-inline">Δφ < 0</span>（电极电势变负，阴极极化）：电子静电势能 <span class="math-inline">-nΔφ e<sub>0</sub> > 0</span>，<strong><span class="math-inline">O + ne<sup>-</sup></span> 曲线整体上移</strong> <span class="math-inline">→</span> 还原方向能垒降低（利于还原），氧化方向能垒升高（阻碍氧化）。</li><li>当 <span class="math-inline">Δφ > 0</span>（电极电势变正，阳极极化）：<strong><span class="math-inline">O + ne<sup>-</sup></span> 曲线整体下移</strong> <span class="math-inline">→</span> 氧化方向能垒降低（利于氧化），还原方向能垒升高（阻碍还原）。</li></ul>
+<h3>03　Butler–Volmer 线性活化能模型零跳步推导（S21–23）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将两条 Morse 自由能曲线在交点（过渡态）邻域近似为两条相交直线，由几何相似三角形导得阴极还原活化能 <span class="math-inline">g<sub>O</sub><sup>1</sup></span> 与阳极氧化活化能 <span class="math-inline">g<sub>R</sub><sup>1</sup></span> 随电势变化 <span class="math-inline">Δφ</span> 的精确表达式（严守课件用小写斜体 <span class="math-inline">g</span> 配合 <span class="math-inline">e<sub>0</sub></span> 表示单粒子活化能，且将对称因子 <span class="math-inline">β</span> 赋给还原分支）。</div>
+<p>① 设参考电势（<span class="math-inline">Δφ = 0</span>）时两条直线交点对应还原活化能 <span class="math-inline">g<sub>O</sub><sup>0</sup></span>、氧化活化能 <span class="math-inline">g<sub>R</sub><sup>0</sup></span>。记反应物侧（<span class="math-inline">O+ne<sup>-</sup></span>）直线与水平轴夹角为 <span class="math-inline">θ<sub>O</sub></span>（斜率绝对值 <span class="math-inline">tanθ<sub>O</sub></span>），产物侧（<span class="math-inline">R</span>）直线夹角为 <span class="math-inline">θ<sub>R</sub></span>（斜率绝对值 <span class="math-inline">tanθ<sub>R</sub></span>）。</p>
+<p>② 当电极电势改变 <span class="math-inline">Δφ</span>（先设 <span class="math-inline">Δφ > 0</span>，<span class="math-inline">O+ne<sup>-</sup></span> 曲线整体向下平移 <span class="math-inline">n Δφ e<sub>0</sub></span>），原交点沿 <span class="math-inline">R</span> 侧直线向右下方移动至新交点：新交点相对旧交点的垂直下降高度记为 <span class="math-inline">h<sub>1</sub></span>，相对下移后的 <span class="math-inline">O+ne<sup>-</sup></span> 新底部的高度增量（即还原活化能增量）记为 <span class="math-inline">h<sub>2</sub></span>，几何上必满足总平移守恒：</p>
+<div class="formula">h<sub>1</sub> + h<sub>2</sub> = n Δφ e<sub>0</sub></div>
+<p>③ 过新交点作水平辅助线，新旧两交点之间的水平坐标位移为 <span class="math-inline">Δ x</span>。由两个直角三角形直接得 <span class="math-inline">h<sub>1</sub> = Δ x tanθ<sub>R</sub></span> 与 <span class="math-inline">h<sub>2</sub> = Δ x tanθ<sub>O</sub></span>，从而两者的比例完全由两条直线的斜率决定：</p>
+<div class="formula"><span class="frac"><span>h<sub>2</sub></span><span>h<sub>1</sub> + h<sub>2</sub></span></span> = <span class="frac"><span>tanθ<sub>O</sub></span><span>tanθ<sub>O</sub> + tanθ<sub>R</sub></span></span> ≡ β, 　　 <span class="frac"><span>h<sub>1</sub></span><span>h<sub>1</sub> + h<sub>2</sub></span></span> = <span class="frac"><span>tanθ<sub>R</sub></span><span>tanθ<sub>O</sub> + tanθ<sub>R</sub></span></span> = 1 - β</div>
+<p>④ 由此得 <span class="math-inline">h<sub>2</sub> = β n Δφ e<sub>0</sub></span>、<span class="math-inline">h<sub>1</sub> = (1-β) n Δφ e<sub>0</sub></span>。<span class="math-inline">Δφ > 0</span> 时还原能垒上升 <span class="math-inline">h<sub>2</sub></span>、氧化能垒下降 <span class="math-inline">h<sub>1</sub></span>；将 <span class="math-inline">Δφ < 0</span>（曲线上移 <span class="math-inline">|nΔφ e<sub>0</sub>|</span>）代入完全同理，统一写成带符号表达式：</p>
+<div class="formula">g<sub>O</sub><sup>1</sup> = g<sub>O</sub><sup>0</sup> + β n Δφ e<sub>0</sub>, 　　 g<sub>R</sub><sup>1</sup> = g<sub>R</sub><sup>0</sup> - (1-β) n Δφ e<sub>0</sub></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 线性势能模型将外加电势能变动 <span class="math-inline">nΔφ e<sub>0</sub></span> 按比例 <span class="math-inline">β</span> 与 <span class="math-inline">(1-β)</span> 精确分配给还原能垒与氧化能垒：<span class="math-inline">Δφ < 0</span> 时还原能垒降 <span class="math-inline">|β nΔφ e<sub>0</sub>|</span>、氧化能垒升 <span class="math-inline">|(1-β)nΔφ e<sub>0</sub>|</span>。</div>
+<p><strong>S23 课堂思考题检验（从氧化物 <span class="math-inline">O</span> 侧出发对比 <span class="math-inline">Δφ > 0</span> 与 <span class="math-inline">Δφ < 0</span>）</strong>：固定 <span class="math-inline">R</span> 侧曲线不动，移动 <span class="math-inline">O+ne<sup>-</sup></span> 曲线。当 <span class="math-inline">Δφ > 0</span>，<span class="math-inline">O+ne<sup>-</sup></span> 曲线下移 <span class="math-inline">nΔφ e<sub>0</sub></span>，还原能垒增大 <span class="math-inline">+β nΔφ e<sub>0</sub></span>（变难还原），氧化能垒减小 <span class="math-inline">-(1-β)nΔφ e<sub>0</sub></span>（变易氧化）；当 <span class="math-inline">Δφ < 0</span>，<span class="math-inline">O+ne<sup>-</sup></span> 曲线上移 <span class="math-inline">|nΔφ e<sub>0</sub>|</span>，两式符号自动翻转，还原能垒减小 <span class="math-inline">|β nΔφ e<sub>0</sub>|</span>（变易还原），氧化能垒增大 <span class="math-inline">|(1-β)nΔφ e<sub>0</sub>|</span>（变难氧化），一套公式对正负 <span class="math-inline">Δφ</span> 普遍成立。</p>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 3 题　</strong>在 Butler–Volmer 线性活化能模型中，若对称因子 β = 0.3、n = 1，电极电势向负方向移动 Δφ = −0.20 V。求阴极还原摩尔活化能 ΔG_c‡ 与阳极氧化摩尔活化能 ΔG_a‡ 各自变化了多少 kJ/mol（取 F = 96500 C/mol）？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>摩尔形式：Δ(ΔG_c‡) = +β n F Δφ = 0.3 × 1 × 96500 × (−0.20) = −5790 J/mol = −5.79 kJ/mol（还原能垒降低 5.79 kJ/mol）；Δ(ΔG_a‡) = −(1−β) n F Δφ = −0.7 × 1 × 96500 × (−0.20) = +13510 J/mol = +13.51 kJ/mol（氧化能垒升高 13.51 kJ/mol）。两者变化绝对值之和恰好等于 |nFΔφ| = 19.30 kJ/mol。</p></div></details><div class="quiz-card"><p><strong>第 4 题　</strong>从势能面几何斜率角度解释：对称因子 β 的取值范围为何严格限制在 (0, 1) 内？何时 β ≈ 0.5？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>由 β = tan θ_O / (tan θ_O + tan θ_R)，两条势能曲线在交点处斜率绝对值 tan θ_O > 0 且 tan θ_R > 0，故 0 < β < 1。当氧化态与还原态势能曲线在过渡态处形状对称（tan θ_O ≈ tan θ_R，即过渡态位于反应坐标中点）时，β ≈ 0.5（多数金属电极反应近似满足）。</p></div></details>
+
+<div class="sec-footer"><button data-check="s2" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="3">下一节 →</button></div>
+</section><section class="panel" id="s3">
+<h2>§4-3　Butler–Volmer 方程、三区分析、作业拟合与第二思考题</h2>
+<p class="subtitle">对应课件 S24–66 ＋ 第二思考题（Cu/Pt 原子尺度估算）｜全章最核心计算与推导节，完整涵盖 B-V 推导、线性/Tafel/过渡三区、S55 作业回归、S58–60 例题与 HER 火山图。</p>
+<h3>01　Butler–Volmer 方程零跳步完整推导（S25–41）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从 Arrhenius 速率常数与上节活化能公式出发，依次引入标准速率常数 <span class="math-inline">k<sup>0</sup></span>、式量（表观）电势 <span class="math-inline">φ'</span>、交换电流 <span class="math-inline">i<sub>0</sub></span> 与超电势 <span class="math-inline">η = φ - φ<sub>eq</sub></span>，完整推导不含未定指前因子的 Butler–Volmer 电流-超电势方程。</div>
+<p><strong>第一步：写出 <span class="math-inline">k<sub>c</sub>, k<sub>a</sub></span> 的电势指数关系并消去指前因子（引入 <span class="math-inline">k<sup>0</sup></span> 与 <span class="math-inline">φ'</span>）</strong></p>
+<p>① 将 <span class="math-inline">g<sub>O</sub><sup>1</sup> = g<sub>O</sub><sup>0</sup> + β nφ e<sub>0</sub></span> 与 <span class="math-inline">g<sub>R</sub><sup>1</sup> = g<sub>R</sub><sup>0</sup> - (1-β)nφ e<sub>0</sub></span> 代入 Arrhenius 公式，用 <span class="math-inline">e<sub>0</sub>/(k<sub>B</sub> T) = F/(RT)</span> 转为摩尔常数，并将零电势活化能项并入合并指前因子 <span class="math-inline">k'<sub>c0</sub> = k<sub>c0</sub>e<sup>-g<sub>O</sub><sup>0</sup>/(k<sub>B</sub> T)</sup></span>、<span class="math-inline">k'<sub>a0</sub> = k<sub>a0</sub>e<sup>-g<sub>R</sub><sup>0</sup>/(k<sub>B</sub> T)</sup></span>：</p>
+<div class="formula">k<sub>c</sub> = k'<sub>c0</sub>exp(-<span class="frac"><span>β nFφ</span><span>RT</span></span>), 　　 k<sub>a</sub> = k'<sub>a0</sub>exp(<span class="frac"><span>(1-β)nFφ</span><span>RT</span></span>)</div>
+<p>② 取等浓度参考态 <span class="math-inline">C<sub>O</sub><sup>*</sup> = C<sub>R</sub><sup>*</sup></span>，在平衡处 <span class="math-inline">i<sub>c</sub> = i<sub>a</sub> ⇒ k<sub>c</sub> = k<sub>a</sub></span>。两条单调指数曲线存在唯一交点，交点横坐标定义为<strong>表观电势（式量电势）<span class="math-inline">φ'</span></strong>，交点纵坐标定义为<strong>标准速率常数 <span class="math-inline">k<sup>0</sup></span></strong>：</p>
+<div class="formula">k'<sub>c0</sub>e<sup>-β nFφ'/RT</sup> = k'<sub>a0</sub>e<sup>(1-β)nFφ'/RT</sup> = k<sup>0</sup> ⇒ φ' = <span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>k'<sub>c0</sub></span><span>k'<sub>a0</sub></span></span>, 　 k<sup>0</sup> = (k'<sub>c0</sub>)<sup>1-β</sup>(k'<sub>a0</sub>)<sup>β</sup></div>
+<p>③ 以 <span class="math-inline">φ'</span> 和 <span class="math-inline">k<sup>0</sup></span> 改写任意电位 <span class="math-inline">φ</span> 处的速率常数：</p>
+<div class="formula">k<sub>c</sub> = k<sup>0</sup>exp(-<span class="frac"><span>β nF(φ - φ')</span><span>RT</span></span>), 　　 k<sub>a</sub> = k<sup>0</sup>exp(<span class="frac"><span>(1-β)nF(φ - φ')</span><span>RT</span></span>)</div>
+<p><strong>第二步：引入平衡电位 <span class="math-inline">φ<sub>eq</sub></span> 与交换电流 <span class="math-inline">i<sub>0</sub></span>（自然导得 Nernst 方程）</strong></p>
+<p>④ 当体系处于任意浓度 <span class="math-inline">(C<sub>O</sub><sup>*</sup>, C<sub>R</sub><sup>*</sup>)</span> 下的热力学平衡时，<span class="math-inline">φ = φ<sub>eq</sub></span>、<span class="math-inline">C<sub>O</sub>(0,t)=C<sub>O</sub><sup>*</sup></span>、<span class="math-inline">C<sub>R</sub>(0,t)=C<sub>R</sub><sup>*</sup></span>，且净电流为零（<span class="math-inline">i<sub>c</sub> = i<sub>a</sub> ≡ i<sub>0</sub></span>，称为<strong>交换电流</strong>；单位面积记作交换电流密度 <span class="math-inline">j<sub>0</sub> = i<sub>0</sub> / A</span>）：</p>
+<div class="formula">nFAk<sup>0</sup> C<sub>O</sub><sup>*</sup> exp(-<span class="frac"><span>β nF(φ<sub>eq</sub>-φ')</span><span>RT</span></span>) = nFAk<sup>0</sup> C<sub>R</sub><sup>*</sup> exp(<span class="frac"><span>(1-β)nF(φ<sub>eq</sub>-φ')</span><span>RT</span></span>) = i<sub>0</sub></div>
+<p>⑤ 两边相除化简指数，立即给出 <strong>Nernst 方程</strong>：</p>
+<div class="formula">exp(<span class="frac"><span>nF(φ<sub>eq</sub>-φ')</span><span>RT</span></span>) = <span class="frac"><span>C<sub>O</sub><sup>*</sup></span><span>C<sub>R</sub><sup>*</sup></span></span> ⇒ φ<sub>eq</sub> = φ' + <span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>C<sub>O</sub><sup>*</sup></span><span>C<sub>R</sub><sup>*</sup></span></span></div>
+<p>⑥ 将 <span class="math-inline">exp(-<span class="frac"><span>β nF(φ<sub>eq</sub>-φ')</span><span>RT</span></span>) = (<span class="frac"><span>C<sub>O</sub><sup>*</sup></span><span>C<sub>R</sub><sup>*</sup></span></span>)<sup>-β</sup></span> 代回 <span class="math-inline">i<sub>0</sub></span> 定义式，消去电位项得到<strong>交换电流公式</strong>：</p>
+<div class="formula">i<sub>0</sub> = nFAk<sup>0</sup> (C<sub>O</sub><sup>*</sup>)<sup>1-β</sup> (C<sub>R</sub><sup>*</sup>)<sup>β</sup>, 　　 j<sub>0</sub> = nFk<sup>0</sup> (C<sub>O</sub><sup>*</sup>)<sup>1-β</sup> (C<sub>R</sub><sup>*</sup>)<sup>β</sup></div>
+<p><strong>第三步：引入超电势 <span class="math-inline">η = φ - φ<sub>eq</sub></span>，合成 Butler–Volmer 方程</strong></p>
+<p>⑦ 将 <span class="math-inline">φ - φ' = (φ - φ<sub>eq</sub>) + (φ<sub>eq</sub> - φ') = η + (φ<sub>eq</sub> - φ')</span> 代入 <span class="math-inline">i = nFA[k<sub>c</sub> C<sub>O</sub>(0,t) - k<sub>a</sub> C<sub>R</sub>(0,t)]</span>，并提取出 <span class="math-inline">i<sub>0</sub></span>：</p>
+<div class="formula">i = i<sub>0</sub>[<span class="frac"><span>C<sub>O</sub>(0,t)</span><span>C<sub>O</sub><sup>*</sup></span></span>exp(-<span class="frac"><span>β nFη</span><span>RT</span></span>) - <span class="frac"><span>C<sub>R</sub>(0,t)</span><span>C<sub>R</sub><sup>*</sup></span></span>exp(<span class="frac"><span>(1-β)nFη</span><span>RT</span></span>)]</div>
+<p>当溶液充分搅拌、消除浓度梯度（<span class="math-inline">C<sub>O</sub>(0,t)=C<sub>O</sub><sup>*</sup>, C<sub>R</sub>(0,t)=C<sub>R</sub><sup>*</sup></span>）时，简化为<strong>纯电化学极化 Butler–Volmer 方程</strong>：</p>
+<div class="formula">i = i<sub>0</sub>[exp(-<span class="frac"><span>β nFη</span><span>RT</span></span>) - exp(<span class="frac"><span>(1-β)nFη</span><span>RT</span></span>)]</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> <span class="math-inline">k<sup>0</sup></span> 衡量电极反应的固有本征速率，<span class="math-inline">i<sub>0</sub></span> 衡量平衡态动态交换快慢；在老师 PPT 的 Bard 约定下，<strong><span class="math-inline">β</span> 严格位于阴极还原分支 <span class="math-inline">exp(-β nFη/RT)</span></strong>，<span class="math-inline">(1-β)</span> 位于阳极氧化分支。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 课件主推导全程用 <span class="math-inline">β</span> 表示阴极对称因子（对应 IUPAC 2014 阴极传递系数 <span class="math-inline">α<sub>c</sub></span>），但在 S55 作业题干及 S57/S60 软件图注中亦混用了 <span class="math-inline">α</span>（且多次误打作拉丁字母 <code>a</code>）。考试做题务必先看指数符号：凡是贴在 <span class="math-inline">exp(-· nFη/RT)</span> 上的无量纲系数即为阴极系数 <span class="math-inline">β</span>。</div>
+<h3>02　B-V 方程三区近似与对称性（S42–54）</h3>
+<p>记热电势 <span class="math-inline">RT/F = 25.69<span class="math-text"> mV</span></span>（<span class="math-inline">25°<span class="math-text">C</span></span>，<span class="math-inline">298.15<span class="math-text"> K</span></span>；常用 <span class="math-inline">2.303RT/F = 59.15<span class="math-text"> mV</span></span>）：</p>
+<div class="table-wrap"><table>
+<tr><th>极化区间</th><th>适用条件（<span class="math-inline">25°<span class="math-text">C</span></span>）</th><th>简化公式与物理意义</th></tr>
+<tr><td>1. 低超电势线性区</td><td><span class="math-inline">|η| < 10<span class="math-text"> mV</span></span>（<span class="math-inline">|η| ≪ RT/(nF)</span>）</td><td>利用 <span class="math-inline">e<sup>x</sup> ≈ 1+x</span> 展开，两项中的 <span class="math-inline">β</span> 精确消去：<span class="math-inline">i = -i<sub>0</sub><span class="frac"><span>nFη</span><span>RT</span></span></span>，定义<strong>电荷转移电阻</strong> <span class="math-inline">R<sub>ct</sub> ≡ |<span class="frac"><span>η</span><span>i</span></span>| = <span class="frac"><span>RT</span><span>nFi<sub>0</sub></span></span></span></td></tr>
+<tr><td>2. 高超电势 Tafel 区</td><td><span class="math-inline">|η| > <span class="frac"><span>118</span><span>n</span></span><span class="math-text"> mV</span></span>（逆反应贡献 <span class="math-inline">< 1%</span>）</td><td>阴极（<span class="math-inline">η < -118/n<span class="math-text"> mV</span></span>）：<span class="math-inline">ln i = ln i<sub>0</sub> - <span class="frac"><span>β nF</span><span>RT</span></span>η</span>，Tafel 斜率 <span class="math-inline">b<sub>c</sub> = <span class="frac"><span>2.303RT</span><span>β nF</span></span></span>；阳极（<span class="math-inline">η > +118/n<span class="math-text"> mV</span></span>）：<span class="math-inline">ln(-i) = ln i<sub>0</sub> + <span class="frac"><span>(1-β)nF</span><span>RT</span></span>η</span>，斜率 <span class="math-inline">b<sub>a</sub> = <span class="frac"><span>2.303RT</span><span>(1-β)nF</span></span></span></td></tr>
+<tr><td>3. 中间过渡区</td><td><span class="math-inline">10<span class="math-text"> mV</span> < |η| < <span class="frac"><span>118</span><span>n</span></span><span class="math-text"> mV</span></span></td><td>正逆反应均不可忽略，必须使用完整 B-V 方程（当 <span class="math-inline">β = 0.5</span> 时可化为 <span class="math-inline">i = -2i<sub>0</sub>sinh(<span class="frac"><span>nFη</span><span>2RT</span></span>)</span> 精确反解）</td></tr>
+</table></div>
+<div class="svg-box">
+<svg viewBox="0 0 760 275" width="760" height="275" role="img" aria-label="Butler-Volmer 极化曲线与三区划分及非对称性">
+  <rect x="0" y="0" width="760" height="275" fill="none"/>
+  <!-- Left: i - eta curve (Bard convention: eta < 0 cathodic right/left? Follow PPT S60: +eta left, -eta right, +i up) -->
+  <text x="185" y="22" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">B-V 极化曲线（Bard 约定：阴极还原 i&gt;0, η&lt;0）</text>
+  <!-- Axes -->
+  <line x1="45" y1="145" x2="345" y2="145" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="195" y1="38" x2="195" y2="248" stroke="currentColor" stroke-width="1.4"/>
+  <text x="348" y="149" fill="currentColor" font-size="12">−η (阴极)</text>
+  <text x="48" y="137" fill="currentColor" font-size="11">+η (阳极)</text>
+  <text x="202" y="45" fill="currentColor" font-size="12">+i (i_c)</text>
+  <text x="202" y="246" fill="currentColor" font-size="12">−i (i_a)</text>
+  <!-- Linear zone band around origin -->
+  <rect x="177" y="42" width="36" height="202" fill="#2563eb" opacity="0.10"/>
+  <text x="195" y="261" text-anchor="middle" fill="#2563eb" font-size="10.5">线性区 |η|&lt;10mV</text>
+  <!-- Curve beta=0.5 (symmetric) -->
+  <path d="M 85 240 C 125 225, 162 182, 195 145 C 228 108, 265 65, 305 50" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <!-- Curve beta=0.3 (slower cathodic, steeper anodic) -->
+  <path d="M 118 242 C 145 215, 172 176, 195 145 C 232 118, 285 95, 335 78" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 3"/>
+  <text x="295" y="45" fill="#2563eb" font-size="11.5" font-weight="700">β=0.5</text>
+  <text x="330" y="72" text-anchor="end" fill="#dc2626" font-size="11.5" font-weight="700">β=0.3</text>
+  <text x="108" y="236" text-anchor="end" fill="#dc2626" font-size="11">1−β=0.7</text>
+
+  <!-- Right: Tafel plot ln|i| vs |eta| (cathodic S55 data illustration) -->
+  <text x="570" y="22" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">阴极 Tafel 拟合与传质极限（S55 作业示意）</text>
+  <line x1="425" y1="225" x2="735" y2="225" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="425" y1="40" x2="425" y2="230" stroke="currentColor" stroke-width="1.4"/>
+  <text x="735" y="242" text-anchor="end" fill="currentColor" font-size="11.5">−η / mV</text>
+  <text x="418" y="48" text-anchor="end" fill="currentColor" font-size="11.5">ln(i/μA)</text>
+  <!-- Intercept ln(i0) -->
+  <circle cx="425" cy="184" r="4" fill="#dc2626"/>
+  <text x="433" y="198" fill="#dc2626" font-size="11" font-weight="700">ln i₀ = 2.27 (i₀=9.66 μA)</text>
+  <!-- Extrapolated dashed Tafel line -->
+  <line x1="425" y1="184" x2="590" y2="95" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- Solid Tafel linear region through 3 points -->
+  <line x1="485" y1="152" x2="555" y2="114" stroke="#2563eb" stroke-width="3"/>
+  <!-- Transition to diffusion plateau -->
+  <path d="M 555 114 Q 600 90, 645 78 L 725 78" fill="none" stroke="#059669" stroke-width="2.5"/>
+  <!-- Data points: -100, -120, -150, -500, -600 -->
+  <circle cx="485" cy="152" r="3.8" fill="#2563eb"/>
+  <circle cx="508" cy="139" r="3.8" fill="#2563eb"/>
+  <circle cx="543" cy="120" r="3.8" fill="#2563eb"/>
+  <circle cx="668" cy="78" r="3.8" fill="#059669"/>
+  <circle cx="712" cy="78" r="3.8" fill="#059669"/>
+  <text x="530" y="156" fill="#2563eb" font-size="11">Tafel 线性区（斜率 βF/RT）</text>
+  <text x="690" y="69" text-anchor="middle" fill="#059669" font-size="11" font-weight="700">扩散极限平台 i_L=965 μA</text>
+  <text x="485" y="238" text-anchor="middle" fill="#64748b" font-size="10.5">100</text>
+  <text x="543" y="238" text-anchor="middle" fill="#64748b" font-size="10.5">150</text>
+  <text x="668" y="238" text-anchor="middle" fill="#64748b" font-size="10.5">500</text>
+  <text x="712" y="238" text-anchor="middle" fill="#64748b" font-size="10.5">600</text>
+</svg>
+<div class="svg-cap">图 4-1　Bard 阴极为正约定下的 Butler–Volmer 曲线（左，β=0.5 vs β=0.3）与 S55 作业阴极 Tafel 拟合及传质平台示意（右）</div>
+</div>
+<h3>03　S55 课后作业完整解答（Tafel 线性回归与传质平台识别）</h3>
+<p><strong>原题（S55）</strong>：<span class="math-inline">25°<span class="math-text">C</span></span> 搅拌溶液中，<span class="math-inline">C<sub>O</sub><sup>*</sup> = C<sub>R</sub><sup>*</sup> = 0.01<span class="math-text"> M</span></span>，<span class="math-inline">A = 0.1<span class="math-text"> cm</span><sup>2</sup></span>（单电子反应 <span class="math-inline">n=1</span>）。实测阴极极化数据如下：</p>
+<div class="table-wrap"><table>
+<tr><th><span class="math-inline">η</span> / mV</th><th><span class="math-inline">-100</span></th><th><span class="math-inline">-120</span></th><th><span class="math-inline">-150</span></th><th><span class="math-inline">-500</span></th><th><span class="math-inline">-600</span></th></tr>
+<tr><td><span class="math-inline">i</span> / <span class="math-inline">μ<span class="math-text">A</span></span></td><td><span class="math-inline">45.9</span></td><td><span class="math-inline">62.6</span></td><td><span class="math-inline">100</span></td><td><span class="math-inline">965</span></td><td><span class="math-inline">965</span></td></tr>
+<tr><td><span class="math-inline">ln(i/μ<span class="math-text">A</span>)</span></td><td><span class="math-inline">3.8265</span></td><td><span class="math-inline">4.1368</span></td><td><span class="math-inline">4.6052</span></td><td><span class="math-inline">6.8721</span></td><td><span class="math-inline">6.8721</span></td></tr>
+</table></div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 先剔除大极化下的传质极限平台点，再对 Tafel 线性区三点作 <span class="math-inline">ln i</span> 对 <span class="math-inline">η</span> 的最小二乘线性回归，依次求算 <span class="math-inline">i<sub>0</sub></span>、<span class="math-inline">β</span>（题中称 <span class="math-inline">α</span>）、<span class="math-inline">k<sup>0</sup></span> 与 <span class="math-inline">R<sub>ct</sub></span>。</div>
+<p>① <strong>区分动力学区与传质平台</strong>：<span class="math-inline">-500<span class="math-text"> mV</span></span> 与 <span class="math-inline">-600<span class="math-text"> mV</span></span> 时电流恒定在 <span class="math-inline">965 μ<span class="math-text">A</span></span> 不再随电位增长，说明已进入<strong>传质极限扩散电流平台</strong>（<span class="math-inline">i<sub>L</sub> = 965 μ<span class="math-text">A</span></span>，对应传质系数 <span class="math-inline">m<sub>O</sub> = i<sub>L</sub>/(nFAC<sub>O</sub><sup>*</sup>) = 0.010<span class="math-text"> cm/s</span></span>），不能用于 Tafel 线性拟合。有效动力学数据为前 3 点（<span class="math-inline">-100, -120, -150<span class="math-text"> mV</span></span>）。</p>
+<p>② <strong>最小二乘线性回归</strong>（方程 <span class="math-inline">ln(i/μ<span class="math-text">A</span>) = ln(i<sub>0</sub>/μ<span class="math-text">A</span>) + m η</span>，其中 <span class="math-inline">m = -β nF/(RT)</span>，取 <span class="math-inline">RT/F = 8.314× 298.15 / 96500 = 0.025687<span class="math-text"> V</span></span>）：</p>
+<ul><li>3 点拟合斜率 <span class="math-inline">m = -15.577<span class="math-text"> V</span><sup>-1</sup></span>，截距 <span class="math-inline">ln(i<sub>0</sub>/μ<span class="math-text">A</span>) = 2.2683</span>，决定系数 <strong><span class="math-inline">R<sup>2</sup> = 0.999997</span></strong>（几乎完美线性；说明原题数据由纯 Tafel 公式以 <span class="math-inline">i<sub>0</sub> = 9.65 μ<span class="math-text">A</span>, β = 0.40</span> 生成）。</li><li><strong>交换电流</strong>：<span class="math-inline">i<sub>0</sub> = e<sup>2.2683</sup> = <strong>9.66 μ<span class="math-text">A</span></strong></span>（若仅取 <span class="math-inline">|η| > 118<span class="math-text"> mV</span></span> 的后两点 <span class="math-inline">-120, -150<span class="math-text"> mV</span></span> 拟合，得 <span class="math-inline">i<sub>0</sub> = 9.61 μ<span class="math-text">A</span></span>、<span class="math-inline">β = 0.401</span>，偏差仅 <span class="math-inline">0.5%</span>）。</li><li><strong>阴极对称因子（传递系数）</strong>：<span class="math-inline">β = -m · (RT/nF) = 15.577 × 0.025687 = <strong>0.400</strong></span>（对应 Tafel 斜率 <span class="math-inline">b<sub>c</sub> = 147.8<span class="math-text"> mV/dec</span></span>）。</li><li><strong>标准速率常数</strong>（注意单位转换 <span class="math-inline">C<sup>*</sup> = 0.01<span class="math-text"> mol/L</span> = 1.0 × 10<sup>-5</sup><span class="math-text"> mol/cm</span><sup>3</sup></span>）：</li></ul>
+<div class="formula">k<sup>0</sup> = <span class="frac"><span>i<sub>0</sub></span><span>n F A C<sup>*</sup></span></span> = <span class="frac"><span>9.663 × 10<sup>-6</sup></span><span>1 × 96500 × 0.1 × 10<sup>-5</sup></span></span> = <strong>1.00 × 10<sup>-4</sup><span class="math-text"> cm</span>·<span class="math-text">s</span><sup>-1</sup></strong></div>
+<ul><li><strong>电荷转移电阻</strong>：</li></ul>
+<div class="formula">R<sub>ct</sub> = <span class="frac"><span>RT</span><span>n F i<sub>0</sub></span></span> = <span class="frac"><span>0.025687</span><span>9.663 × 10<sup>-6</sup></span></span> = <strong>2658 Ω</strong> 　 (<span class="math-text">按理论 </span> i<sub>0</sub> = 9.65 μ<span class="math-text">A</span><span class="math-text"> 计为 </span> 2662 Ω)</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 做 Tafel 拟合前务必先看电流是否出现平台（剔除传质控制点），且求 <span class="math-inline">k<sup>0</sup></span> 时必须将 <span class="math-inline"><span class="math-rm">mol/L</span></span> 换算为 <span class="math-inline"><span class="math-rm">mol/cm<sup>3</sup></span></span>。</div>
+<h3>04　S58–60 随堂例题三区演练与课件校读</h3>
+<p><strong>原题（S58）</strong>：<span class="math-inline">25°<span class="math-text">C</span></span> 下 <span class="math-inline">O + ne<sup>-</sup> leftharpoons R</span>，<span class="math-inline">C<sub>R</sub><sup>*</sup> = C<sub>O</sub><sup>*</sup> = 1<span class="math-text"> mol/L</span> = 10<sup>-3</sup><span class="math-text"> mol/cm</span><sup>3</sup></span>，<span class="math-inline">k<sup>0</sup> = 10<sup>-3</sup><span class="math-text"> cm/s</span></span>，<span class="math-inline">β = 0.5</span>，<span class="math-inline">n = 1</span>。忽略传质影响。</p>
+<ol><li><strong>求交换电流密度 <span class="math-inline">j<sub>0</sub></span></strong>：<span class="math-inline">j<sub>0</sub> = n F k<sup>0</sup> (C<sub>O</sub><sup>*</sup>)<sup>1-β</sup>(C<sub>R</sub><sup>*</sup>)<sup>β</sup> = 1 × 96500 × 10<sup>-3</sup> × 10<sup>-3</sup> = 0.0965<span class="math-text"> A/cm</span><sup>2</sup> = <strong>96.5<span class="math-text"> mA/cm</span><sup>2</sup></strong></span>。</li><li><strong>求三个电流密度下的超电势 <span class="math-inline">η</span></strong>（取 <span class="math-inline">RT/F = 25.687<span class="math-text"> mV</span></span>）：<br>· <strong><span class="math-inline">j = 40<span class="math-text"> mA/cm</span><sup>2</sup></span>（小极化线性区）</strong>：<span class="math-inline">η = -<span class="frac"><span>RT</span><span>nF</span></span><span class="frac"><span>j</span><span>j<sub>0</sub></span></span> = -25.687 × <span class="frac"><span>40</span><span>96.5</span></span> = <strong>-10.65<span class="math-text"> mV</span></strong></span>（精确 B-V 解为 <span class="math-inline">-10.57<span class="math-text"> mV</span></span>，线性近似误差 <span class="math-inline">< 0.8%</span>）。<br>· <strong><span class="math-inline">j = 600<span class="math-text"> mA/cm</span><sup>2</sup></span>（中间过渡区）</strong>：因 <span class="math-inline">β = 0.5</span>，由 <span class="math-inline">j/j<sub>0</sub> = e<sup>-nFη/(2RT)</sup> - e<sup>+nFη/(2RT)</sup> = -2sinh(<span class="frac"><span>nFη</span><span>2RT</span></span>)</span> 精确反解：<span class="math-inline">η = -2<span class="frac"><span>RT</span><span>nF</span></span><span class="math-fn">arcsinh</span>(<span class="frac"><span>600</span><span>2× 96.5</span></span>) = -51.374 × 1.8523 = <strong>-95.2<span class="math-text"> mV</span></strong></span>（若误用 Tafel 式得 <span class="math-inline">-93.9<span class="math-text"> mV</span></span>）。<br>· <strong><span class="math-inline">j = 1200<span class="math-text"> mA/cm</span><sup>2</sup></span>（高极化 Tafel 区）</strong>：<span class="math-inline">η = -<span class="frac"><span>RT</span><span>β nF</span></span>ln<span class="frac"><span>j</span><span>j<sub>0</sub></span></span> = -51.374 × ln(<span class="frac"><span>1200</span><span>96.5</span></span>) = <strong>-129.5<span class="math-text"> mV</span></strong></span>（<span class="math-inline">-0.1295<span class="math-text"> V</span></span>，精确 B-V 解为 <span class="math-inline">-129.8<span class="math-text"> mV</span></span>）。</li><li><strong><span class="math-inline">β = 0.3</span> 与 <span class="math-inline">β = 0.5</span> 曲线对比</strong>：<span class="math-inline">β = 0.5</span> 时阴、阳极两支完全对称（<span class="math-inline">b<sub>c</sub> = b<sub>a</sub> = 118.3<span class="math-text"> mV/dec</span></span>）；<span class="math-inline">β = 0.3</span> 时阴极还原分支变平缓（<span class="math-inline">b<sub>c</sub> = 197.2<span class="math-text"> mV/dec</span></span>，同阴极电流需更大过电势），而阳极氧化分支（<span class="math-inline">1-β=0.7</span>）变得陡峭（<span class="math-inline">b<sub>a</sub> = 84.5<span class="math-text"> mV/dec</span></span>）。</li></ol>
+<div class="box box-red"><strong>【课件校读】</strong> ① S60 对 <span class="math-inline">j = 600<span class="math-text"> mA/cm</span><sup>2</sup></span> 印作 <code>η = 95.6 mV</code>，<strong>漏写了阴极极化必有的负号</strong>（正确为 <strong><span class="math-inline">-95.2<span class="math-text"> mV</span></span></strong>）；② S59 对 <span class="math-inline">j = 1200<span class="math-text"> mA/cm</span><sup>2</sup></span> 印作 <code>η = -0.126 V</code>（系将 <span class="math-inline">RT/F</span> 粗取 <span class="math-inline">0.025<span class="math-text"> V</span></span> 所致，精确 <span class="math-inline">25°<span class="math-text">C</span></span> 应为 <strong><span class="math-inline">-0.1295<span class="math-text"> V</span></span></strong>）。</div>
+<h3>05　第二思考题精解：<span class="math-inline">1<span class="math-text"> mA/cm</span><sup>2</sup></span> 下 Cu、Pt 的原子尺度速率估算（S61）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 在电流密度 <span class="math-inline">j = 1<span class="math-text"> mA/cm</span><sup>2</sup></span>、法拉第效率 <span class="math-inline">100%</span> 假设下，取面积 <span class="math-inline">A = 1<span class="math-text"> cm</span><sup>2</sup></span>、时间 <span class="math-inline">t = 1<span class="math-text"> s</span></span>，通过 fcc <span class="math-inline">(111)</span> 最密排晶面原子密度 <span class="math-inline">n<sub>s</sub> = 4/(<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">3</span></span>a<sup>2</sup>)</span>，分别估算每个 <span class="math-inline"><span class="math-rm">Cu</span></span> 原子每秒传输的电子数与每个 <span class="math-inline"><span class="math-rm">Pt</span></span> 原子每秒析出的 <span class="math-inline"><span class="math-rm">H</span></span> 原子数。</div>
+<p>① <strong>分子（单位面积每秒转移电子数）</strong>：<span class="math-inline">Q = jAt = 1.0 × 10<sup>-3</sup><span class="math-text"> C</span></span>，故每秒每平方厘米转移电子数为：</p>
+<div class="formula">N<sub>e</sub> = <span class="frac"><span>Q</span><span>e<sub>0</sub></span></span> = <span class="frac"><span>1.0 × 10<sup>-3</sup></span><span>1.602 × 10<sup>-19</sup></span></span> = 6.242 × 10<sup>15</sup><span class="math-text"> cm</span><sup>-2</sup>·<span class="math-text">s</span><sup>-1</sup></div>
+<p>② <strong>分母（fcc <span class="math-inline">(111)</span> 表面原子面密度）</strong>：</p>
+<ul><li><strong><span class="math-inline"><span class="math-rm">Cu</span></span></strong>（<span class="math-inline">a = 0.3615<span class="math-text"> nm</span> = 3.615× 10<sup>-8</sup><span class="math-text"> cm</span></span>）：<span class="math-inline">n<sub>s</sub>(<span class="math-rm">Cu</span>) = <span class="frac"><span>4</span><span><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">3</span></span> a<sup>2</sup></span></span> = 1.767 × 10<sup>15</sup><span class="math-text"> cm</span><sup>-2</sup></span>。</li><li><strong><span class="math-inline"><span class="math-rm">Pt</span></span></strong>（<span class="math-inline">a = 0.3924<span class="math-text"> nm</span> = 3.924× 10<sup>-8</sup><span class="math-text"> cm</span></span>）：<span class="math-inline">n<sub>s</sub>(<span class="math-rm">Pt</span>) = <span class="frac"><span>4</span><span><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">3</span></span> a<sup>2</sup></span></span> = 1.500 × 10<sup>15</sup><span class="math-text"> cm</span><sup>-2</sup></span>。</li></ul>
+<p>③ <strong>单原子每秒通量与单层转化时间</strong>：</p>
+<ul><li><strong><span class="math-inline"><span class="math-rm">Cu</span></span></strong>：<span class="math-inline">r<sub><span class="math-rm">Cu</span></sub> = <span class="frac"><span>N<sub>e</sub></span><span>n<sub>s</sub>(<span class="math-rm">Cu</span>)</span></span> = <span class="frac"><span>6.242× 10<sup>15</sup></span><span>1.767× 10<sup>15</sup></span></span> = <strong>3.53 e<sup>-</sup>·<span class="math-text">atom</span><sup>-1</sup>·<span class="math-text">s</span><sup>-1</sup></strong></span>（约 <span class="math-inline">3.5</span> 个电子/原子·秒；完成一个单原子层电子通量仅需 <span class="math-inline">τ<sub><span class="math-rm">ML</span></sub> = 0.283<span class="math-text"> s</span></span>）。</li><li><strong><span class="math-inline"><span class="math-rm">Pt</span></span> 析氢</strong>（按 <span class="math-inline"><span class="math-rm">H</span><sup>+</sup> + e<sup>-</sup> → <span class="math-rm">H</span></span> 每电子对应 <span class="math-inline">1</span> 个 <span class="math-inline"><span class="math-rm">H</span></span> 原子当量，<span class="math-inline">2<span class="math-text"> H</span> → <span class="math-rm">H</span><sub>2</sub></span>）：<span class="math-inline">r<sub><span class="math-rm">Pt</span></sub> = <span class="frac"><span>N<sub>e</sub></span><span>n<sub>s</sub>(<span class="math-rm">Pt</span>)</span></span> = <span class="frac"><span>6.242× 10<sup>15</sup></span><span>1.500× 10<sup>15</sup></span></span> = <strong>4.16 <span class="math-text">H</span>·<span class="math-text">atom</span><sup>-1</sup>·<span class="math-text">s</span><sup>-1</sup></strong></span>（约 <span class="math-inline">4.2</span> 个 <span class="math-inline"><span class="math-rm">H</span></span> 原子/原子·秒；<span class="math-inline">τ<sub><span class="math-rm">ML</span></sub> = 0.240<span class="math-text"> s</span></span>）。换用 <span class="math-inline">(100)</span> 或 <span class="math-inline">(110)</span> 晶面仅差 <span class="math-inline">20%<span class="math-text">–</span>60%</span>，不改变量级。</li></ul>
+<div class="box box-book"><strong>【一句话核心结论】</strong> <span class="math-inline">1<span class="math-text"> mA/cm</span><sup>2</sup></span> 的宏观电流密度对应每个表面金属原子每秒仅转移约 <span class="math-inline">3.5<span class="math-text">–</span>4.2</span> 个电子；放回动力学语境，常见 <span class="math-inline">μ<span class="math-text">A</span><span class="math-text">–mA/cm</span><sup>2</sup></span> 级 <span class="math-inline">j<sub>0</sub></span> 对应每秒 <span class="math-inline">10<sup>-3</sup><span class="math-text">–</span>10<sup>0</sup></span> 个电子，直观揭示了表面电极反应在原子尺度上的真实节奏。</div>
+<h3>06　电化学极化能损与 HER 火山图（S62–66）</h3>
+<p>实际工作电池均存在欧姆压降 <span class="math-inline">i R<sub><span class="math-rm">cell</span></sub></span> 与两极极化超电势幅值 <span class="math-inline">η<sub>+</sub>, η<sub>-</sub></span>（此处均取正幅值计入电压损耗）：</p>
+<ul><li><strong>原电池（对外放电）</strong>：端电压 <span class="math-inline">E = <span class="math-rm">EMF</span> - i R<sub><span class="math-rm">cell</span></sub> - η<sub>+</sub> - η<sub>-</sub></span>，电压效率 <span class="math-inline">ϕ = E / <span class="math-rm">EMF</span></span>。</li><li><strong>电解池（耗电驱动）</strong>：槽压 <span class="math-inline">E = <span class="math-rm">EMF</span> + i R<sub><span class="math-rm">cell</span></sub> + η<sub>+</sub> + η<sub>-</sub></span>，电压效率 <span class="math-inline">ϕ = <span class="math-rm">EMF</span> / E</span>。</li></ul>
+<p><strong>降低极化能损的核心途径</strong>：增大电极真实比表面积、提高温度、选用高交换电流密度 <span class="math-inline">j<sub>0</sub></span> 的高效电催化剂。在析氢反应（HER）<span class="math-inline">lg j<sub>0</sub></span> 对氢吸附自由能 <span class="math-inline">Δ G<sub><span class="math-rm">H</span><sup>*</sup></sub></span> 的<strong>火山图（S66）</strong>中，遵循 Sabatier 原理：吸附过弱难以活化质子，吸附过强难以脱附 <span class="math-inline"><span class="math-rm">H</span><sub>2</sub></span>；**<span class="math-inline"><span class="math-rm">Pt</span></span> 位于火山峰顶（<span class="math-inline">Δ G<sub><span class="math-rm">H</span><sup>*</sup></sub> ≈ 0</span>）**，具有最高的交换电流密度与最低的析氢过电势。</p>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 5 题　</strong>25 ℃ 下某单电子电极反应（n = 1）对称因子 β = 0.3，求其阴极 Tafel 斜率 b_c 与阳极 Tafel 斜率 b_a（单位 mV/dec，取 2.303RT/F = 59.15 mV）。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>阴极 Tafel 斜率 b_c = 59.15 / (β n) = 59.15 / 0.3 = 197.2 mV/dec；阳极 Tafel 斜率 b_a = 59.15 / [(1 − β) n] = 59.15 / 0.7 = 84.5 mV/dec。</p></div></details><div class="quiz-card"><p><strong>第 6 题　</strong>某原电池开路电动势 EMF = 1.10 V，内阻 R_cell = 0.20 Ω，在工作电流 i = 0.50 A 下测得正、负极极化超电势幅值分别为 0.08 V 与 0.05 V。求电池实际输出端电压 E 与电压效率 φ。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>E = EMF − iR_cell − η_+ − η_- = 1.10 − 0.50×0.20 − 0.08 − 0.05 = 0.87 V；电压效率 φ = E / EMF = 0.87 / 1.10 = 79.1%。</p></div></details>
+
+<div class="sec-footer"><button data-check="s3" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="4">下一节 →</button></div>
+</section><section class="panel" id="s4">
+<h2>§4-4　复杂电极反应动力学与 Frumkin 双电层效应</h2>
+<p class="subtitle">对应课件 S67–75｜掌握多步反应速控步、混合电位腐蚀、钝化曲线与 SEI 膜，以及 Frumkin 双电层校正公式的零跳步推导与课件勘误。</p>
+<h3>01　多步电极反应与速控步（S67–69）</h3>
+<p>真实多电子电极反应极少一步同时转移多个电子，而是拆分为“前置平衡步 + 速率控制步（RDS）+ 后置平衡步”：</p>
+<div class="formula">O + n<sub>1</sub> e<sup>-</sup> leftharpoons O' + n<sub>2</sub> e<sup>-</sup> <span class="xarrow"><span class="xr-top">k<sub>f</sub></span><span class="xr-line">⇌</span><span class="xr-bot">k<sub>b</sub></span></span> R' + n<sub>3</sub> e<sup>-</sup> leftharpoons R, 　　 n = n<sub>1</sub> + n<sub>2</sub> + n<sub>3</sub></div>
+<p>前置与后置步骤近似处于快速 Nernst 平衡，将 <span class="math-inline">C<sub>O'</sub>, C<sub>R'</sub></span> 用 <span class="math-inline">C<sub>O</sub>, C<sub>R</sub></span> 表达后代入速控步（转移 <span class="math-inline">n<sub>2</sub></span> 个电子）动力学方程，总表观电势满足电子数加权平均：</p>
+<div class="formula">φ' = <span class="frac"><span>n<sub>1</sub> φ'<sub><span class="math-rm">pre</span></sub> + n<sub>2</sub> φ'<sub><span class="math-rm">rds</span></sub> + n<sub>3</sub> φ'<sub><span class="math-rm">post</span></sub></span><span>n</span></span></div>
+<p>此时表观阴极与阳极传递系数不再仅由单步 <span class="math-inline">β</span> 决定，而包含前置/后置步骤电子数（<span class="math-inline">α<sub>c</sub> = n<sub>1</sub> + β n<sub>2</sub></span>、<span class="math-inline">α<sub>a</sub> = n<sub>3</sub> + (1-β)n<sub>2</sub></span>，满足 <span class="math-inline">α<sub>c</sub> + α<sub>a</sub> = n</span>）。</p>
+<h3>02　混合电极反应与钝化极化曲线（S70–73）</h3>
+<ol><li><strong>混合电位（腐蚀电位 <span class="math-inline">φ<sub><span class="math-rm">corr</span></sub></span>，S70–71）</strong>：当同一导电表面上同时进行两个<strong>不同</strong>电对的电极反应（如 <span class="math-inline"><span class="math-rm">Fe</span></span> 在酸中阳极溶解 <span class="math-inline"><span class="math-rm">Fe</span> → <span class="math-rm">Fe</span><sup>2+</sup> + 2e<sup>-</sup></span> 与阴极析氢 <span class="math-inline">2<span class="math-rm">H</span><sup>+</sup> + 2e<sup>-</sup> → <span class="math-rm">H</span><sub>2</sub></span>，或 <span class="math-inline"><span class="math-rm">Pt</span></span> 表面氢氧催化复合），开路稳态要求阳极总电流与阴极总电流幅值相等（<span class="math-inline">i<sub>c</sub><sup>+</sup> = i<sub>a</sub><sup>-</sup></span>），该交点电位即为<strong>混合电位（腐蚀电位 <span class="math-inline">φ<sub><span class="math-rm">corr</span></sub></span>）</strong>，区别于单一电对的平衡电位 <span class="math-inline">φ<sub>eq</sub></span>。</li><li><strong>钝化电极极化曲线四区（S72）</strong>：阳极电位正移依次经历<strong>活化溶解区</strong>（电流指数上升）→ <strong>致钝峰与钝化区</strong>（表面生成致密氧化膜，电流骤降至微小维钝电流）→ <strong>过钝化区</strong>（膜氧化溶解破裂，电流回升）→ <strong>析氧区</strong>。</li><li><strong>锂离子电池 SEI 膜（Solid Electrolyte Interphase，S73）</strong>：首次充电时电解液在负极（如石墨）低电位下还原分解形成的 <span class="math-inline">10<span class="math-text">–</span>100<span class="math-text"> nm</span></span> 钝化层（由 <span class="math-inline"><span class="math-rm">Li<sub>2</sub>O, LiF, LiCl, Li<sub>2</sub>CO<sub>3</sub>, LiCO<sub>2</sub><span class="math-text">-</span>R</span></span> 及聚合物等构成）。核心特性：<strong><span class="math-inline"><span class="math-rm">Li</span><sup>+</sup></span> 良好导通而电子绝缘</strong>，既阻止电解液持续还原和溶剂分子共嵌入损坏石墨结构，又以消耗部分不可逆首周锂离子容量为代价换取长循环寿命。</li></ol>
+<h3>03　Frumkin 双电层效应零跳步推导（S74–75）</h3>
+<p>实验表明，改变支持电解质浓度（如 <span class="math-inline"><span class="math-rm">Zn</span></span> 在汞齐上还原时改变 <span class="math-inline"><span class="math-rm">Mg(ClO<sub>4</sub>)<sub>2</sub></span></span> 浓度）会明显改变表观交换电流密度，原因在于双电层结构影响了<strong>反应面处的有效电势与反应物浓度</strong>。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 设电荷数为 <span class="math-inline">z</span>（带正负号）的活性氧化态物种 <span class="math-inline">O<sup>z</sup></span> 在紧密层外边界 <span class="math-inline">x<sub>2</sub> = d</span>（电势为 <span class="math-inline">ψ<sub>d</sub></span>，即第三章的 <span class="math-inline">ψ<sub>1</sub></span>）处发生不可逆阴极还原反应，同时计入有效电势差修正与 Boltzmann 浓度修正，推导真实阴极电流 <span class="math-inline">i<sub>c,t</sub></span> 与未校正表观电流 <span class="math-inline">i<sub>c</sub></span> 的 Frumkin 关系。</div>
+<p>① <strong>有效驱动电势修正</strong>：驱动电子转移的静电场仅限于紧密层内，故实际作用于电荷转移的有效电极电势为 <span class="math-inline">φ<sub><span class="math-rm">eff</span></sub> = φ - ψ<sub>d</sub></span>（较未校正值减小 <span class="math-inline">ψ<sub>d</sub></span>）。代入阴极速率常数指数项：</p>
+<div class="formula">k<sub>c,t</sub> = k<sup>0</sup> exp(-<span class="frac"><span>β n F (φ - ψ<sub>d</sub> - φ')</span><span>RT</span></span>) = k<sub>c</sub> exp(+<span class="frac"><span>β n F ψ<sub>d</sub></span><span>RT</span></span>)</div>
+<p>② <strong>反应面局部浓度修正</strong>：带电活性物种 <span class="math-inline">O<sup>z</sup></span> 在分散层静电场中服从 Boltzmann 分布，反应面 <span class="math-inline">x<sub>2</sub> = d</span> 处的局部浓度为：</p>
+<div class="formula">C<sub>O</sub>(x<sub>2</sub>, t) = C<sub>O</sub><sup>*</sup> exp(-<span class="frac"><span>z F ψ<sub>d</sub></span><span>RT</span></span>)</div>
+<p>③ <strong>两项修正相乘合成 Frumkin 方程</strong>：将上述两式同时代入 <span class="math-inline">i<sub>c,t</sub> = n F A k<sub>c,t</sub> C<sub>O</sub>(x<sub>2</sub>, t)</span>，合并同底指数即得：</p>
+<div class="formula">i<sub>c,t</sub> = n F A C<sub>O</sub><sup>*</sup> k<sup>0</sup> exp(-<span class="frac"><span>z F ψ<sub>d</sub></span><span>RT</span></span>)exp(-<span class="frac"><span>β n F (φ - ψ<sub>d</sub> - φ')</span><span>RT</span></span>) = i<sub>c</sub> exp[<span class="frac"><span>(β n - z) F ψ<sub>d</sub></span><span>RT</span></span>]</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> Frumkin 校正因子 <span class="math-inline">exp[<span class="frac"><span>(β n - z)Fψ<sub>d</sub></span><span>RT</span></span>]</span> 综合了静电场排斥/富集浓度效应（<span class="math-inline">-z</span>）与有效过电势偏移效应（<span class="math-inline">+β n</span>）：例如阴离子（<span class="math-inline">z < 0</span>）在负电表面（<span class="math-inline">ψ<sub>d</sub> < 0</span>）被强烈排斥且两效应同向叠加，反应速率大幅下降；增大支持电解质浓度会压缩双电层使 <span class="math-inline">|ψ<sub>d</sub>|</span> 趋近于零，从而减弱甚至消除 Frumkin 效应。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S75 第 2、3 行将 Frumkin 指数中的 <span class="math-inline"><span class="frac"><span>F</span><span>RT</span></span></span> 误印为倒数 <strong><code>RT/F</code></strong>（印作 <span class="math-inline">e<sup>-zψ<sub>d</sub> RT/F</sup></span> 与 <span class="math-inline">e<sup>(β n - z)ψ<sub>d</sub> RT/F</sup></span>）。量纲校核立即可以识破：<span class="math-inline">ψ<sub>d</sub></span> 单位为 V，<span class="math-inline">RT/F</span> 单位也为 V，相乘得 <span class="math-inline"><span class="math-rm">V</span><sup>2</sup></span> 而非无量纲！<strong>正确指数必须除以 <span class="math-inline">RT/F</span>，即乘以 <span class="math-inline">F/(RT)</span></strong>。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 7 题　</strong>25 ℃ 下（RT/F = 25.69 mV），考察两种单电子还原反应（n = 1, β = 0.5）：① 阴离子 Fe(CN)₆³⁻（z = −3）；② 阳离子 M²⁺（z = +2）。当电极带负电使反应面电势 ψ_d = −50 mV 时，分别计算两者的 Frumkin 校正因子 i_{c,t} / i_c，并判断双电层使反应加速还是减速。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>① 对 z = −3：指数 = (0.5×1 − (−3)) × (−50) / 25.69 = 3.5 × (−1.946) = −6.812，因子 exp(−6.812) = 1.10×10⁻³（严重减速，因负电极强烈排斥阴离子且削弱有效驱动电势）。② 对 z = +2：指数 = (0.5 − 2) × (−50) / 25.69 = +2.920，因子 exp(+2.920) = 18.5（明显加速，因阳离子富集效应压过有效电势削弱）。</p></div></details><div class="quiz-card"><p><strong>第 8 题　</strong>简要说明锂离子电池石墨负极首次充电形成的 SEI 膜为何必须同时具备“Li⁺ 导通”和“电子绝缘”两项性质？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>Li⁺ 导通保证充放电过程中锂离子可以顺利穿过界面膜在石墨层间可逆嵌脱；电子绝缘则阻断负极内部电子继续传输到电解液一侧，防止电解液在低电位下持续发生不可逆还原分解，从而在牺牲少量首周活性锂后实现电极长循环稳定。</p></div></details>
+
+<div class="sec-footer"><button data-check="s4" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="5">下一节 →</button></div>
+</section><section class="panel" id="s5">
+<h2>§4-5　半导体电极极化电流与单向整流特性</h2>
+<p class="subtitle">对应课件 S76–90｜承接第三章空间电荷层概念，理解能带弯曲、暗态载流子供给极限以及 N 型与 P 型半导体的单向整流规律。</p>
+<h3>01　能带结构与空间电荷层能带弯曲（S76–82）</h3>
+<p>固体按禁带宽度 <span class="math-inline">E<sub>g</sub></span> 分为导体（无禁带）、半导体（<span class="math-inline">E<sub>g</sub> ∼ 0.5<span class="math-text">–</span>3.5<span class="math-text"> eV</span></span>）与绝缘体（<span class="math-inline">E<sub>g</sub></span> 很大）。本征半导体通过掺杂形成以导带电子为多数载流子的 <strong>N 型半导体</strong>（费米能级 <span class="math-inline">E<sub>F</sub></span> 靠近导带底 <span class="math-inline">E<sub>c</sub></span>）或以价带空穴为多数载流子的 <strong>P 型半导体</strong>（<span class="math-inline">E<sub>F</sub></span> 靠近价带顶 <span class="math-inline">E<sub>v</sub></span>）。</p>
+<p>当半导体与含氧化还原电对的电解液接触达到平衡时，两相费米能级对齐（<span class="math-inline">E<sub>F</sub> = E<sub>F,<span class="math-rm">redox</span></sub></span>）。由于第三章已证耗尽状态下几乎全部外加电位降都落在半导体空间电荷层内（<span class="math-inline">C ≈ C<sub>sc</sub></span>），外加电极电位 <span class="math-inline">φ</span> 变化时，<strong>界面表面处的导带底与价带顶能级（<span class="math-inline">E<sub>c,s</sub>, E<sub>v,s</sub></span>）基本被钉扎不动，而半导体体相能带随电位上下移动，从而改变空间电荷层能带弯曲程度与表面载流子浓度</strong>。</p>
+<h3>02　量子力学交叠与表面载流子浓度的指数控制（S83–85）</h3>
+<p>金属电极在费米能级附近有连续且极高密度的自由电子态，无论阴极或阳极极化均不缺电子/空位；而半导体电极电荷转移仅能发生在<strong>导带能级</strong>或<strong>价带能级</strong>与溶液氧化还原态能级分布函数（Gaussian/Gerischer 分布）存在显著交叠的区域（由费米黄金定则积分描述，S84–85）。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 以 N 型半导体导带电子参与还原/氧化反应为例，从空间电荷层表面电子浓度的 Boltzmann 关系出发，说明暗态下 N 型半导体为何具有单向导通（整流）特性。</div>
+<p>① 记平带电位为 <span class="math-inline">φ<sub>fb</sub></span>（此时能带平直、无空间电荷层）。在耗尽/偏压状态下，空间电荷层电势降 <span class="math-inline">Δψ<sub>sc</sub> ≈ φ - φ<sub>fb</sub></span>，半导体表面导带电子浓度随偏压呈指数变化：</p>
+<div class="formula">n<sub>s</sub> = n<sub>0</sub> exp(-<span class="frac"><span>F(φ - φ<sub>fb</sub>)</span><span>RT</span></span>)</div>
+<p>② <strong>阴极极化（<span class="math-inline">φ</span> 负移，<span class="math-inline">φ < φ<sub>fb</sub></span>）</strong>：能带向下弯曲或进入积累态，表面多数载流子（电子）浓度 <span class="math-inline">n<sub>s</sub></span> 随电位负移急剧指数增长，大量导带电子源源不断注入溶液还原氧化态 <span class="math-inline">O</span>，产生很大的<strong>阴极还原电流</strong>。</p>
+<p>③ <strong>阳极极化（<span class="math-inline">φ</span> 正移，<span class="math-inline">φ > φ<sub>fb</sub></span>）</strong>：能带向上剧烈弯曲形成宽耗尽层，导带表面电子耗尽；而向溶液传递空穴需要价带中的少数载流子（空穴），暗态下 N 型半导体体相与表面空穴浓度极低，因此几乎无法形成阳极氧化电流（呈现极小的暗态饱和截止电流，直至发生高场击穿或光照激发电子-空穴对）。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 暗态半导体电极像界面二极管一样具有<strong>单向整流特性</strong>：<strong>N 型半导体易阴极极化（导通还原电流）、阳极截止；P 型半导体易阳极极化（导通氧化电流）、阴极截止</strong>。</div>
+<h3>03　N 型 vs P 型半导体暗态极化特性速查（S87, S90）</h3>
+<div class="table-wrap"><table>
+<tr><th>半导体类型</th><th>多数载流子</th><th>暗态导通极化方向</th><th>暗态截止极化方向</th><th>典型实验曲线（课件例）</th></tr>
+<tr><td>N 型半导体</td><td>导带电子 <span class="math-inline">e<sup>-</sup></span></td><td><strong>阴极极化</strong>（<span class="math-inline">φ</span> 负移，还原电流剧增）</td><td>阳极极化（极小截止电流，光照后产生阳极光电流）</td><td><span class="math-inline"><span class="math-rm">n<span class="math-text">-</span>GaP</span></span>、<span class="math-inline"><span class="math-rm">Nb<sub>2</sub>O<sub>5</sub></span></span></td></tr>
+<tr><td>P 型半导体</td><td>价带空穴 <span class="math-inline">h<sup>+</sup></span></td><td><strong>阳极极化</strong>（<span class="math-inline">φ</span> 正移，氧化电流剧增）</td><td>阴极极化（极小截止电流，光照后产生阴极光电流）</td><td><span class="math-inline"><span class="math-rm">p<span class="math-text">-</span>GaP</span></span></td></tr>
+</table></div>
+<h3>04　第四章闭卷考前默写要点</h3>
+<ol><li><strong>符号铁律</strong>：Bard 约定 <span class="math-inline">i = i<sub>c</sub> - i<sub>a</sub></span>，<span class="math-inline">η = φ - φ<sub>eq</sub> < 0</span> 为阴极极化（<span class="math-inline">i > 0</span>）；<strong><span class="math-inline">β</span> 永远赋给还原分支 <span class="math-inline">exp(-β nFη/RT)</span></strong>，<span class="math-inline">1-β</span> 赋给氧化分支。</li><li><strong>五大核心公式</strong>：① <span class="math-inline">i<sub>0</sub> = nFAk<sup>0</sup> (C<sub>O</sub><sup>*</sup>)<sup>1-β</sup>(C<sub>R</sub><sup>*</sup>)<sup>β</sup></span>；② B-V 方程；③ 线性区 <span class="math-inline">R<sub>ct</sub> = RT/(nFi<sub>0</sub>)</span>；④ 阴极 Tafel <span class="math-inline">ln i = ln i<sub>0</sub> - <span class="frac"><span>β nF</span><span>RT</span></span>η</span>（<span class="math-inline">b<sub>c</sub> = 59.15/(β n)<span class="math-text"> mV/dec</span></span>）；⑤ Frumkin 校正 <span class="math-inline">i<sub>c,t</sub> = i<sub>c</sub> exp[<span class="frac"><span>(β n - z)Fψ<sub>d</sub></span><span>RT</span></span>]</span>。</li><li><strong>易错勘误记忆</strong>：求 <span class="math-inline">k<sup>0</sup></span> 须把 <span class="math-inline"><span class="math-rm">mol/L</span> → <span class="math-rm">mol/cm<sup>3</sup></span></span>；Tafel 拟合须先剔除极限扩散平台点；Frumkin 指数是 <span class="math-inline">F/RT</span> 而非 S75 误印的 <code>RT/F</code>；N 型阴通阳止、P 型阳通阴止。</li></ol>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 9 题　</strong>在黑暗条件下，分别对 n-GaP 与 p-GaP 半导体电极施加阳极极化电位与阴极极化电位，判断两者各自在哪个极化方向出现明显电流、在哪个方向呈现截止特征？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>n-GaP 为 N 型半导体（电子为多数载流子），在阴极极化方向导通、出现明显还原电流，在阳极极化方向截止。p-GaP 为 P 型半导体（空穴为多数载流子），恰好相反：在阳极极化方向导通、出现明显氧化电流，在阴极极化方向截止。</p></div></details><div class="quiz-card"><p><strong>第 10 题　</strong>为什么金属电极在阴、阳极双向都能轻松通过大电流（无明显整流），而暗态 N 型半导体在阳极极化时电流几乎被截止？若对阳极极化的 N 型半导体施加大于禁带宽度的光照，电流会如何变化？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>金属在费米能级附近同时具有极高密度的已占电子态与未占空态，双向电荷转移均不受载流子供给限制；而 N 型半导体阳极极化时耗尽层变宽、表面电子耗尽且暗态少数载流子（空穴）浓度极低，故氧化电流截止。施加能量 hν > E_g 的光照后，空间电荷层激发大量电子-空穴对，空穴在向上弯曲的能带电场驱动下移向表面氧化溶液物种，从而产生显著的阳极光电流。</p></div></details>
+<h3>Python 独立验算摘要</h3>
+<div class="table-wrap"><table>
+<tr><th>节次</th><th>核验内容</th><th>实测结果</th></tr>
+<tr><td>§4-2</td><td>线性活化能增量（β=0.3, n=1, Δφ=−0.20 V）</td><td>Δ(ΔG_c‡) = −5.79 kJ/mol，Δ(ΔG_a‡) = +13.51 kJ/mol，幅值和 19.30 kJ/mol</td></tr>
+<tr><td>§4-3</td><td>25 ℃ 热电势与 Tafel 斜率（β=0.5 / β=0.3, n=1）</td><td>RT/F = 25.687 mV，2.303RT/F = 59.15 mV；β=0.5 得 118.3/118.3，β=0.3 得 197.2/84.5 mV/dec</td></tr>
+<tr><td>§4-3</td><td>S55 作业 3 点 Tafel 最小二乘回归（−100/−120/−150 mV）</td><td>slope = −15.577 V⁻¹，R² = 0.999997，i₀ = 9.66 μA，β = 0.400，k⁰ = 1.00×10⁻⁴ cm/s，R_ct = 2658 Ω；i_L = 965 μA</td></tr>
+<tr><td>§4-3</td><td>S58–60 随堂例题（j₀ = 96.5 mA/cm²，三电流密度）</td><td>40 mA/cm²：−10.65 mV（精确 −10.57）；600：−95.2 mV（修正缺负号）；1200：−129.5 mV（精确 −129.8 mV）</td></tr>
+<tr><td>§4-3</td><td>第二思考题 1 mA/cm² 下 Cu(111) 与 Pt(111) 估算</td><td>N_e = 6.242×10¹⁵ cm⁻²·s⁻¹；Cu：3.53 e⁻/(atom·s)（τ=0.283 s）；Pt：4.16 H/(atom·s)（τ=0.240 s）</td></tr>
+<tr><td>§4-4</td><td>Frumkin 校正因子（ψ_d = −50 mV, β=0.5, n=1）与 SymPy 符号检验</td><td>z=−3 得 1.10×10⁻³（强烈减速）；z=+2 得 18.5（明显加速）；SymPy 证 exp[(βn−z)Fψ_d/RT]</td></tr>
+</table></div>
+<p class="subtitle">依据｜老师正立课件《第4章_电极反应动力学.pdf》（S1–90）、第二思考题课件；全章严守 Bard 阴极为正约定，经 Python 3.13 / SymPy 1.14 独立回归与符号验算。</p>
+<div class="sec-footer"><button data-check="s5" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="1">回到第一节</button></div>
+</section>
+</main>
+<script>
+const KEY='echem_ch4_prog_v1', seek=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+let state={},dark=false,expanded=false,usable=true;
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};dark=localStorage.getItem('echem_theme')==='dark'}catch(e){usable=false}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){usable=false}}
+function sync(){
+  let n=0;
+  list('[data-check]').forEach((b,i)=>{
+    let done=!!state[b.dataset.check];n+=Number(done);
+    b.setAttribute('aria-pressed',String(done));
+    b.textContent=done?'✓ 已吃透 · 取消打卡':'我已吃透';
+    list('.tab-btn')[i].classList.toggle('done-tab',done);
+  });
+  seek('.pill').textContent=(usable?'学习进度 ':'临时进度 ')+n+' / 5 节';
+  const pb=seek('progress'); if(pb) pb.value=n;
+}
+function show(p){
+  list('.panel').forEach(b=>b.classList.toggle('active',b.id==='s'+p));
+  list('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  const act=seek('.tab-btn.active'); if(act) act.scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+list('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+list('[data-check]').forEach(b=>b.onclick=()=>{const k=b.dataset.check;state[k]=!state[k];store(KEY,JSON.stringify(state));sync()});
+seek('#all').onclick=()=>{expanded=!expanded;list('details').forEach(b=>b.open=expanded);seek('#all').textContent=expanded?'收起全部答案':'展开全部答案'};
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';seek('#theme').textContent=dark?'日间模式':'夜间模式'}
+seek('#theme').onclick=()=>{dark=!dark;store('echem_theme',dark?'dark':'light');theme()};
+theme();sync();show('1');
+</script>
+</body>
+</html>

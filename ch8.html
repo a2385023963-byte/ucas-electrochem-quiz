@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第八章　电化学腐蚀与防护及应用 · 零基础步进式精讲讲义</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef4ff;
+    --text: #1e293b; --muted: #64748b; --primary: #2563eb; --primary-bg: #dbeafe;
+    --accent: #7c3aed; --success: #059669; --success-bg: #ecfdf5;
+    --warn: #d97706; --warn-bg: #fffbeb; --danger: #dc2626; --danger-bg: #fef2f2;
+    --border: #e2e8f0; --shadow: 0 4px 16px rgba(15,23,42,.06); --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #25334a;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --primary-bg: #1e3a8a;
+    --accent: #a78bfa; --success: #34d399; --success-bg: #064e3b;
+    --warn: #fbbf24; --warn-bg: #451a03; --danger: #f87171; --danger-bg: #450a0a;
+    --border: #334155; --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
+    font-weight: 700; padding: 5px 11px; border-radius: 8px; font-size: 12.5px;
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 700; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--primary);
+  }
+  button, .nav-home {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; transition: all .15s;
+  }
+  button:hover, .nav-home:hover { border-color: var(--primary); color: var(--primary); }
+  nav.tabs {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 22px; display: flex; gap: 7px; overflow-x: auto; position: sticky; top: 58px; z-index: 90;
+  }
+  .tab-btn {
+    white-space: nowrap; border-radius: 999px; padding: 6px 13px; font-size: 13px;
+    background: transparent; border: 1px solid transparent;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.done-tab::after { content: " ✓"; color: var(--success); font-weight: 800; }
+  .tab-btn.active.done-tab::after { color: #a7f3d0; }
+  main { max-width: 980px; margin: 22px auto 60px; padding: 0 18px; }
+  .panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow);
+  }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 21px; margin-bottom: 8px; color: var(--primary); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  h3 { font-size: 16.5px; margin: 24px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+  h3.sub-h2 { font-size: 18px; border-left-color: var(--accent); color: var(--primary); margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 8px; color: var(--accent); }
+  p { margin-bottom: 11px; font-size: 15px; }
+  ul, ol { margin: 6px 0 14px 24px; font-size: 14.8px; }
+  li { margin-bottom: 6px; }
+  .sub-li { margin: 4px 0 4px 12px; font-size: 14.4px; }
+  hr.sec-hr { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+  .box {
+    border-radius: 10px; padding: 14px 17px; margin: 14px 0; font-size: 14.5px;
+    border: 1px solid var(--border);
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box-intuition { background: var(--surface-2); border-left: 4px solid var(--primary); }
+  .box-book { background: var(--success-bg); border-left: 4px solid var(--success); }
+  .box-red { background: var(--danger-bg); border-left: 4px solid var(--danger); }
+  .box-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .box-title { font-weight: 800; margin-bottom: 6px; display: block; font-size: 14.3px; }
+  .formula {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 13px 18px; margin: 12px 0; overflow-x: auto;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 16.5px; line-height: 2.05;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em; padding: 0 1px;
+  }
+  .math-rm, .math-fn { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; }
+  .math-text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 0.88em; font-style: normal; }
+  .math-boxed {
+    display: inline-block; border: 1.8px solid var(--primary); background: var(--primary-bg);
+    padding: 2px 9px; border-radius: 6px; margin: 2px 3px; font-weight: 600;
+  }
+  .math-aligned { display: flex; flex-direction: column; gap: 4px; }
+  .math-line { padding: 1px 0; }
+  table.math-array { width: auto; border: none; margin: 2px 0; background: transparent; }
+  table.math-array td { border: none; padding: 2px 14px 2px 0; background: transparent; }
+  .math-cases { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; }
+  .cases-brace { font-size: 2.2em; line-height: 1; font-weight: 300; }
+  .cases-body { display: inline-flex; flex-direction: column; gap: 3px; text-align: left; }
+  .case-row { display: flex; gap: 14px; }
+  .case-cond { color: var(--muted); font-size: 0.92em; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.18; font-size: 0.92em;
+  }
+  .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 5px 2px; }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .binom { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .binom-col { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 0.86em; padding: 0 2px; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-sym { font-size: 1.05em; margin-right: 1px; }
+  .sqrt-body { border-top: 1.2px solid currentColor; padding: 0 3px; }
+  .math-overbar { border-top: 1.2px solid currentColor; padding-top: 1px; }
+  .math-hat { position: relative; display: inline-block; }
+  .math-hat::before { content: "^"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.8em; }
+  .math-tilde { position: relative; display: inline-block; }
+  .math-tilde::before { content: "~"; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.85em; }
+  .underbrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 4px; }
+  .ub-main { border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+  .ub-lbl { font-size: 0.74em; color: var(--accent); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; padding-top: 2px; }
+  .xarrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1.05; }
+  .xr-top, .xr-bot { font-size: 0.75em; }
+  .xr-line { font-size: 1.15em; }
+  .overset-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px; }
+  .os-top, .os-bot { font-size: 0.72em; }
+  .hl { background: var(--primary-bg); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  .quiz-header { margin-top: 26px; padding-top: 14px; border-top: 2px dashed var(--border); }
+  .quiz-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; margin: 10px 0 6px;
+  }
+  .quiz-card p:last-child { margin-bottom: 0; }
+  details {
+    margin: 8px 0 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; font-size: 14.3px;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--primary); user-select: none; }
+  .details-body { margin-top: 8px; }
+  .details-body p:last-child { margin-bottom: 0; }
+  pre.code-block {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 15px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 12px 0;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 0.92em;
+    background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+  }
+  pre.code-block code { background: transparent; padding: 0; }
+  .sec-footer {
+    margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .check-label {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700;
+    font-size: 14px; color: var(--success);
+  }
+  .check-label input { width: 18px; height: 18px; accent-color: var(--success); }
+  .next-btn { background: var(--primary); color: #fff; border-color: var(--primary); padding: 8px 16px; }
+  .next-btn:hover { opacity: .9; color: #fff; }
+  .svg-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin: 14px 0; text-align: center;
+  }
+  .svg-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) {
+    header, nav.tabs { padding-left: 12px; padding-right: 12px; }
+    .panel { padding: 16px; }
+  }
+
+.top{position:sticky;top:0;z-index:20}
+header,nav.tabs{position:static}
+progress{width:100%;height:5px;display:block;border:0;accent-color:var(--primary)}
+progress::-webkit-progress-bar{background:var(--border)}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--primary),var(--accent))}
+.formula{font-family:"Cambria Math","Microsoft Yahei",serif;overflow-wrap:anywhere;font-size:17px}
+sub,sup{line-height:0;font-size:.75em}
+.tbl{overflow:auto}table{min-width:500px}
+summary{cursor:pointer} .sec-footer button[aria-pressed=true]{background:var(--success-bg);color:var(--success)}
+svg{max-width:100%;font:16px sans-serif}
+@media(max-width:640px){header{gap:5px;padding:6px 10px}.brand h1{font-size:14px}.badge{display:none}.controls{gap:3px}.controls>*{font-size:11px;padding:4px 7px}main{margin:10px auto;padding:0 7px}.formula{font-size:16px;padding:10px}.panel{padding:14px}}
+@media print{.top,.sec-footer{display:none}.panel{display:block;border:0;box-shadow:none;break-before:page}.panel:first-child{break-before:auto}main{padding:0;margin:0}.formula,.box,tr,details{break-inside:avoid}body{background:white;color:black}}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+  <div class="brand">
+    <span class="badge">第 8 章 · 腐蚀防护与环保应用</span>
+    <h1>电化学腐蚀与防护及应用 · 零基础精讲讲义</h1>
+  </div>
+  <div class="controls">
+    <a class="nav-home" href="index.html">← 返回总目录</a>
+    <span class="pill">学习进度 0 / 5 节</span>
+    <button id="all">展开全部答案</button>
+    <button id="theme">夜间模式</button>
+  </div>
+</header>
+<nav class="tabs"><button class="tab-btn active" data-page="1">§8-1　电化学腐蚀电池</button>
+<button class="tab-btn" data-page="2">§8-2　析氢与吸氧腐蚀</button>
+<button class="tab-btn" data-page="3">§8-3　腐蚀评价与检测</button>
+<button class="tab-btn" data-page="4">§8-4　金属防腐与钝化</button>
+<button class="tab-btn" data-page="5">§8-5　环保·合成·检测应用</button></nav>
+</div>
+<main>
+<section class="panel active" id="s1">
+<h2>§8-1　电化学腐蚀电池（宏观电池与腐蚀微电池）</h2>
+<p class="subtitle">第7章PDF p.14–17（原PPT 3–17）｜先分清化学腐蚀与电化学腐蚀，再掌握腐蚀微电池的四类成因与短路原电池本质。</p>
+<h3>01　化学腐蚀与电化学腐蚀的准确定义</h3>
+<p><strong>化学腐蚀</strong>是金属与接触到的干燥气体或非电解质直接发生化学反应引起的腐蚀，过程中无电流产生。<strong>电化学腐蚀</strong>是不纯金属或合金与电解质溶液接触时，因表面不同区域电极电势不同而构成原电池，电势较低（较负）的区域作阳极失电子氧化溶解、电势较高（较正）的区域作阴极发生去极化剂还原的过程。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从 Evans 混合电位图（PPT 4，纵轴 <span class="math-inline">ln|j|</span>、横轴 <span class="math-inline">φ</span>）出发，判断 Fe 在含氧中性/酸性介质中为何更易发生吸氧腐蚀而非析氢腐蚀。</div>
+<p>① 在同一横轴 <span class="math-inline">φ</span> 上标出三对平衡电位：由左至右依次为 <span class="math-inline">φ<sub>eq</sub>(Fe<sup>2+</sup>/Fe) ≈ -0.44 V</span>、<span class="math-inline">φ<sub>eq</sub>(H<sup>+</sup>/H<sub>2</sub>) ≈ -0.41 V (pH=7)</span>、<span class="math-inline">φ<sub>eq</sub>(O<sub>2</sub>/OH<sup>-</sup>) ≈ +0.805 V (pH=7)</span>。</p>
+<p>② Fe 阳极溶解曲线向右上方延伸；<span class="math-inline">H<sup>+</sup>/H<sub>2</sub></span> 与 <span class="math-inline">O<sub>2</sub>/OH<sup>-</sup></span> 两条阴极极化曲线从各自平衡电位向左上方延伸。</p>
+<p>③ 腐蚀体系为短路原电池，稳态时阳极氧化总电流必等于阴极还原总电流（<span class="math-inline">|I<sub>a</sub>| = |I<sub>c</sub>|</span>），交点横坐标即混合电位（腐蚀电位，常规教材记 <span class="math-inline">φ_corr</span>），纵坐标即腐蚀电流密度（常规教材记 <span class="math-inline">ln|j_corr|</span>）。因为 <span class="math-inline">φ<sub>eq</sub>(O<sub>2</sub>/OH<sup>-</sup>)</span> 远高于 <span class="math-inline">φ<sub>eq</sub>(H<sup>+</sup>/H<sub>2</sub>)</span>，氧阴极线与铁阳极线的交点纵坐标更高。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 吸氧腐蚀的热力学电位差驱动力远大于析氢腐蚀，且大气中氧源充足，因此自然界绝大多数钢铁腐蚀以吸氧腐蚀为主。</div>
+<h3>02　宏观腐蚀电池与五种宏观腐蚀方式</h3>
+<p>典型宏观腐蚀模型：</p>
+<ul><li><strong>Zn–Cu / 稀盐酸（PPT 8）</strong>：阳极 <span class="math-inline">Zn → Zn<sup>2+</sup> + 2e<sup>-</sup></span>；阴极 <span class="math-inline">2H<sup>+</sup> + 2e<sup>-</sup> → H<sub>2</sub>↑</span>。铜片本身不溶解，起<strong>电催化剂</strong>作用（大幅降低析氢过电位，使反应剧烈加速）。</li><li><strong>Fe 铆钉–Cu 板 / 水膜（PPT 9）</strong>：铁电位较低作阳极（负极）<span class="math-inline">Fe - 2e<sup>-</sup> → Fe<sup>2+</sup></span>；铜板作阴极（正极）发生吸氧还原 <span class="math-inline">O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>-</sup> → 4OH<sup>-</sup></span>，生成 <span class="math-inline">Fe(OH)<sub>2</sub></span> 进而氧化成铁锈。</li></ul>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT 9、11 页将吸氧阴极反应误印为 <code>O₂ + 2H₂O + 3e⁻ → 4OH⁻</code>，按电荷守恒应为 <strong><code>+ 4e⁻</code></strong>。</div>
+<div class="table-wrap"><table>
+<tr><th>宏观腐蚀类型</th><th>核心驱动因素</th><th>危害特征</th></tr>
+<tr><td>均匀腐蚀</td><td>表面阴阳极位置不断交替随机移动</td><td>构件均匀减薄，易于预测，危害相对较小</td></tr>
+<tr><td>缝隙腐蚀</td><td>缝隙内外<strong>氧浓差</strong>（缝内缺氧、缝外富氧）</td><td>缝内作阳极集中溶解且酸化加速，隐蔽性强、易致突发性失效</td></tr>
+<tr><td>电偶（接触）腐蚀</td><td>异种金属电接触存在电势差</td><td>电位较负金属加速溶解（大阴极配小阳极最危险）</td></tr>
+<tr><td>热电偶腐蚀</td><td>同一金属构件存在温度梯度</td><td>高温区与低温区产生温差电势差</td></tr>
+<tr><td>应力腐蚀</td><td>构件局部残余应力或机械形变不均</td><td>受力/形变大处电位偏负，优先溶解开裂</td></tr>
+</table></div>
+<h3>03　腐蚀微电池的特征与四类成因</h3>
+<p><strong>腐蚀微电池</strong>是金属表面微观尺度上自发形成的无数短接原电池。其四大核心特征：<strong>具备原电池三要素（阳极、阴极、电解质）、自发进行、无净电荷积累且不对外做功（短路原电池）、分布广且破坏大</strong>。</p>
+<div class="table-wrap"><table>
+<tr><th>微电池成因</th><th>谁作微阳极（被腐蚀）</th><th>谁作微阴极（受保护）</th><th>典型实例</th></tr>
+<tr><td>1. 化学成分不均匀</td><td>电位较负的基体金属</td><td>电位较正的杂质或第二相</td><td>碳钢中基体 Fe（阳）vs 渗碳体 <span class="math-inline">Fe<sub>3</sub>C</span>/石墨（阴）；粗 Zn 中杂质 Fe</td></tr>
+<tr><td>2. 金属组织不均匀</td><td><strong>晶界</strong>（原子排列紊乱、自由能高、电位较负）</td><td>晶粒内部（电位较正）</td><td>晶间腐蚀</td></tr>
+<tr><td>3. 物理状态不均匀</td><td><strong>形变大/应力集中处</strong>（电位较负）</td><td>未形变区</td><td>铁板弯曲处、铆钉受压处优先锈蚀</td></tr>
+<tr><td>4. 表面膜不完整</td><td><strong>膜孔隙/破损处暴露的基体</strong>（电位较负，小阳极）</td><td>完整钝化膜/正电性镀层（大阴极）</td><td>点蚀、镀锡铁皮（马口铁）破损后加速生锈</td></tr>
+</table></div>
+<h3>04　课堂练习精解：四块 Zn 片在 0.1 mol/L NaCl 中的腐蚀排序（PPT 7）</h3>
+<p>装置：<code>(1)</code> 单独 Zn 片；<code>(2)</code> Al 与 Zn 导线相连；<code>(3)</code> Fe 与 Zn 导线相连；<code>(4)</code> 外层完整镀 Cu 的 Zn 片。</p>
+<ul><li><strong>判断步骤</strong>：① <code>(4)</code> 完整镀层物理隔绝电解质，几乎不腐蚀（最慢）；② <code>(2)</code> 金属活动性 <span class="math-inline">Al > Zn</span>，Al 作阳极牺牲保护 Zn，Zn 受阴极保护（次慢）；③ <code>(1)</code> 仅发生自身微电池腐蚀；④ <code>(3)</code> 活动性 <span class="math-inline">Zn > Fe</span>，构成宏观电偶电池，Zn 作阳极被 Fe 加速腐蚀（最快）。</li><li><strong>结论（由慢到快）</strong>：<code>(4) < (2) < (1) < (3)</code>。</li></ul>
+<div class="box box-red"><strong>【闭卷易错】</strong> 注意区分“完整镀层”与“破损镀层”：镀 Cu 完整时物理隔离最耐蚀；一旦镀 Cu 层划破露出 Zn，由于 Cu 电位远正于 Zn，会形成“大阴极 Cu + 小阳极 Zn”反而比裸 Zn 腐蚀更快！</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 1 题　</strong>钢铁镀锡（马口铁，Sn 电位高于 Fe）与钢铁镀锌（白铁皮，Zn 电位低于 Fe）在镀层同时划破暴露于潮湿空气后，哪一种铁基体更容易生锈？请用腐蚀电池原理解释。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>镀锡铁皮（马口铁）的铁基体更容易生锈。划破后形成宏观电偶电池：在 Fe–Sn 体系中 Fe 电位更负，Fe 作阳极且面积小（大阴极小阳极），铁被急剧加速腐蚀；在 Fe–Zn 体系中 Zn 电位更负，Zn 作阳极优先氧化溶解，Fe 作阴极受到牺牲阳极保护。</p></div></details><div class="quiz-card"><p><strong>第 2 题　</strong>指出缝隙腐蚀中“缝内”与“缝外”哪一侧作阳极，并说明该局部腐蚀为何具有自加速（自催化）特征。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>缝内（缺氧区）作阳极，缝外（富氧区）作阴极。缝外溶解氧充足发生吸氧还原（O₂ + 2H₂O + 4e⁻ → 4OH⁻）；缝内金属阳极溶解产生 Mⁿ⁺，水解使局部 pH 下降，同时为维持电中性溶液中的 Cl⁻ 向缝内迁入富集，破坏钝化膜并进一步加速金属溶解。</p></div></details>
+
+<div class="sec-footer"><button data-check="s1" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="2">下一节 →</button></div>
+</section><section class="panel" id="s2">
+<h2>§8-2　析氢腐蚀、吸氧腐蚀与电势-pH 图（Pourbaix 图）</h2>
+<p class="subtitle">第7章PDF p.17–20（原PPT 18–30）＋ 期末复习04册｜掌握两类腐蚀的能斯特电位定量计算、温度/盐度双刃剑与 Fe–H₂O 电势-pH 图分区。</p>
+<h3>01　析氢腐蚀与吸氧腐蚀的平衡电位计算</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从能斯特方程出发，在 <span class="math-inline">25°C</span>（<span class="math-inline">298.15 K</span>，<span class="math-inline">2.303RT/F = 0.05916 V</span>）、空气中 <span class="math-inline">p_O<sub>2</sub> = 0.21p<sup>⊖</sup></span> 条件下，定量算出析氢与吸氧阴极的平衡电位并比较其驱动力。</div>
+<p>① <strong>析氢阴极</strong>（<span class="math-inline">2H<sup>+</sup> + 2e<sup>-</sup> ⇌ H<sub>2</sub></span>，<span class="math-inline">p_H<sub>2</sub>=p<sup>⊖</sup></span>）：</p>
+<div class="formula">φ<sub>eq</sub>(H<sup>+</sup>/H<sub>2</sub>) = φ_H<sup>0</sup> + <span class="frac"><span>RT</span><span>F</span></span>ln a_H<sup>+</sup> = -0.05916 pH</div>
+<p>当 <span class="math-inline">pH=7</span> 时，<span class="math-inline">φ<sub>eq</sub> = -0.05916 × 7 = -0.414 V</span>（PPT 约作 <span class="math-inline">-0.4 V</span>）。</p>
+<p>② <strong>中性/碱性吸氧阴极</strong>（<span class="math-inline">O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>-</sup> ⇌ 4OH<sup>-</sup></span>，<span class="math-inline">φ<sup>⊖</sup>_O<sub>2</sub>/OH<sup>-</sup> = 0.401 V</span>）：</p>
+<div class="formula">φ_O<sub>2</sub>/OH<sup>-</sup> = 0.401 + <span class="frac"><span>RT</span><span>4F</span></span>ln<span class="frac"><span>p_O<sub>2</sub>/p<sup>⊖</sup></span><span>[OH<sup>-</sup>]<sup>4</sup></span></span> = 0.401 + <span class="frac"><span>0.05916</span><span>4</span></span>lg(0.21) - 0.05916lg[OH<sup>-</sup>]</div>
+<p>当 <span class="math-inline">pH=7</span>（<span class="math-inline">[OH<sup>-</sup>]=10<sup>-7</sup> mol/L</span>）时：<span class="math-inline"><span class="frac"><span>0.05916</span><span>4</span></span>lg(0.21) = -0.0100 V</span>，<span class="math-inline">-0.05916×(-7) = +0.4141 V</span>，故 <span class="math-inline">φ_O<sub>2</sub>/OH<sup>-</sup> = 0.401 - 0.0100 + 0.4141 = 0.805 V</span>。</p>
+<p>③ <strong>酸性吸氧阴极</strong>（<span class="math-inline">O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>-</sup> ⇌ 2H<sub>2</sub>O</span>，<span class="math-inline">φ<sup>⊖</sup>_O<sub>2</sub>/H<sub>2</sub>O = 1.229 V</span>）：</p>
+<div class="formula">φ_O<sub>2</sub>/H<sub>2</sub>O = 1.229 + <span class="frac"><span>0.05916</span><span>4</span></span>lg(0.21) - 0.05916 pH = 1.219 - 0.05916 pH</div>
+<p>当 <span class="math-inline">pH=6</span> 时，<span class="math-inline">φ_O<sub>2</sub>/H<sub>2</sub>O = 1.219 - 0.05916 × 6 = 0.864 V</span>（PPT 用 <span class="math-inline">0.059</span> 算得 <span class="math-inline">0.865 V</span>）。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 同一 pH 下，吸氧平衡电位始终比析氢平衡电位高出约 <strong><span class="math-inline">1.22 V</span></strong>，因此即使电位较正的金属（如 Cu 在含氧酸/盐水中）也可能发生吸氧腐蚀。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT 25 误将 <span class="math-inline">φ<sup>⊖</sup>_O<sub>2</sub>/OH<sup>-</sup></span> 单位印为 <code>0.401 mV</code>（应为 <code>0.401 V</code>）；PPT 26 化简式漏写 <span class="math-inline">ln 0.21</span> 项，但代入 <span class="math-inline">pH=6</span> 给出的 <code>0.865 V</code> 实际已计入 <span class="math-inline">p_O<sub>2</sub>=0.21</span>。</div>
+<h3>02　析氢腐蚀 vs 吸氧腐蚀核心规律与影响因素对比</h3>
+<div class="table-wrap"><table>
+<tr><th>比较维度</th><th>析氢腐蚀</th><th>吸氧腐蚀</th></tr>
+<tr><td>主要介质</td><td>强酸性溶液（或电位极负金属在中性水中）</td><td>中性、碱性或弱酸性含氧水溶液/大气水膜</td></tr>
+<tr><td>钢铁总反应</td><td><span class="math-inline">Fe + 2H<sup>+</sup> = Fe<sup>2+</sup> + H<sub>2</sub>↑</span></td><td><span class="math-inline">2Fe + 2H<sub>2</sub>O + O<sub>2</sub> = 2Fe(OH)<sub>2</sub> →(O<sub>2</sub>,H<sub>2</sub>O)→ Fe(OH)<sub>3</sub> → Fe<sub>2</sub>O<sub>3</sub>· nH<sub>2</sub>O</span></td></tr>
+<tr><td>去极化剂传输</td><td><span class="math-inline">H<sup>+</sup></span> 带正电，浓度高、迁移与扩散均快</td><td><span class="math-inline">O<sub>2</sub></span> 中性分子，水中溶解度低，<strong>常受氧扩散控制</strong></td></tr>
+<tr><td>产物与搅拌效应</td><td>产 <span class="math-inline">H<sub>2</sub></span> 气泡带来<strong>附加搅拌</strong>，加速传质</td><td>产 <span class="math-inline">OH<sup>-</sup></span> 仅靠扩散/迁移离开，<strong>无气泡搅拌</strong></td></tr>
+<tr><td>温度影响</td><td>单调加速：温度每升 <span class="math-inline">1°C</span>，<span class="math-inline">η_H</span> 约降 <span class="math-inline">2 mV</span></td><td><strong>双刃剑</strong>：升温增氧扩散系数（加速），但高温降氧溶解度（减速）</td></tr>
+<tr><td>盐含量影响</td><td>依离子活度与酸度变化</td><td><strong>双刃剑（峰值）</strong>：低盐增电导减欧姆降（加速），高盐盐析降溶氧（减速）；充气 NaCl 中约 <strong>3%–3.5%</strong> 处速率达极大</td></tr>
+<tr><td>溶液搅拌</td><td>影响较小（常受电化学极化控制）</td><td>显著减小氧扩散层厚度 <span class="math-inline">δ</span>，大幅加速吸氧腐蚀</td></tr>
+<tr><td>有机添加剂</td><td>胺、醛、表面活性剂吸附使<strong>氢过电位剧增</strong>，强烈缓蚀</td><td>主要靠界面吸附膜阻隔氧传输与阳极溶解</td></tr>
+</table></div>
+<h3>03　<span class="math-inline">Fe–H<sub>2</sub>O</span> 系电势-pH 图（Pourbaix 图，衔接期末复习 04 册）</h3>
+<p>电势-pH 图以电极电势 <span class="math-inline">φ</span> 为纵轴、<span class="math-inline">pH</span> 为横轴，将体系划分出三类平衡线：</p>
+<ul><li><strong>水平线</strong>（仅涉电子转移、不涉 <span class="math-inline">H<sup>+</sup>/OH<sup>-</sup></span>，如 <span class="math-inline">Fe<sup>2+</sup>+2e<sup>-</sup> ⇌ Fe</span>）；</li><li><strong>垂直线</strong>（纯酸碱沉淀/水解平衡、不涉电子转移，如 <span class="math-inline">Fe<sup>2+</sup>+2OH<sup>-</sup> ⇌ Fe(OH)<sub>2</sub></span>）；</li><li><strong>斜线</strong>（既涉电子又涉 <span class="math-inline">H<sup>+</sup>/OH<sup>-</sup></span>，如水的上下稳定界线斜率均为 <span class="math-inline">-0.059 V/pH</span>）。</li></ul>
+<p>由 <span class="math-inline">Fe–H<sub>2</sub>O</span> 系 Pourbaix 图直接导出防腐三大热力学分区：</p>
+<ol><li><strong>免蚀区（稳定区）</strong>：<span class="math-inline">φ</span> 足够负，金属单质 Fe 热力学稳定 <span class="math-inline">→</span> 对应<strong>阴极保护</strong>；</li><li><strong>钝化区</strong>：电位适当正移且中性/碱性条件，生成致密 <span class="math-inline">Fe<sub>2</sub>O<sub>3</sub>/Fe<sub>3</sub>O<sub>4</sub></span> 保护膜 <span class="math-inline">→</span> 对应<strong>阳极保护 / 钝化</strong>；</li><li><strong>腐蚀区</strong>：<span class="math-inline">Fe<sup>2+</sup></span>、<span class="math-inline">Fe<sup>3+</sup></span> 或强碱 <span class="math-inline">HFeO<sub>2</sub><sup>-</sup></span> 稳定存在区。</li></ol>
+<div class="box box-red"><strong>【闭卷易错】</strong> Pourbaix 图是纯<strong>热力学</strong>平衡图，只能判断“腐蚀有没有可能发生”，<strong>不能给出腐蚀速率</strong>，也无法反映钝化膜是否致密及 <span class="math-inline">Cl<sup>-</sup></span> 局部破坏效应。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 3 题　</strong>25 ℃ 下，空气饱和（p(O₂) = 0.21 p⊖）的 pH = 10 碱性水溶液中，分别计算析氢阴极平衡电位 φ(H⁺/H₂) 与吸氧阴极平衡电位 φ(O₂/OH⁻)（已知 φ⊖(O₂/OH⁻) = 0.401 V，2.303RT/F = 0.05916 V）。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>φ(H⁺/H₂) = −0.05916 × 10 = −0.592 V。pH = 10 时 [OH⁻] = 10⁻⁴ mol/L，φ(O₂/OH⁻) = 0.401 + (0.05916/4)lg(0.21) − 0.05916×(−4) = 0.401 − 0.0100 + 0.2366 = +0.628 V。两者仍相差约 1.22 V。</p></div></details><div class="quiz-card"><p><strong>第 4 题　</strong>铁片浸入敞口充气 NaCl 水溶液中，为何腐蚀速率随 NaCl 浓度增加呈现“先升高、在 3%–3.5% 达峰值、后下降”的变化趋势？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>中性充气溶液以吸氧腐蚀为主。NaCl 浓度较低时，加盐显著提高溶液电导率、降低腐蚀电池的欧姆电阻极化，腐蚀加快；浓度超过约 3.5% 后，盐析效应使水中溶解氧浓度明显下降，阴极氧极限扩散电流减小，导致腐蚀速率反而下降。</p></div></details>
+
+<div class="sec-footer"><button data-check="s2" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="3">下一节 →</button></div>
+</section><section class="panel" id="s3">
+<h2>§8-3　金属腐蚀速率评价与七大检测方法</h2>
+<p class="subtitle">第7章PDF p.21–23（原PPT 31–41）｜掌握法拉第腐蚀速率换算、极化曲线/微极化电阻、Stern-Geary 方程、电化学噪声与 QCM/EQCM。</p>
+<h3>01　法拉第定律与腐蚀速率换算（PPT 31–32）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 从法拉第定律 <span class="math-inline">Q = I t = n F W_mol</span> 出发，建立腐蚀电流 <span class="math-inline">I</span> 与单位面积每小时腐蚀量之间的定量换算。</div>
+<p>① 反应电子数为 <span class="math-inline">n</span> 时，腐蚀消耗金属的物质的量为 <span class="math-inline">W_mol = <span class="frac"><span>I t</span><span>n F</span></span></span>。</p>
+<p>② 换算为单位小时（<span class="math-inline">t = 3600 s</span>）、单位面积 <span class="math-inline">S</span> 的摩尔腐蚀速率（PPT 31 原式）：</p>
+<div class="formula">W = <span class="frac"><span>3600 I</span><span>n F S</span></span>　(mol·m<sup>-2</sup>·h<sup>-1</sup> 或按 S 单位对应)</div>
+<p>③ 若求质量腐蚀速率（与重量法 <span class="math-inline">K_失 = <span class="frac"><span>W<sub>0</sub> - W<sub>1</sub></span><span>S t</span></span></span> 对比），需乘金属摩尔质量 <span class="math-inline">M</span>：<span class="math-inline">K_质 = <span class="frac"><span>3600 I M</span><span>n F S</span></span></span>。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 腐蚀电流密度 <span class="math-inline">j_corr = I/S</span> 与单位时间单位面积腐蚀质量严格成正比，这是所有电化学方法测腐蚀速率的物理基础。</div>
+<h3>02　七大腐蚀评价与检测方法对照表</h3>
+<div class="table-wrap"><table>
+<tr><th>方法</th><th>核心公式 / 判据</th><th>适用场景与优缺点</th></tr>
+<tr><td>1. 重量法（失重/增重）</td><td><span class="math-inline">K_失 = <span class="frac"><span>W<sub>0</sub> - W<sub>1</sub></span><span>S t</span></span></span>，<span class="math-inline">K_增 = <span class="frac"><span>W<sub>1</sub> - W<sub>0</sub></span><span>S t</span></span></span></td><td>最直观基准法；失重要求能除产物不伤基体，增重要求产物全部附着；周期长、无法测瞬时速率</td></tr>
+<tr><td>2. 极化曲线法（Tafel 外推）</td><td>极化率 = 极化曲线斜率（越大越耐蚀）；强极化区 <span class="math-inline">η = a + bln j</span> 外推至 <span class="math-inline">η=0</span> 求 <span class="math-inline">i<sub>0</sub></span>（<span class="math-inline">i_corr</span>）</td><td>定量获得腐蚀电流与控制机制；但大极化会扰动改变电极表面状态（破坏性）</td></tr>
+<tr><td>3. 极化电阻法（线性微极化）</td><td>微极化区 <span class="math-inline">η < 5–10 mV</span>：<span class="math-inline"><span class="frac"><span>η</span><span>|i|</span></span> = R<sub>ct</sub> = <span class="frac"><span>RT</span><span>n F i<sub>0</sub></span></span> = <span class="frac"><span>1</span><span>slope</span></span></span>；通用腐蚀体系（Stern–Geary 式）：<span class="math-inline">i_corr = <span class="frac"><span>B</span><span>R<sub>p</sub></span></span></span>，<span class="math-inline">B = <span class="frac"><span>β<sub>a</sub>β<sub>c</sub></span><span>2.303(β<sub>a</sub>+β<sub>c</sub>)</span></span></span></td><td>扰动极小、近无损、可在线快速监测；需已知 Tafel 斜率 <span class="math-inline">β<sub>a</sub>, β<sub>c</sub></span></td></tr>
+<tr><td>4. 交流阻抗法（EIS）</td><td>小幅正弦信号（<span class="math-inline">10 mV</span>），Nyquist 图高频半圆直径 <span class="math-inline">→ R<sub>ct</sub></span>（越大越耐蚀），低频 <span class="math-inline">45°</span> 线 <span class="math-inline">→ Z<sub>w</sub></span></td><td>无损、适合高阻涂层与慢速腐蚀；需要合理解析等效电路并满足因果/稳定/线性三前提</td></tr>
+<tr><td>5. 电化学噪声（EN）</td><td>无外加扰动下记录自发电位/电流随机波动，可用 FFT 做频域分析</td><td><strong>四大优点</strong>：①无损真实自发；②无需建模型；③设备简单；④<strong>不需满足 EIS 三原则</strong>；对点蚀萌生极敏感。缺点：易受环境干扰、数据分析难</td></tr>
+<tr><td>6. 特殊方法</td><td>深度法 <span class="math-inline">D = h/year</span>；容量法 <span class="math-inline">K<sub>V</sub> = V<sub>0</sub>/t</span>（测析氢体积）；力学变化率 <span class="math-inline">K_σ = <span class="frac"><span>σ<sub>b</sub><sup>0</sup>-σ<sub>b</sub><sup>1</sup></span><span>σ<sub>b</sub><sup>0</sup></span></span></span>；电阻变化率 <span class="math-inline">K<sub>R</sub> = <span class="frac"><span>R<sub>1</sub>-R<sub>0</sub></span><span>R<sub>0</sub></span></span></span></td><td>对应工程壁厚评估、析氢定量与构件力学安全校核</td></tr>
+<tr><td>7. 石英晶体微天平（QCM / EQCM）</td><td><strong>Sauerbrey 方程</strong>：<span class="math-inline">Δ f = 2.3 × 10<sup>-6</sup> f<sup>2</sup> <span class="frac"><span>Δ m</span><span>A</span></span></span>（单位：<span class="math-inline">Δ f, f</span> 为 Hz，<span class="math-inline">Δ m</span> 为 g，<span class="math-inline">A</span> 为 <span class="math-inline">cm<sup>2</sup></span>）</td><td>质量分辨率高达 <strong><span class="math-inline">10 ng/cm<sup>2</sup></span></strong>；联用电化学（EQCM）极适合<strong>薄液膜大气腐蚀</strong>原位监测</td></tr>
+</table></div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT 34 微极化公式误将分母漏写 <span class="math-inline">n</span>（印作 <span class="math-inline">RT/(Fi<sub>0</sub>)</span>）且把斜率 <code>slope</code> 误拼作 <code>sloop</code>；标准动力学式应为 <span class="math-inline">R<sub>ct</sub> = RT/(nFi<sub>0</sub>)</span>，而两电极反应构成的腐蚀体系（非同一电对可逆平衡）则用 Stern–Geary 方程 <span class="math-inline">i_corr = B/R<sub>p</sub></span>（飞书模拟卷高频考点）。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 5 题　</strong>面积 S = 10 cm² 的铁片（M = 55.845 g/mol，按 Fe → Fe²⁺ + 2e⁻ 溶解）测得腐蚀电流 I = 10 mA。求该铁片的摩尔腐蚀速率（mol·cm⁻²·h⁻¹）及工程质量腐蚀速率（g·m⁻²·h⁻¹）。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>W = 3600 × 0.010 / (2 × 96485.33 × 10) = 1.866 × 10⁻⁵ mol·cm⁻²·h⁻¹。换算为 g·m⁻²·h⁻¹（1 m² = 10⁴ cm²）：K = 1.8656×10⁻⁵ × 55.845 × 10⁴ = 10.42 g·m⁻²·h⁻¹。</p></div></details><div class="quiz-card"><p><strong>第 6 题　</strong>某腐蚀体系测得线性极化电阻 R_p = 500 Ω·cm²，阳极和阴极 Tafel 斜率分别为 β_a = 0.06 V/dec、β_c = 0.12 V/dec。求 Stern–Geary 常数 B 与腐蚀电流密度 i_corr；另用基频 f = 5 MHz 的 QCM 监测，每增加 10 ng/cm² 质量引起的频移 Δf 为多少 Hz？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>B = (0.06 × 0.12) / [2.302585 × (0.06 + 0.12)] = 0.01737 V；i_corr = 0.01737 / 500 = 3.47 × 10⁻⁵ A·cm⁻²（34.7 μA·cm⁻²）。QCM：Δf = 2.3×10⁻⁶ × (5×10⁶)² × (10×10⁻⁹) = 0.575 Hz。</p></div></details>
+
+<div class="sec-footer"><button data-check="s3" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="4">下一节 →</button></div>
+</section><section class="panel" id="s4">
+<h2>§8-4　金属防腐六大方法与阳极钝化曲线分析</h2>
+<p class="subtitle">第7章PDF p.23–26（原PPT 42–54）＋ 期末复习04册｜吃透阴极保护 vs 阳极保护接线方向、阳极钝化曲线四区特征点及金属自钝化条件。</p>
+<h3>01　金属防腐的五条总原则（PPT 42）</h3>
+<p>① 形成保护层隔绝金属与电解质；② 改变金属电极电势（移入免蚀区或钝化区）；③ 改变腐蚀环境（除氧、脱盐、控 pH、降湿）；④ 避免内部机械应力集中；⑤ 避免异种金属直接电接触。</p>
+<h3>02　六大电化学与表面防腐技术</h3>
+<ol><li><strong>阴极保护（使被保护金属电位负移至免蚀区，成为阴极）</strong><br>· <strong>牺牲阳极保护法</strong>：将电位更负的活泼金属（如 Zn、Al、Mg 块）与被保护钢铁电连接。缺点：牺牲阳极不断消耗需定期更换。<br>· <strong>外加电流阴极保护法</strong>：被保护金属接直流电源<strong>负极</strong>，辅助不溶阳极（碳棒/高硅铸铁等）接<strong>正极</strong>。最经济有效，广泛用于地下管道、船体、海水钢闸门、化工贮槽。</li><li><strong>阳极钝化 / 阳极保护（使被保护金属接直流电源正极，进入稳定钝化区）</strong><br>· <strong>阳极极化钝化曲线四区与特征量</strong>（结合 PPT 47 与期末复习 04 册）：<br>· <strong>活化溶解区</strong>：电位正移，金属按 Tafel 规律加速溶解；<br>· <strong>致钝点（峰值）</strong>：对应<strong>致钝电位</strong>与<strong>致钝电流密度</strong>（维持开始成膜必须越过的最大电流峰值）；<br>· <strong>钝化区（平台）</strong>：表面形成致密氧化保护膜，电流骤降几个数量级并稳定在极小的<strong>维钝电流密度</strong>；<br>· <strong>过钝化区</strong>：电位继续升高，钝化膜氧化溶解破坏或发生析氧反应，电流再次急剧上升。<br>· <strong>阳极保护前提</strong>：仅适用于具有<strong>较宽钝化区</strong>且<strong>维钝电流密度小</strong>的金属/介质体系（耗电量极低，但电位控制失当滑出钝化区会造成剧烈腐蚀）。<br>· <strong>金属自钝化条件</strong>（期末复习 04 册高频问答）：阴极还原平衡电位高于金属致钝电位，且阴极曲线与阳极曲线仅在钝化区相交（在致钝电位处，阴极还原电流大于金属的致钝电流峰值），使金属不加外电源即自发越过活化峰进入钝化区。</li><li><strong>化学钝化</strong>：利用强氧化剂（浓 <span class="math-inline">HNO<sub>3</sub></span>、浓 <span class="math-inline">H<sub>2</sub>SO<sub>4</sub></span>、<span class="math-inline">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></span>、<span class="math-inline">KMnO<sub>4</sub></span> 等）直接使金属表面生成致密钝化膜，电极电位显著正移（例如钝化铁浸入 <span class="math-inline">CuSO<sub>4</sub></span> 溶液不再置换出铜）。</li><li><strong>缓蚀剂</strong>：微量添加（<span class="math-inline">10 ppm</span> 至数个百分点）即显著降蚀。按作用机理分三类：<strong>促进钝化</strong>（铬酸盐/硝酸盐，污染大少用）、<strong>形成沉淀膜</strong>（聚硅酸盐/有机磷酸盐与水中 <span class="math-inline">Ca<sup>2+</sup>,Mg<sup>2+</sup></span> 成膜）、<strong>形成吸附膜</strong>（含 N/O/S 极性基团有机物在界面物理或化学吸附）；按极化部位亦分阳极型、阴极型与混合型。</li><li><strong>电镀</strong>：电解沉积致密金属/合金镀层（兼顾防腐、耐磨、导电与美观）。</li><li><strong>不锈钢</strong>：含 <strong><span class="math-inline">Cr ≥ 12\%</span></strong> 的铁基合金，表面自发形成致密富铬氧化/氢氧化物钝化膜，机械划伤后在含氧环境中可<strong>自愈再生</strong>。</li></ol>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT 48 所列“阳极钝化由易到难”序列中第 4 项印作 <code>Pe</code>（同列后面已有 <code>Fe</code>，应为印刷误录，常见易钝化金属为 <code>Ti</code> 或 <code>Ni</code>），考场记忆以明确元素（Al、不锈钢、Cr、Ti、Fe、Zn、Cu）为主。</div>
+<div class="box box-red"><strong>【闭卷易错】</strong> <strong>阴极保护接电源负极</strong>（抑制金属失电子，靠免蚀区），<strong>阳极保护接电源正极</strong>（强制金属生成钝化膜，靠钝化区）——两者极性截然相反，切勿写反！</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 7 题　</strong>比较外加电流阴极保护与阳极保护的电源接线极性、热力学依据（对应 Pourbaix 图哪个区）及各自对被保护金属的要求。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>外加电流阴极保护：被保护金属接电源负极，电位负移进入 Pourbaix 图免蚀区，原则上适用于绝大多数金属（尤其钢铁海水/土壤结构），但高电流时耗电较大。阳极保护：被保护金属接电源正极，电位正移进入钝化区，耗电极低（仅需维持微小维钝电流），但严格要求金属在该介质中具有较宽的钝化电位区和较低的致钝/维钝电流，否则会剧烈加速腐蚀。</p></div></details><div class="quiz-card"><p><strong>第 8 题　</strong>为什么含 Cl⁻ 的中性溶液中钝化不锈钢仍易发生点蚀（孔蚀）？其腐蚀电势必须超过哪一特征电位？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>Cl⁻ 半径小、穿透力强，易在钝化膜薄弱点优先特性吸附并排挤氧，局部破坏钝化膜形成微孔；一旦电位超过击穿电位（点蚀电位 E_b），孔内成为小阳极发生金属溶解与水解酸化、孔外大片完整钝化膜作大阴极，形成闭塞电池自催化向纵深发展。</p></div></details>
+
+<div class="sec-footer"><button data-check="s4" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="5">下一节 →</button></div>
+</section><section class="panel" id="s5">
+<h2>§8-5　电化学在环保、合成与检测中的应用（原课件第九章）</h2>
+<p class="subtitle">第7章PDF p.27–37（原第九章 PPT 1–44）｜闭卷选择/简答高频扫盲：水处理八法（DSA/电-Fenton/电渗析/EST/微电解）、有机电合成与电化学传感器。</p>
+<h3>01　电化学水处理技术（原第九章第一节，PPT 2–32）</h3>
+<p>电化学水处理四大综合优势：<strong>多功能性、高度灵活性、无/少二次污染、易于电信号自动化操控</strong>。八大核心技术原理速查：</p>
+<div class="table-wrap"><table>
+<tr><th>技术名称</th><th>核心原理与关键特征</th><th>适用对象 / 优缺点</th></tr>
+<tr><td>1. 电化学氧化</td><td>分<strong>直接阳极氧化</strong>（低浓度受传质限制）、<strong>间接氧化</strong>（电生 <span class="math-inline">·OH</span>、活性氯、<span class="math-inline">H<sub>2</sub>O<sub>2</sub></span>、<span class="math-inline">Co<sup>3+</sup>/Fe<sup>3+</sup></span> 媒质）、<strong>电催化氧化</strong>（<strong>形稳性阳极 DSA</strong>：Ti 基体 + <span class="math-inline">SnO<sub>2</sub>/IrO<sub>2</sub>/RuO<sub>2</sub>/PbO<sub>2</sub></span>，<strong>高析氧过电位</strong>抑制副反应）与光电化学氧化（<span class="math-inline">TiO<sub>2</sub></span> 光生空穴产 <span class="math-inline">·OH</span>）</td><td>难降解有机废水（酚、氰、染料）；活性氯法需防氯代有机物二次污染</td></tr>
+<tr><td>2. 电化学还原</td><td>直接阴极还原重金属离子（<span class="math-inline">M<sup>2+</sup>+2e<sup>-</sup>→M</span>）、<span class="math-inline">Cr<sup>6+</sup>→Cr<sup>3+</sup></span> 及有机氯化物脱氯（<span class="math-inline">R-Cl+H<sup>+</sup>+2e<sup>-</sup>→R-H+Cl<sup>-</sup></span>）；或借 <span class="math-inline">Ti<sup>3+</sup>/Cr<sup>2+</sup></span> 间接还原</td><td>重金属回收、高毒六价铬解毒、脱氯降毒</td></tr>
+<tr><td>3. 电絮凝</td><td>可溶性 Al 或 Fe 阳极电解溶出生成 <span class="math-inline">Al(OH)<sub>3</sub></span> 或 <span class="math-inline">Fe(OH)<sub>2</sub></span> 絮体凝聚胶体</td><td>净水（Al）、工业废水（Fe）</td></tr>
+<tr><td>4. 电气浮</td><td>电解产生直径仅 <strong><span class="math-inline">8–15 μm</span></strong> 的微小气泡携油滴/胶体上浮</td><td>含油废水、悬浮微粒分离，装置紧凑</td></tr>
+<tr><td>5. 电渗析</td><td>直流电场下<strong>阴阳离子交换膜交替排列</strong>，离子定向迁移实现淡水室脱盐与浓水室浓缩</td><td>海水淡化、制盐、造纸黑液碱回收、电镀液浓缩</td></tr>
+<tr><td>6. 电吸附（EST）</td><td>利用多孔电极<strong>双电层充放电</strong>可逆吸附脱盐、断电短接脱附再生</td><td>除 <span class="math-inline">F<sup>-</sup>/Cl<sup>-</sup>/Ca<sup>2+</sup>/Mg<sup>2+</sup></span>，无药剂无二次污染、低能耗、寿命 <span class="math-inline">>5</span> 年</td></tr>
+<tr><td>7. 电–Fenton</td><td>传统 Fenton：<span class="math-inline">H<sub>2</sub>O<sub>2</sub>+Fe<sup>2+</sup>→·OH+OH<sup>-</sup>+Fe<sup>3+</sup></span>（<span class="math-inline">φ(·OH/H<sub>2</sub>O)=2.8 V</span>）；电–Fenton 在阴极同步还原 <span class="math-inline">O<sub>2</sub></span> 原位产 <span class="math-inline">H<sub>2</sub>O<sub>2</sub></span> 并把 <span class="math-inline">Fe<sup>3+</sup></span> 还原再生为 <span class="math-inline">Fe<sup>2+</sup></span></td><td>克服传统法加药成本高和铁泥难再生缺点，高效矿化难降解有机物</td></tr>
+<tr><td>8. 内电解（微电解）</td><td>铁屑（阳极）+ 颗粒活性炭（阴极）构成无数微原电池，无需外接电源，集还原、新生态 <span class="math-inline">H·</span> 断链、<span class="math-inline">Fe(OH)<sub>2</sub></span> 絮凝与吸附于一体</td><td>“<strong>以废治废</strong>”、不耗电；但反应慢、填料易板结阻塞，常作<strong>预处理</strong>联用生化/Fenton</td></tr>
+</table></div>
+<p>另涉拓展应用：土壤原位修复（电动力修复：电迁移/电渗析/电泳；微生物电化学修复）、电化学发酵与生物脱氮、<span class="math-inline">CO<sub>2</sub></span> 电催化还原（Mo 电极制甲醇/CO/甲烷）。</p>
+<h3>02　电化学合成（原第九章第二节，PPT 33–40）</h3>
+<ul><li><strong>无机电解合成</strong>：氯碱工业（电解饱和食盐水制 <span class="math-inline">Cl<sub>2</sub>, H<sub>2</sub>, NaOH</span>）、电解水富集重水（利用 H/D 同位素析氢动力学差异）。</li><li><strong>有机电合成（绿色工业，以电子代替有毒氧化还原剂）</strong>：</li><li><strong>电氧化 4 类</strong>：① <strong>Kolbe 脱羧二聚</strong>（<span class="math-inline">2RCOO<sup>-</sup> - 2e<sup>-</sup> → R-R + 2CO<sub>2</sub>↑</span>）；② 烃类氧化（甲苯直接/间接氧化为苯甲醇或苯甲醛）；③ 羟基化合物氧化（醇→酮、苯酚→对苯醌）；④ 含杂原子氧化（二甲硫醚→DMSO）。</li><li><strong>电还原 5 类</strong>：① 不饱和烃加氢；② 卤代烃脱卤；③ 羰基还原（丙酮在 Pb 阴极偶联制频哪醇）；④ <strong>硝基苯选择性电还原</strong>（通过切换电极材料与介质定向得联苯胺、对氨基苯酚或苯胺）；⑤ 胱氨酸还原制半胱氨酸；另有工业化代表<strong>丙烯腈电还原二聚制己二腈</strong>（尼龙 66 原料）。</li></ul>
+<h3>03　电化学检测传感器（原第九章第三节，PPT 41–44）</h3>
+<div class="table-wrap"><table>
+<tr><th>传感器类型</th><th>敏感材料 / 检测原理</th><th>典型信号变化规律</th></tr>
+<tr><td>离子选择性电极</td><td>界面膜电位满足能斯特响应：玻璃膜（<span class="math-inline">H<sup>+</sup>/Na<sup>+</sup>/K<sup>+</sup></span>）、<span class="math-inline">LaF<sub>3</sub></span>/<span class="math-inline">EuF<sub>2</sub></span> 膜（<span class="math-inline">F<sup>-</sup></span>）、<span class="math-inline">Ag<sub>2</sub>S–AgCl</span> 膜（卤离子）</td><td>电位与待测离子活度对数呈线性</td></tr>
+<tr><td>半导体气体传感器</td><td>气体吸附引起表面电子转移改变载流子浓度</td><td>氧化型气体吸附于 <strong>N 型半导体</strong>（<span class="math-inline">SnO<sub>2</sub>, ZnO</span>）或还原型气体吸附于 <strong>P 型半导体</strong>（<span class="math-inline">CrO<sub>3</sub></span>）均使多子减少、<strong>电阻增大</strong></td></tr>
+<tr><td>酒精检测传感器</td><td>N 型金属氧化物表面预吸附空气中的 <span class="math-inline">O<sub>2</sub></span>（高阻态），遇还原性酒精蒸气消耗吸附氧、释放电子回导带</td><td>遇到酒精蒸气时<strong>电阻减小</strong></td></tr>
+<tr><td>血糖仪</td><td>电化学法：葡萄糖氧化酶（GOD）催化产生电子经电极测电流换算浓度（优于光反射法抗色度干扰）</td><td>电流或电量与血糖浓度成正比</td></tr>
+</table></div>
+<div class="box box-red"><strong>【课件校读】</strong> 原第九章 PPT 17（电渗析两极反应）、PPT 33（氯碱工业两极电子正负号）及 PPT 36（苯酚氧化为对苯醌电子数应为 <span class="math-inline">-4e<sup>-</sup></span> 而非 <span class="math-inline">-2e<sup>-</sup></span>）存在配平笔误，作答时务必按得失电子与原子守恒自行核平。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 9 题　</strong>在电化学氧化处理有机废水时，为什么常选用 Ti 基体涂覆 SnO₂/PbO₂ 等形稳性阳极（DSA）？它相比普通石墨电极有什么动力学优势？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>DSA 电极具有很高的析氧过电位（抑制阳极析氧副反应），可将更多电流用于产生 ·OH 或直接氧化降解有机物，从而大幅提高电流效率；同时耐腐蚀、尺寸稳定、使用寿命远高于易消耗崩解的石墨阳极。</p></div></details><div class="quiz-card"><p><strong>第 10 题　</strong>解释为什么基于 N 型半导体氧化物（如 SnO₂）的呼气酒精检测仪在接触酒精蒸气时电阻会“减小”，而接触氧化性气体（如 NO₂）时电阻会“增大”？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>N 型半导体以导带电子为多数载流子。在空气中，表面吸附 O₂ 夺取导带电子形成负氧离子，导致载流子减少、电阻升高（遇强氧化性气体 NO₂ 夺电子更强，电阻进一步增大）。遇到还原性酒精蒸气时，酒精与表面吸附氧反应并将其消耗，原先被捕获的电子重新释放回导带，载流子浓度上升，因此电阻减小。</p></div></details>
+<h3>Python 独立验算摘要</h3>
+<div class="table-wrap"><table>
+<tr><th>节次</th><th>核验内容</th><th>实测结果</th></tr>
+<tr><td>§8-2</td><td>25 ℃ 空气饱和（p(O₂)=0.21）析氢与吸氧平衡电位</td><td>pH=7：φ(H⁺/H₂)=−0.414 V，φ(O₂/OH⁻)=+0.805 V；pH=6：+0.864 V；pH=10：−0.592 V / +0.628 V</td></tr>
+<tr><td>§8-3</td><td>法拉第腐蚀速率（Fe, n=2, 10 mA, 10 cm²）</td><td>1.866×10⁻⁵ mol·cm⁻²·h⁻¹ = 10.42 g·m⁻²·h⁻¹</td></tr>
+<tr><td>§8-3</td><td>Stern–Geary 常数与 QCM Sauerbrey 频移</td><td>B=0.01737 V，i<sub>corr</sub>=3.47×10⁻⁵ A·cm⁻²；5 MHz、10 ng/cm² → Δf=0.575 Hz</td></tr>
+</table></div>
+<p class="subtitle">依据｜老师正立扫描课件《第7章_电化学交流阻抗检测.pdf》第 14–37 页（原第八章、第九章）、《期末复习资料/04_电势-pH图与金属腐蚀钝化专题.pdf》及飞书题库第七章总结。</p>
+<div class="sec-footer"><button data-check="s5" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="1">回到第一节</button></div>
+</section>
+</main>
+<script>
+const KEY='echem_ch8_prog_v1', seek=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+let state={},dark=false,expanded=false,usable=true;
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};dark=localStorage.getItem('echem_theme')==='dark'}catch(e){usable=false}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){usable=false}}
+function sync(){
+  let n=0;
+  list('[data-check]').forEach((b,i)=>{
+    let done=!!state[b.dataset.check];n+=Number(done);
+    b.setAttribute('aria-pressed',String(done));
+    b.textContent=done?'✓ 已吃透 · 取消打卡':'我已吃透';
+    list('.tab-btn')[i].classList.toggle('done-tab',done);
+  });
+  seek('.pill').textContent=(usable?'学习进度 ':'临时进度 ')+n+' / 5 节';
+}
+function show(p){
+  list('.panel').forEach(b=>b.classList.toggle('active',b.id==='s'+p));
+  list('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  seek('.tab-btn.active').scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+list('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+list('[data-check]').forEach(b=>b.onclick=()=>{const k=b.dataset.check;state[k]=!state[k];store(KEY,JSON.stringify(state));sync()});
+seek('#all').onclick=()=>{expanded=!expanded;list('details').forEach(b=>b.open=expanded);seek('#all').textContent=expanded?'收起全部答案':'展开全部答案'};
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';seek('#theme').textContent=dark?'日间模式':'夜间模式'}
+seek('#theme').onclick=()=>{dark=!dark;store('echem_theme',dark?'dark':'light');theme()};
+theme();sync();show('1');
+</script>
+</body>
+</html>

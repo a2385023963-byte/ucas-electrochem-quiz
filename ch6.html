@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第六章　伏安检测技术 · 零基础步进式精讲讲义</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef4ff;
+    --text: #1e293b; --muted: #64748b; --primary: #2563eb; --primary-bg: #dbeafe;
+    --accent: #7c3aed; --success: #059669; --success-bg: #ecfdf5;
+    --warn: #d97706; --warn-bg: #fffbeb; --danger: #dc2626; --danger-bg: #fef2f2;
+    --border: #e2e8f0; --shadow: 0 4px 16px rgba(15,23,42,.06); --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #25334a;
+    --text: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa; --primary-bg: #1e3a8a;
+    --accent: #a78bfa; --success: #34d399; --success-bg: #064e3b;
+    --warn: #fbbf24; --warn-bg: #451a03; --danger: #f87171; --danger-bg: #450a0a;
+    --border: #334155; --shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
+    font-weight: 700; padding: 5px 11px; border-radius: 8px; font-size: 12.5px;
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 700; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--primary);
+  }
+  button, .nav-home {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; transition: all .15s;
+  }
+  button:hover, .nav-home:hover { border-color: var(--primary); color: var(--primary); }
+  nav.tabs {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 22px; display: flex; gap: 7px; overflow-x: auto; position: sticky; top: 58px; z-index: 90;
+  }
+  .tab-btn {
+    white-space: nowrap; border-radius: 999px; padding: 6px 13px; font-size: 13px;
+    background: transparent; border: 1px solid transparent;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.done-tab::after { content: " ✓"; color: var(--success); font-weight: 800; }
+  .tab-btn.active.done-tab::after { color: #a7f3d0; }
+  main { max-width: 980px; margin: 22px auto 60px; padding: 0 18px; }
+  .panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow);
+  }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 21px; margin-bottom: 8px; color: var(--primary); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  h3 { font-size: 16.5px; margin: 24px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+  h3.sub-h2 { font-size: 18px; border-left-color: var(--accent); color: var(--primary); margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 8px; color: var(--accent); }
+  p { margin-bottom: 11px; font-size: 15px; }
+  ul, ol { margin: 6px 0 14px 24px; font-size: 14.8px; }
+  li { margin-bottom: 6px; }
+  .sub-li { margin: 4px 0 4px 12px; font-size: 14.4px; }
+  hr.sec-hr { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+  .box {
+    border-radius: 10px; padding: 14px 17px; margin: 14px 0; font-size: 14.5px;
+    border: 1px solid var(--border);
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box-intuition { background: var(--surface-2); border-left: 4px solid var(--primary); }
+  .box-book { background: var(--success-bg); border-left: 4px solid var(--success); }
+  .box-red { background: var(--danger-bg); border-left: 4px solid var(--danger); }
+  .box-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .box-title { font-weight: 800; margin-bottom: 6px; display: block; font-size: 14.3px; }
+  .formula {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 13px 18px; margin: 12px 0; overflow-x: auto;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 16.5px; line-height: 2.05;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em; padding: 0 1px;
+  }
+  .math-rm, .math-fn { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; }
+  .math-text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 0.88em; font-style: normal; }
+  .math-boxed {
+    display: inline-block; border: 1.8px solid var(--primary); background: var(--primary-bg);
+    padding: 2px 9px; border-radius: 6px; margin: 2px 3px; font-weight: 600;
+  }
+  .math-aligned { display: flex; flex-direction: column; gap: 4px; }
+  .math-line { padding: 1px 0; }
+  table.math-array { width: auto; border: none; margin: 2px 0; background: transparent; }
+  table.math-array td { border: none; padding: 2px 14px 2px 0; background: transparent; }
+  .math-cases { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; }
+  .cases-brace { font-size: 2.2em; line-height: 1; font-weight: 300; }
+  .cases-body { display: inline-flex; flex-direction: column; gap: 3px; text-align: left; }
+  .case-row { display: flex; gap: 14px; }
+  .case-cond { color: var(--muted); font-size: 0.92em; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.18; font-size: 0.92em;
+  }
+  .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 5px 2px; }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .binom { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+  .binom-col { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 0.86em; padding: 0 2px; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-sym { font-size: 1.05em; margin-right: 1px; }
+  .sqrt-body { border-top: 1.2px solid currentColor; padding: 0 3px; }
+  .math-overbar { border-top: 1.2px solid currentColor; padding-top: 1px; }
+  .math-hat { position: relative; display: inline-block; }
+  .math-hat::before { content: "^"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.8em; }
+  .math-tilde { position: relative; display: inline-block; }
+  .math-tilde::before { content: "~"; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.85em; }
+  .underbrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 4px; }
+  .ub-main { border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+  .ub-lbl { font-size: 0.74em; color: var(--accent); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; padding-top: 2px; }
+  .xarrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1.05; }
+  .xr-top, .xr-bot { font-size: 0.75em; }
+  .xr-line { font-size: 1.15em; }
+  .overset-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px; }
+  .os-top, .os-bot { font-size: 0.72em; }
+  .hl { background: var(--primary-bg); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  .quiz-header { margin-top: 26px; padding-top: 14px; border-top: 2px dashed var(--border); }
+  .quiz-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; margin: 10px 0 6px;
+  }
+  .quiz-card p:last-child { margin-bottom: 0; }
+  details {
+    margin: 8px 0 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 14px; font-size: 14.3px;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--primary); user-select: none; }
+  .details-body { margin-top: 8px; }
+  .details-body p:last-child { margin-bottom: 0; }
+  pre.code-block {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 15px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 12px 0;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 0.92em;
+    background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+  }
+  pre.code-block code { background: transparent; padding: 0; }
+  .sec-footer {
+    margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .check-label {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700;
+    font-size: 14px; color: var(--success);
+  }
+  .check-label input { width: 18px; height: 18px; accent-color: var(--success); }
+  .next-btn { background: var(--primary); color: #fff; border-color: var(--primary); padding: 8px 16px; }
+  .next-btn:hover { opacity: .9; color: #fff; }
+  .svg-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin: 14px 0; text-align: center;
+  }
+  .svg-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) {
+    header, nav.tabs { padding-left: 12px; padding-right: 12px; }
+    .panel { padding: 16px; }
+  }
+
+.top{position:sticky;top:0;z-index:20}
+header,nav.tabs{position:static}
+progress{width:100%;height:5px;display:block;border:0;accent-color:var(--primary)}
+progress::-webkit-progress-bar{background:var(--border)}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--primary),var(--accent))}
+.formula{font-family:"Cambria Math","Microsoft Yahei",serif;overflow-wrap:anywhere;font-size:17px}
+sub,sup{line-height:0;font-size:.75em}
+.tbl{overflow:auto}table{min-width:500px}
+summary{cursor:pointer} .sec-footer button[aria-pressed=true]{background:var(--success-bg);color:var(--success)}
+svg{max-width:100%;font:16px sans-serif}
+@media(max-width:640px){header{gap:5px;padding:6px 10px}.brand h1{font-size:14px}.badge{display:none}.controls{gap:3px}.controls>*{font-size:11px;padding:4px 7px}main{margin:10px auto;padding:0 7px}.formula{font-size:16px;padding:10px}.panel{padding:14px}}
+@media print{.top,.sec-footer{display:none}.panel{display:block;border:0;box-shadow:none;break-before:page}.panel:first-child{break-before:auto}main{padding:0;margin:0}.formula,.box,tr,details{break-inside:avoid}body{background:white;color:black}}
+
+.fig-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; margin: 16px 0; text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px;
+  background: #ffffff; padding: 6px; border: 1px solid var(--border);
+}
+.fig-box figcaption {
+  font-size: 13px; color: var(--muted); margin-top: 8px;
+}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+  <div class="brand">
+    <span class="badge">第 6 章 · 伏安检测技术</span>
+    <h1>伏安检测技术 · 零基础精讲讲义</h1>
+  </div>
+  <div class="controls">
+    <a class="nav-home" href="index.html">← 返回总目录</a>
+    <span class="pill">学习进度 0 / 3 节</span>
+    <button id="all">展开全部答案</button>
+    <button id="theme">夜间模式</button>
+  </div>
+</header>
+<progress max="3" value="0" aria-label="学习进度"></progress>
+<nav class="tabs"><button class="tab-btn active" data-page="1">§6-1　脉冲伏安法</button>
+<button class="tab-btn" data-page="2">§6-2　线性扫描伏安法</button>
+<button class="tab-btn" data-page="3">§6-3　循环伏安法</button></nav>
+</div>
+<main>
+<section class="panel active" id="s1">
+<h2>§6-1　脉冲伏安法（有限阶跃 S 波、Tomes 判据与准可逆解析）</h2>
+<p class="subtitle">PDF p.1–5 · S2–21｜衔接第 4 章无浓差 B–V 与第 5 章极限阶跃，先定取样时刻 τ 再描 i–φ 曲线。</p>
+<h3>01　有限电势阶跃如何得到 S 型伏安波（初始仅有 O）</h3>
+<p>在静置、含足量支持电解质的溶液中考察 <span class="math-inline">O + n e<sup>-</sup> ⇌ R</span>。<strong>脉冲伏安法</strong>的操作定义（S21）：每次脉冲前使表面恢复均匀本体浓度，向不同终点电势 <span class="math-inline">φ</span> 施加电势阶跃，并在同一固定延时 <span class="math-inline">τ</span>（如 <span class="math-inline">50<span class="math-text">ms</span></span> 或 <span class="math-inline">100<span class="math-text">ms</span></span>）读取瞬时电流 <span class="math-inline">i(τ)</span>，以终点电势 <span class="math-inline">φ</span> 为横轴、<span class="math-inline">i(τ)</span> 为纵轴作图得到伏安曲线。</p>
+<p>本章沿用老师 PPT 符号与常用单位：电极电势一律用 <span class="math-inline">φ</span>（标准/形式电位 <span class="math-inline">φ<sup>θ</sup>, φ'</span>、半波 <span class="math-inline">φ<sub>1/2</sub></span>、峰位 <span class="math-inline">φ<sub>p</sub></span>、半峰 <span class="math-inline">φ<sub>p/2</sub></span>），扫速 <span class="math-inline">v</span>（V/s），面积 <span class="math-inline">A</span>（<span class="math-inline"><span class="math-text">cm</span><sup>2</sup></span>），扩散系数 <span class="math-inline">D</span>（<span class="math-inline"><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>），本体浓度 <span class="math-inline">C<sup>*</sup></span>（<span class="math-inline"><span class="math-text">mol/cm</span><sup>3</sup></span>，<span class="math-inline">1<span class="math-text">mM</span> = 10<sup>-6</sup><span class="math-text">mol/cm</span><sup>3</sup></span>），电流 <span class="math-inline">i</span>（A，还原取正、氧化取负，比较峰高取绝对值）。默认 <span class="math-inline">T = 298.15<span class="math-text">K</span></span>。</p>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 初始仅有 <span class="math-inline">O</span>，设电极过程<strong>完全可逆</strong>（<span class="math-inline">i<sub>0</sub> → ∞</span>，表面随时满足 Nernst 方程），联立两态半无限扩散通量守恒，推导有限电势阶跃的表面浓度与电流方程。</div>
+<p>① 定义 <span class="math-inline">ξ = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub>/D<sub>R</sub></span></span></span> 与 <span class="math-inline">γ = exp[<span class="frac"><span>nF</span><span>RT</span></span>(φ - φ<sup>θ</sup>)]</span>。由 Nernst 方程 <span class="math-inline">φ = φ<sup>θ</sup> + <span class="frac"><span>RT</span><span>nF</span></span>ln<span class="frac"><span>C<sub>O</sub>(0,t)</span><span>C<sub>R</sub>(0,t)</span></span></span> 直接得表面浓度比：<span class="math-inline">C<sub>O</sub>(0,t) = γ C<sub>R</sub>(0,t)</span>。</p>
+<p>② 记表面通量 <span class="math-inline">q(t) = <span class="frac"><span>i(t)</span><span>nFA</span></span></span>。由第五章 §5-3 的半无限扩散 Laplace 变换关系，对任意电流史，消耗态 <span class="math-inline">O</span> 与生成态 <span class="math-inline">R</span> 的表面变换式分别为 <span class="math-inline"><span class="math-overbar">C</span><sub>O</sub><sup>*</sup> - <span class="math-overbar">C</span><sub>O</sub>(0,s) = <span class="frac"><span>&lt;span class="math-overbar"&gt;q&lt;/span&gt;</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt; s&lt;/span&gt;&lt;/span&gt;</span></span></span> 与 <span class="math-inline"><span class="math-overbar">C</span><sub>R</sub>(0,s) = <span class="frac"><span>&lt;span class="math-overbar"&gt;q&lt;/span&gt;</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;R&lt;/sub&gt; s&lt;/span&gt;&lt;/span&gt;</span></span></span>。两式相比消去 <span class="math-inline"><span class="math-overbar">q</span>(s)</span> 并反变换，得到普适的表面浓度守恒关系：<span class="math-inline">C<sub>R</sub>(0,t) = ξ[C<sub>O</sub><sup>*</sup> - C<sub>O</sub>(0,t)]</span>。</p>
+<p>③ 将 <span class="math-inline">C<sub>O</sub>(0,t) = γ C<sub>R</sub>(0,t)</span> 代入整理得 <span class="math-inline">(1 + γξ)C<sub>R</sub>(0,t) = ξ C<sub>O</sub><sup>*</sup></span>，由此解出两个表面浓度（恒定电势阶跃后二者均为<strong>与时间无关的常数</strong>）：</p>
+<div class="formula">C<sub>O</sub>(0,t) = <span class="frac"><span>γξ C<sub>O</sub><sup>*</sup></span><span>1 + γξ</span></span>, 　　 C<sub>R</sub>(0,t) = <span class="frac"><span>ξ C<sub>O</sub><sup>*</sup></span><span>1 + γξ</span></span></div>
+<p>④ 既然表面耗减量 <span class="math-inline">C<sub>O</sub><sup>*</sup> - C<sub>O</sub>(0,t) = <span class="frac"><span>C<sub>O</sub><sup>*</sup></span><span>1+γξ</span></span></span> 在阶跃后恒定，直接把第五章 §5-2 误差函数解中的 <span class="math-inline">c<sub>O</sub><sup>*</sup></span> 替换为该恒定浓度差，表面梯度为 <span class="math-inline"><span class="frac"><span>C<sub>O</sub><sup>*</sup> - C<sub>O</sub>(0,t)</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;π D&lt;sub&gt;O&lt;/sub&gt; t&lt;/span&gt;&lt;/span&gt;</span></span></span>，乘 <span class="math-inline">n F A D<sub>O</sub></span> 即得：</p>
+<div class="formula">i<sub>L</sub>(t) = n F A C<sub>O</sub><sup>*</sup><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body"><span class="frac"><span>D<sub>O</sub></span><span>π t</span></span></span></span>, 　　 i(t) = <span class="frac"><span>i<sub>L</sub>(t)</span><span>1 + ξexp[<span class="frac"><span>nF(φ - φ<sup>θ</sup>)</span><span>RT</span></span>]</span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 固定电势 <span class="math-inline">φ</span> 观察，电流仍按 Cottrell <span class="math-inline">t<sup>-1/2</sup></span> 衰减；固定取样时刻 <span class="math-inline">t=τ</span> 将电势从正向负扫描，电流由近零单调升至极限电流 <span class="math-inline">i<sub>L</sub>(τ)</span>，形成 S 型伏安波（<span class="math-inline">φ - φ<sup>θ</sup> → -∞</span> 时退化为 Cottrell 极限）。</div>
+<h3>02　半波电势与 Tomes 可逆判据</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将 S 波电流方程改写为电势随电流分数的显式（极谱波方程），定义半波电势 <span class="math-inline">φ<sub>1/2</sub></span> 并推导完全可逆 Tomes 判据。</div>
+<p>① 由 <span class="math-inline">i(t) = <span class="frac"><span>i<sub>L</sub>(t)</span><span>1+ξγ</span></span></span> 整理得 <span class="math-inline"><span class="frac"><span>i<sub>L</sub> - i</span><span>i</span></span> = ξγ</span>，两边取自然对数并分离 <span class="math-inline">lnξ</span> 项；令 <span class="math-inline">i = i<sub>L</sub>/2</span> 处电流比为 1，定义<strong>半波电势 <span class="math-inline">φ<sub>1/2</sub></span></strong>：</p>
+<div class="formula">φ = φ<sub>1/2</sub> + <span class="frac"><span>RT</span><span>nF</span></span>ln|<span class="frac"><span>i<sub>L</sub> - i</span><span>i</span></span>|, 　　 φ<sub>1/2</sub> = φ<sup>θ</sup> - <span class="frac"><span>RT</span><span>nF</span></span>lnξ</div>
+<p>② 分别代入 <span class="math-inline">i/i<sub>L</sub> = 1/4</span>（对数内为 <span class="math-inline">3</span>）与 <span class="math-inline">i/i<sub>L</sub> = 3/4</span>（对数内为 <span class="math-inline">1/3</span>）作差，得 <span class="math-inline">ln 3 - ln(1/3) = ln 9</span>：</p>
+<div class="formula">|φ<sub>1/4</sub> - φ<sub>3/4</sub>| = <span class="frac"><span>RT</span><span>nF</span></span>ln 9 = <span class="frac"><span>56.45</span><span>n</span></span><span class="math-text">mV</span> ≈ <span class="frac"><span>56.4</span><span>n</span></span><span class="math-text">mV</span>　(25°<span class="math-text">C</span>)</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 脉冲伏安中 <span class="math-inline">φ<sub>1/4</sub>, φ<sub>3/4</sub></span> 的下标指<strong>极限电流的分数</strong>（判据 <span class="math-inline">56.4/n<span class="math-text">mV</span></span>），而第五章恒电流法中 <span class="math-inline">φ<sub>1/4</sub>, φ<sub>3/4</sub></span> 的下标指<strong>过渡时间的分数</strong>（判据 <span class="math-inline">48/n<span class="math-text">mV</span></span>），考场务必看清方法名称再选常数。</div>
+<h3>03　初始仅有 R 的阳极氧化波</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 初始仅含还原态 <span class="math-inline">R</span>（浓度 <span class="math-inline">C<sub>R</sub><sup>*</sup></span>），仍沿用 <span class="math-inline">C<sub>O</sub>/C<sub>R</sub> = γ</span> 推导阳极脉冲氧化电流方程。</div>
+<p>① 生成的 <span class="math-inline">O</span> 与消耗的 <span class="math-inline">R</span> 满足 <span class="math-inline"><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub></span></span>C<sub>O</sub>(0,t) = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>R</sub></span></span>[C<sub>R</sub><sup>*</sup> - C<sub>R</sub>(0,t)]</span>，代入 <span class="math-inline">C<sub>O</sub> = γ C<sub>R</sub></span> 解得 <span class="math-inline">C<sub>R</sub>(0,t) = <span class="frac"><span>C<sub>R</sub><sup>*</sup></span><span>1+ξγ</span></span></span>，表面耗减分数为 <span class="math-inline">1 - <span class="frac"><span>C<sub>R</sub>(0,t)</span><span>C<sub>R</sub><sup>*</sup></span></span> = <span class="frac"><span>ξγ</span><span>1+ξγ</span></span> = <span class="frac"><span>1</span><span>1+ξ<sup>-1</sup>γ<sup>-1</sup></span></span></span>。</p>
+<p>② 以 <span class="math-inline">D<sub>R</sub>, C<sub>R</sub><sup>*</sup></span> 写出氧化极限电流幅值，并按阴极为正约定加负号：</p>
+<div class="formula">i(t) = -<span class="frac"><span>n F A C<sub>R</sub><sup>*</sup>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;R&lt;/sub&gt;/(π t)&lt;/span&gt;&lt;/span&gt;</span><span>1 + ξ<sup>-1</sup>exp[-<span class="frac"><span>nF(φ - φ<sup>θ</sup>)</span><span>RT</span></span>]</span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 阳极波随电势正移电流幅值增至极限值，半波电势依然满足 <span class="math-inline">ξγ = 1</span>（与阴极波具有相同的 <span class="math-inline">φ<sub>1/2</sub></span>）。</div>
+<h3>04　准可逆与不可逆脉冲响应（有限动力学边界）</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 初始仅有 <span class="math-inline">O</span>，将 Nernst 边界替换为有限电子转移速率边界 <span class="math-inline">q = k<sub>c</sub> C<sub>O</sub>(0,t) - k<sub>a</sub> C<sub>R</sub>(0,t)</span>，通过 Laplace 变换导出准可逆脉冲电流公式并检验其两个极限。</div>
+<p>① 令 <span class="math-inline">f = F/(RT)</span>，阶跃后电势恒定，故 <span class="math-inline">k<sub>c</sub> = k<sup>0</sup> e<sup>-α n f(φ - φ<sup>θ</sup>)</sup></span> 与 <span class="math-inline">k<sub>a</sub> = k<sup>0</sup> e<sup>(1-α)n f(φ - φ<sup>θ</sup>)</sup></span> 均为常数（完全不可逆还原即令 <span class="math-inline">k<sub>a</sub> = 0</span>）。</p>
+<p>② 将表面浓度变换式 <span class="math-inline"><span class="math-overbar">C</span><sub>O</sub>(0,s) = C<sub>O</sub><sup>*</sup>/s - <span class="math-overbar">q</span>/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub> s</span></span></span> 与 <span class="math-inline"><span class="math-overbar">C</span><sub>R</sub>(0,s) = <span class="math-overbar">q</span>/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>R</sub> s</span></span></span> 代入 <span class="math-inline"><span class="math-overbar">q</span> = k<sub>c</sub><span class="math-overbar">C</span><sub>O</sub>(0,s) - k<sub>a</sub><span class="math-overbar">C</span><sub>R</sub>(0,s)</span>。两项均抑制净还原，移至左侧相加：</p>
+<div class="formula">H = <span class="frac"><span>k<sub>c</sub></span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;</span></span> + <span class="frac"><span>k<sub>a</sub></span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;R&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;</span></span>, 　　 <span class="math-overbar">q</span>(s) = <span class="frac"><span>k<sub>c</sub> C<sub>O</sub><sup>*</sup></span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;(&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt; + H)</span></span></div>
+<p>③ 验证反变换：设 <span class="math-inline">g(t) = e<sup>H<sup>2</sup> t</sup><span class="math-fn">erfc</span>(H<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">t</span></span>)</span>，初值 <span class="math-inline">g(0)=1</span>，求导得 <span class="math-inline">g'(t) = H<sup>2</sup> g(t) - H/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">π t</span></span></span>；对该微分方程取 Laplace 变换得 <span class="math-inline">(s - H<sup>2</sup>)<span class="math-overbar">g</span> = 1 - H/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">s</span></span> = (<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">s</span></span>-H)/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">s</span></span></span>，约去 <span class="math-inline">(<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">s</span></span>-H)</span> 恰得 <span class="math-inline"><span class="math-overbar">g</span>(s) = <span class="frac"><span>1</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;(&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;+H)</span></span></span>。由此写出电流终式：</p>
+<div class="formula">i(t) = n F A k<sub>c</sub> C<sub>O</sub><sup>*</sup> e<sup>H<sup>2</sup> t</sup><span class="math-fn">erfc</span>(H<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">t</span></span>)</div>
+<p>④ 极限检验：当 <span class="math-inline">H<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">t</span></span> ≪ 1</span>（短时间或极慢动力学、<span class="math-inline">D → ∞</span>）时，<span class="math-inline">g(t) → 1</span>，退化为纯电化学控制 Tafel 式 <span class="math-inline">i = n F A k<sub>c</sub> C<sub>O</sub><sup>*</sup></span>；当 <span class="math-inline">H<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">t</span></span> ≫ 1</span> 时利用渐近式 <span class="math-inline">e<sup>x<sup>2</sup></sup><span class="math-fn">erfc</span>(x) ~ 1/(x<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">π</span></span>)</span> 并代入 <span class="math-inline">k<sub>a</sub>/k<sub>c</sub> = γ</span>，精确恢复完全可逆 S 波方程（若 <span class="math-inline">k<sub>a</sub>=0</span> 则趋于 Cottrell 极限）。</p>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 准可逆脉冲响应同时受电势与取样延时控制，无量纲参数 <span class="math-inline">H<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">t</span></span></span> 决定体系处于动力学控制（<span class="math-inline"> ≪ 1</span>）还是扩散控制（<span class="math-inline"> ≫ 1</span>）。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S15–18 推导有三处印刷失误：① 参数 <span class="math-inline">H</span> 定义中加号误印为减号（正确为 <span class="math-inline">k<sub>c</sub>/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub></span></span> + k<sub>a</sub>/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>R</sub></span></span></span>，<span class="math-inline">H</span> 单位 <span class="math-inline"><span class="math-text">s</span><sup>-1/2</sup></span>）；② 部分分式拆解 <span class="math-inline"><span class="frac"><span>1</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;(&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;+H)</span></span> = <span class="frac"><span>1</span><span>H</span></span>(<span class="frac"><span>1</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;</span></span> - <span class="frac"><span>1</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;+H</span></span>)</span> 漏写了因子 <span class="math-inline">1/H</span>；③ 最终式写成含 <span class="math-inline">[1 - H e<sup>H<sup>2</sup> t</sup><span class="math-fn">erfc</span>(H<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">t</span></span>)]</span> 形式量纲不通，正确巴德标准式为 <span class="math-inline">i(t) = n F A k<sub>c</sub> C<sub>O</sub><sup>*</sup> e<sup>H<sup>2</sup> t</sup><span class="math-fn">erfc</span>(H<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">t</span></span>)</span>。</div>
+<h3>05　其他脉冲伏安法与超微电极稳态脉冲</h3>
+<div class="table-wrap"><table>
+<tr><th>脉冲方法</th><th>电势程序与电流取样方式</th><th>曲线形态与分析特点</th></tr>
+<tr><td>普通脉冲伏安（NPV）</td><td>每次脉冲后恢复初态，改变终点电势并在固定延时 <span class="math-inline">τ</span> 取样</td><td>可逆体系得 S 波；大幅降低充电电流干扰</td></tr>
+<tr><td>阶梯伏安（SCV）</td><td>电势呈阶梯逐级递变，在每级末端取样（不回初态）</td><td>抑制充电电流，但需低扫速、信噪比差，前级浓度历史保留，实际应用较少</td></tr>
+<tr><td>差分脉冲伏安（DPV）</td><td>阶梯基线上叠加小幅脉冲，取脉冲末端与脉冲前电流之差 <span class="math-inline">Δ i</span></td><td>有效扣除缓变背景电流，曲线呈<strong>峰形</strong>，灵敏度较 NPV 高一个数量级</td></tr>
+<tr><td>方波伏安（SWV）</td><td>阶梯上叠加对称正反方波脉冲，取正向与反向半周期末端电流差</td><td>兼顾脉冲与循环伏安特性，扫描快、灵敏度极高、可独立检验正反向信号</td></tr>
+</table></div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 推导同一几何形状超微电极达到稳态后的有限阶跃伏安电流，说明为何分母不再含扩散系数比的平方根。</div>
+<p>① 设电极稳态几何因子为 <span class="math-inline">G</span>（球为 <span class="math-inline">4π r<sub>0</sub></span>、盘为 <span class="math-inline">4r<sub>0</sub></span>），两态稳态通量守恒直接给出 <span class="math-inline">G D<sub>O</sub>[C<sub>O</sub><sup>*</sup> - C<sub>O</sub>(0)] = G D<sub>R</sub> C<sub>R</sub>(0)</span>，约去相同的 <span class="math-inline">G</span> 得 <span class="math-inline">D<sub>O</sub>(C<sub>O</sub><sup>*</sup> - C<sub>O</sub>) = D<sub>R</sub> C<sub>R</sub></span>。</p>
+<p>② 代入 Nernst 关系 <span class="math-inline">C<sub>O</sub> = γ C<sub>R</sub></span>，解得耗减分数 <span class="math-inline"><span class="frac"><span>C<sub>O</sub><sup>*</sup> - C<sub>O</sub></span><span>C<sub>O</sub><sup>*</sup></span></span> = <span class="frac"><span>1</span><span>1 + (D<sub>O</sub>/D<sub>R</sub>)γ</span></span></span>，乘稳态极限电流 <span class="math-inline">i<sub>L,<span class="math-text">ss</span></sub> = n F G D<sub>O</sub> C<sub>O</sub><sup>*</sup></span>：</p>
+<div class="formula">i<sub><span class="math-text">ss</span></sub> = <span class="frac"><span>i<sub>L,&lt;span class="math-text"&gt;ss&lt;/span&gt;</sub></span><span>1 + <span class="frac"><span>D<sub>O</sub></span><span>D<sub>R</sub></span></span>exp[<span class="frac"><span>nF(φ - φ<sup>θ</sup>)</span><span>RT</span></span>]</span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 超微电极充分稳态时分母因子为 <span class="math-inline">D<sub>O</sub>/D<sub>R</sub></span>（一次方）且电流与时间无关；只有平面瞬态扩散才出现平方根 <span class="math-inline">ξ = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub>/D<sub>R</sub></span></span></span>。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S20 超微电极伏安方程分母误将 <span class="math-inline">exp[<span class="frac"><span>nF(φ-φ<sup>θ</sup>)</span><span>RT</span></span>]</span> 印作 <span class="math-inline">ln[<span class="frac"><span>nF(φ-φ<sup>θ</sup>)</span><span>RT</span></span>]</span>，必须改回 <span class="math-inline">exp</span>。</div>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 1 题　</strong><span class="math-inline">25°<span class="math-text">C</span></span> 下某完全可逆还原脉冲伏安波的极限电流 <span class="math-inline">i<sub>L</sub> = 80 μ<span class="math-text">A</span></span>，测得电流为 <span class="math-inline">20 μ<span class="math-text">A</span></span> 与 <span class="math-inline">60 μ<span class="math-text">A</span></span> 处对应电势分别为 <span class="math-inline">0.2141<span class="math-text">V</span></span> 和 <span class="math-inline">0.1859<span class="math-text">V</span></span>。求转移电子数 <span class="math-inline">n</span> 与半波电势 <span class="math-inline">φ<sub>1/2</sub></span>。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p><span class="math-inline">20/80 = 1/4</span>、<span class="math-inline">60/80 = 3/4</span>，恰好对应 <span class="math-inline">φ<sub>1/4</sub></span> 与 <span class="math-inline">φ<sub>3/4</sub></span>。电势差 <span class="math-inline">|φ<sub>1/4</sub> - φ<sub>3/4</sub>| = 0.2141 - 0.1859 = 0.0282<span class="math-text">V</span> = 28.2<span class="math-text">mV</span></span>，由 Tomes 判据 <span class="math-inline">n ≈ 56.45 / 28.2 = 2</span>。两处对数项大小相等符号相反，取平均即得半波电势：<span class="math-inline">φ<sub>1/2</sub> = (0.2141 + 0.1859)/2 = 0.2000<span class="math-text">V</span></span>。</p></div></details><div class="quiz-card"><p><strong>第 2 题　</strong>已知 <span class="math-inline">D<sub>O</sub> = 4 D<sub>R</sub></span>，<span class="math-inline">n = 1</span>，<span class="math-inline">T = 298.15<span class="math-text">K</span></span>，初始仅有 <span class="math-inline">O</span>。当阶跃至 <span class="math-inline">φ = φ<sup>θ</sup></span> 时，平板电极瞬态电流与圆盘超微电极稳态电流分别达到各自极限电流的几分之几？平板电极半波电势相对 <span class="math-inline">φ<sup>θ</sup></span> 移动多少 mV？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p><span class="math-inline">φ = φ<sup>θ</sup></span> 时 <span class="math-inline">γ = 1</span>。① 平板瞬态 <span class="math-inline">ξ = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub>/D<sub>R</sub></span></span> = 2</span>，电流分数 <span class="math-inline">= 1/(1+2) = 1/3</span>；② 微盘稳态 <span class="math-inline">D<sub>O</sub>/D<sub>R</sub> = 4</span>，电流分数 <span class="math-inline">= 1/(1+4) = 1/5</span>；③ 平板半波电势移动 <span class="math-inline">φ<sub>1/2</sub> - φ<sup>θ</sup> = -(RT/F)ln 2 = -0.025693 × 0.69315 = -17.81<span class="math-text">mV</span></span>（负移 <span class="math-inline">17.81<span class="math-text">mV</span></span>）。</p></div></details>
+
+<div class="sec-footer"><button data-check="s1" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="2">下一节 →</button></div>
+</section><section class="panel" id="s2">
+<h2>§6-2　线性扫描伏安法（LSV、Randles–Sevcik 与不可逆峰移）</h2>
+<p class="subtitle">PDF p.6–9 · S22–34｜取消脉冲间恢复时间、连续线性扫电势，前一时刻扩散层持续遗留并增厚，将 S 波改造为不对称电流峰。</p>
+<h3>01　连续扫描为何从 S 波变成电流峰</h3>
+<p>在线性扫描伏安法（LSV）中，阴极扫描电势按 <span class="math-inline">φ(t) = φ<sub>0</sub> - v t</span>（<span class="math-inline">v &gt; 0</span> 为扫描速率）连续降低，不给溶液恢复均匀本体浓度的间隙。</p>
+<ul><li><strong>对比三类曲线（S30）</strong>：① 忽略浓度变化（纯 B–V 动力学）：电流随过电位指数无限飙升；② 脉冲扫描（每次清零扩散层）：达极限扩散后呈水平平台（S 波）；③ 连续线性扫描（LSV）：初段电位正、反应弱；电势负移使表面 <span class="math-inline">O</span> 快速降低、表面梯度陡增，电流急剧上升；继续扫描时，虽然表面 <span class="math-inline">O</span> 趋近耗尽，但前期遗留的扩散贫化层随时间不断向外增厚，浓度梯度反而开始下降——<strong>表面浓度梯度达到极大值时出现电流峰（<span class="math-inline">i<sub>p</sub>, φ<sub>p</sub></span>）</strong>，峰后衰减段近似服从 Cottrell <span class="math-inline">t<sup>-1/2</sup></span> 规律。</li></ul>
+<h3>02　完全可逆 LSV 与 Randles–Sevcik 方程推导</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 将随时间变化的 Nernst 表面浓度边界与扩散历史卷积积分结合，分离出有量纲标度因子与纯数值峰形函数，导出 Randles–Sevcik 方程及特征峰位。</div>
+<p>① 定义条件半波电位 <span class="math-inline">φ' = φ<sup>θ</sup> - <span class="frac"><span>RT</span><span>nF</span></span>lnξ</span>、无量纲扫描速率参数 <span class="math-inline">σ = <span class="frac"><span>n F v</span><span>RT</span></span></span>（单位 <span class="math-inline"><span class="math-text">s</span><sup>-1</sup></span>）以及无量纲电势 <span class="math-inline">u(t) = <span class="frac"><span>nF</span><span>RT</span></span>(φ' - φ(t))</span>，从而 <span class="math-inline"><span class="frac"><span>du</span><span>dt</span></span> = σ</span>。由 §6-1 的 Nernst 表面浓度关系，表面耗减分数为：</p>
+<div class="formula">b(t) = 1 - <span class="frac"><span>C<sub>O</sub>(0,t)</span><span>C<sub>O</sub><sup>*</sup></span></span> = <span class="frac"><span>1</span><span>1 + e<sup>-u(t)</sup></span></span></div>
+<p>② 对任意电流史，半无限扩散的 Laplace 变换给出 <span class="math-inline"><span class="math-overbar">b</span>(s) = <span class="frac"><span>&lt;span class="math-overbar"&gt;q&lt;/span&gt;(s)</span><span>C<sub>O</sub><sup>*</sup>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt; s&lt;/span&gt;&lt;/span&gt;</span></span></span>，移项得 <span class="math-inline"><span class="math-overbar">q</span>(s) = C<sub>O</sub><sup>*</sup><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub></span></span> <span class="frac"><span>s&lt;span class="math-overbar"&gt;b&lt;/span&gt;(s)</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;s&lt;/span&gt;&lt;/span&gt;</span></span></span>。起扫电势 <span class="math-inline">φ<sub>0</sub></span> 足够正时 <span class="math-inline">b(0) ≈ 0</span>，故 <span class="math-inline">s<span class="math-overbar">b</span>(s) = ℒ[db/dt]</span>，与 <span class="math-inline">ℒ<sup>-1</sup>[1/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">s</span></span>] = 1/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">π t</span></span></span> 作卷积：</p>
+<div class="formula">i(t) = n F A C<sub>O</sub><sup>*</sup><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body"><span class="frac"><span>D<sub>O</sub></span><span>π</span></span></span></span>∫<sub>0</sub><sup>t</sup> <span class="frac"><span>db(t')/dt'</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;t - t'&lt;/span&gt;&lt;/span&gt;</span></span> dt'</div>
+<p>③ 换元 <span class="math-inline">z = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">σ(t - t')</span></span></span>（则 <span class="math-inline">u(t') = u - z<sup>2</sup></span>），利用 <span class="math-inline"><span class="frac"><span>db</span><span>du</span></span> = <span class="frac"><span>1</span><span>4cosh<sup>2</sup>(u/2)</span></span></span> 且起扫足够远时上限趋于 <span class="math-inline">∞</span>，成功分离物理参数与纯无量纲峰形函数 <span class="math-inline">G(u)</span>（对应课件 <span class="math-inline">π<sup>1/2</sup>χ(σ t)</span>）：</p>
+<div class="formula">|i| = n F A C<sub>O</sub><sup>*</sup><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub> σ</span></span> G(u), 　　 G(u) = <span class="frac"><span>1</span><span>2&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;π&lt;/span&gt;&lt;/span&gt;</span></span>∫<sub>0</sub><sup>∞</sup> <span class="frac"><span>dz</span><span>cosh<sup>2</sup>[(u - z<sup>2</sup>)/2]</span></span></div>
+<p>④ 数值求解 <span class="math-inline">G'(u<sub>p</sub>) = 0</span> 得峰值坐标 <span class="math-inline">u<sub>p</sub> = 1.10895</span>、<strong>峰值高度 <span class="math-inline">G<sub>p</sub> = 0.446295 ≈ 0.4463</span></strong>；在峰前上升段求解 <span class="math-inline">G(u<sub>p/2</sub>) = G<sub>p</sub>/2</span> 得 <span class="math-inline">u<sub>p/2</sub> = -1.09338</span>。代入 <span class="math-inline"><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">σ</span></span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">nFv/(RT)</span></span></span>，外侧 <span class="math-inline">nF</span> 乘 <span class="math-inline"><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">nF</span></span></span> 得 <span class="math-inline">n<sup>3/2</sup>F<sup>3/2</sup></span>，即为 <strong>Randles–Sevcik 方程（<span class="math-inline">25°<span class="math-text">C</span></span>）</strong>：</p>
+<div class="formula">i<sub>p</sub> = 0.4463 A D<sub>O</sub><sup>1/2</sup> n<sup>3/2</sup>(<span class="frac"><span>F<sup>3</sup></span><span>RT</span></span>)<sup>1/2</sup> v<sup>1/2</sup> C<sub>O</sub><sup>*</sup> ≈ 2.69 × 10<sup>5</sup> A D<sub>O</sub><sup>1/2</sup> n<sup>3/2</sup> v<sup>1/2</sup> C<sub>O</sub><sup>*</sup></div>
+<p>⑤ 由 <span class="math-inline">φ = φ' - u RT/(nF)</span> 换算 <span class="math-inline">25°<span class="math-text">C</span></span> 特征电位（按 S26 口径）：</p>
+<ul><li><strong>峰电势</strong>：<span class="math-inline">φ<sub>p</sub> = φ' - <span class="frac"><span>28.5</span><span>n</span></span><span class="math-text">mV</span></span>（精算 <span class="math-inline">28.49/n</span>）；</li><li><strong>峰前半峰电势</strong>：<span class="math-inline">φ<sub>p/2</sub> = φ' + <span class="frac"><span>28</span><span>n</span></span><span class="math-text">mV</span></span>（精算 <span class="math-inline">28.09/n</span>）；</li><li><strong>半峰宽</strong>：<span class="math-inline">|φ<sub>p/2</sub> - φ<sub>p</sub>| = <span class="frac"><span>56.5</span><span>n</span></span><span class="math-text">mV</span></span>（数值积分精算 <span class="math-inline">56.58/n<span class="math-text">mV</span></span>）。</li></ul>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 完全可逆半无限平面 LSV 满足 <span class="math-inline">i<sub>p</sub> ∝ C<sub>O</sub><sup>*</sup> v<sup>1/2</sup></span>，峰电势 <span class="math-inline">φ<sub>p</sub></span> 与扫速 <span class="math-inline">v</span> 无关，且 <span class="math-inline">|φ<sub>p/2</sub> - φ<sub>p</sub>| = 56.5/n<span class="math-text">mV</span></span>；注意 <span class="math-inline">φ<sub>p/2</sub></span> 是峰前上升段半高点电势，与脉冲半波电势 <span class="math-inline">φ<sub>1/2</sub></span> 定义不同。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 本节 PPT 存在五处须防笔误：① S24 Nernst 式把 <span class="math-inline">RT/(nF)</span> 倒写为 <span class="math-inline">nF/(RT)</span> 且误混入 <span class="math-inline">-vt</span>（<span class="math-inline">-vt</span> 属外加电势程序）；② S25 把 <span class="math-inline">σ = nFv/(RT)</span> 倒写为 <span class="math-inline">RTv/(nF)</span>；③ S26 文本框将峰值常数误印为 <code>0.4663</code>，同页配图纵轴正确标为 <strong><code>0.4463</code></strong>；④ S27 将半峰电势 <span class="math-inline">φ<sub>p/2</sub></span> 误标为 <span class="math-inline">φ<sub>1/2</sub></span>，且 <span class="math-inline">+28<span class="math-text">mV</span></span> 漏除 <span class="math-inline">n</span>；⑤ S28–29 称峰顶“表面浓度归零”仅是定性示意，精确数值解峰顶 <span class="math-inline">C<sub>O</sub>(0,t<sub>p</sub>)/C<sub>O</sub><sup>*</sup> = 1/(1+e<sup>1.10895</sup>) ≈ 0.248</span>（约四分之一本体浓度，随后才趋零）。</div>
+<h3>03　完全不可逆与准可逆 LSV</h3>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 仅保留阴极单向电子转移速率（速控步电子数 <span class="math-inline">n<sub>a</sub></span>，单步时 <span class="math-inline">n<sub>a</sub> = n</span>），推导不可逆 LSV 的峰电流标度、半峰宽及峰电势随扫描速率 <span class="math-inline">v</span> 的移动规律。</div>
+<p>① 记 <span class="math-inline">b<sub>v</sub> = <span class="frac"><span>α n<sub>a</sub> F v</span><span>RT</span></span></span>、<span class="math-inline">k<sub>c</sub> = k<sub>0</sub>exp[-<span class="frac"><span>α n<sub>a</sub> F</span><span>RT</span></span>(φ - φ<sup>θ</sup>)]</span>。定义无量纲变量 <span class="math-inline">u = ln<span class="frac"><span>k<sub>c</sub></span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt; b&lt;sub&gt;v&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;</span></span></span> 与无量纲电流 <span class="math-inline">g(u) = <span class="frac"><span>i</span><span>n F A C<sub>O</sub><sup>*</sup>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt; b&lt;sub&gt;v&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;</span></span></span>，易见 <span class="math-inline">du/dt = b<sub>v</sub></span>。</p>
+<p>② 将表面耗减量的扩散卷积式代入动力学边界 <span class="math-inline">q = k<sub>c</sub> C<sub>O</sub>(0,t)</span>，起扫足够远时得第二类 Volterra 积分方程：</p>
+<div class="formula">g(u) = e<sup>u</sup>[1 - <span class="frac"><span>1</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;π&lt;/span&gt;&lt;/span&gt;</span></span>∫<sub>-∞</sub><sup>u</sup> <span class="frac"><span>g(w)</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;u - w&lt;/span&gt;&lt;/span&gt;</span></span> dw]</div>
+<p>③ 利用积分算子对指数函数的作用 <span class="math-inline"><span class="frac"><span>1</span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;π&lt;/span&gt;&lt;/span&gt;</span></span>∫<sub>-∞</sub><sup>u</sup> <span class="frac"><span>e<sup>m w</sup></span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;u - w&lt;/span&gt;&lt;/span&gt;</span></span> dw = <span class="frac"><span>e<sup>m u</sup></span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;m&lt;/span&gt;&lt;/span&gt;</span></span></span> 逐项递推，得级数解 <span class="math-inline">g(u) = ∑<sub>m=0</sub><sup>∞</sup> <span class="frac"><span>(-1)<sup>m</sup> e<sup>(m+1)u</sup></span><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;m!&lt;/span&gt;&lt;/span&gt;</span></span></span>。高精度数值求根得 <span class="math-inline">u<sub>p</sub> = 0.78038</span>、<strong>峰值 <span class="math-inline">g<sub>p</sub> = 0.49576</span></strong>、上升段半高点 <span class="math-inline">u<sub>p/2</sub> = -1.07685</span>。</p>
+<p>④ 代回物理定义，<span class="math-inline">25°<span class="math-text">C</span></span> 下峰电流（精算系数 <span class="math-inline">2.984 × 10<sup>5</sup></span>，常用 <span class="math-inline">2.99 × 10<sup>5</sup></span>）与半峰宽为：</p>
+<div class="formula">i<sub>p</sub> ≃ 2.99 × 10<sup>5</sup> n(α n<sub>a</sub>)<sup>1/2</sup> A C<sub>O</sub><sup>*</sup> D<sub>O</sub><sup>1/2</sup> v<sup>1/2</sup>, 　　 |φ<sub>p</sub> - φ<sub>p/2</sub>| ≃ <span class="frac"><span>47.7</span><span>α n<sub>a</sub></span></span><span class="math-text">mV</span></div>
+<p>⑤ 由 <span class="math-inline">u<sub>p</sub> = ln(k<sub>c</sub>/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">D<sub>O</sub> b<sub>v</sub></span></span>) = 0.78038</span> 反解峰电势 <span class="math-inline">φ<sub>p</sub></span> 及其随扫速的变化量：</p>
+<div class="formula">φ<sub>p</sub> - φ<sup>θ</sup> = -<span class="frac"><span>RT</span><span>α n<sub>a</sub> F</span></span>[0.78038 + ln<span class="frac"><span>&lt;span class="sqrt"&gt;&lt;span class="sqrt-sym"&gt;√&lt;/span&gt;&lt;span class="sqrt-body"&gt;D&lt;sub&gt;O&lt;/sub&gt; b&lt;sub&gt;v&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;</span><span>k<sub>0</sub></span></span>], 　　 Δφ<sub>p</sub> = φ<sub>p</sub>(v<sub>2</sub>) - φ<sub>p</sub>(v<sub>1</sub>) = -<span class="frac"><span>RT</span><span>2α n<sub>a</sub> F</span></span>ln<span class="frac"><span>v<sub>2</sub></span><span>v<sub>1</sub></span></span></div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 完全不可逆阴极 LSV 同样满足 <span class="math-inline">i<sub>p</sub> ∝ v<sup>1/2</sup></span>（因此单凭 <span class="math-inline">i<sub>p</sub> ∝ v<sup>1/2</sup></span> <strong>不能</strong>判定体系可逆！），但增大扫速 <span class="math-inline">v</span> 会使还原峰向<strong>更负</strong>方向移动（每增 10 倍移动 <span class="math-inline">-29.58/(α n<sub>a</sub>)<span class="math-text">mV</span></span>），且峰宽变宽（<span class="math-inline">47.7/(α n<sub>a</sub>)<span class="math-text">mV</span></span>）；伏安峰是动力学过程的结果，并非物质固有属性。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原 PPT S31–33 有四处关键坑：① 同节混用 <span class="math-inline">β, a, α</span>，做题时须核对指数中完整的 <span class="math-inline">α n<sub>a</sub></span>；② S32 不可逆峰电流式 <span class="math-inline">2.99 × 10<sup>5</sup> α<sup>1/2</sup> n F A C<sub>O</sub><sup>*</sup> D<sub>O</sub><sup>1/2</sup> v<sup>1/2</sup></span> <strong>多乘了一个 <span class="math-inline">F</span></strong>（系数 <span class="math-inline">2.99 × 10<sup>5</sup></span> 已吸收 <span class="math-inline">F<sup>3/2</sup>/(RT)<sup>1/2</sup></span>）；③ S33 文字“扫描速度大，<span class="math-inline">|φ<sub>p</sub> - φ'|</span> 低”及示意图中快扫峰右移方向均与同页公式<strong>完全相反</strong>（公式显示增大 <span class="math-inline">v</span> 使 <span class="math-inline">φ<sub>p</sub></span> 更负、超电势偏离增大）；④ S33 括号内含 <span class="math-inline">ln<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">π</span></span></span> 时，按上文 <span class="math-inline">k<sub>0</sub></span> 定义常数为 <span class="math-inline">0.78038</span> 不带 <span class="math-inline"><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">π</span></span></span>（若保留 <span class="math-inline"><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">π</span></span></span> 则常数应减 <span class="math-inline">ln<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">π</span></span></span>），对扫速差分 <span class="math-inline">Δφ<sub>p</sub></span> 无影响，反算绝对 <span class="math-inline">k<sub>0</sub></span> 时须注明约定。</div>
+<p><strong>准可逆过程 LSV（S34）</strong>：同时保留 B–V 阴极与阳极两项并耦合两态 Fick 第二定律，无闭式解析解，仅能数值模拟；扫速 <span class="math-inline">v</span> 改变可调节体系在可逆区、准可逆区与不可逆区之间连续过渡。</p>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 3 题　</strong>可逆单电子体系（<span class="math-inline">n=1, T=298.15<span class="math-text">K</span></span>），<span class="math-inline">A = 0.100<span class="math-text">cm</span><sup>2</sup></span>，<span class="math-inline">D<sub>O</sub> = 1.0 × 10<sup>-5</sup><span class="math-text">cm</span><sup>2</sup>/<span class="math-text">s</span></span>，<span class="math-inline">C<sub>O</sub><sup>*</sup> = 1.00<span class="math-text">mM</span></span>，<span class="math-inline">φ' = 0.2000<span class="math-text">V</span></span>。求扫速 <span class="math-inline">v = 100<span class="math-text">mV/s</span></span> 与 <span class="math-inline">400<span class="math-text">mV/s</span></span> 时的阴极峰电流 <span class="math-inline">i<sub>p</sub></span>，以及峰电势 <span class="math-inline">φ<sub>p</sub></span> 与峰前半峰电势 <span class="math-inline">φ<sub>p/2</sub></span>。</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>换算 <span class="math-inline">C<sub>O</sub><sup>*</sup> = 1.00 × 10<sup>-6</sup><span class="math-text">mol/cm</span><sup>3</sup></span>，<span class="math-inline">v<sub>1</sub> = 0.100<span class="math-text">V/s</span></span>。<span class="math-inline">i<sub>p</sub>(100) = 2.69 × 10<sup>5</sup> × 0.100 × <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">10<sup>-5</sup> × 0.100</span></span> × 10<sup>-6</sup> = 2.69 × 10<sup>-5</sup><span class="math-text">A</span> = 26.9 μ<span class="math-text">A</span></span>；扫速增至 4 倍（<span class="math-inline">400<span class="math-text">mV/s</span></span>），<span class="math-inline">i<sub>p</sub></span> 变为 2 倍即 <span class="math-inline">53.8 μ<span class="math-text">A</span></span>。可逆峰位与扫速无关，按 S26：<span class="math-inline">φ<sub>p</sub> = 0.2000 - 0.0285 = 0.1715<span class="math-text">V</span></span>，<span class="math-inline">φ<sub>p/2</sub> = 0.2000 + 0.0280 = 0.2280<span class="math-text">V</span></span>。</p></div></details><div class="quiz-card"><p><strong>第 4 题　</strong>完全不可逆单步阴极反应，<span class="math-inline">n<sub>a</sub> = n = 1</span>，<span class="math-inline">α = 0.50</span>，<span class="math-inline">25°<span class="math-text">C</span></span>。当扫描速率由 <span class="math-inline">0.010<span class="math-text">V/s</span></span> 提高到 <span class="math-inline">0.100<span class="math-text">V/s</span></span> 时，峰电势 <span class="math-inline">φ<sub>p</sub></span> 如何移动？峰前半峰宽 <span class="math-inline">|φ<sub>p</sub> - φ<sub>p/2</sub>|</span> 约为多少？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>两次峰位作差消去未知 <span class="math-inline">k<sub>0</sub></span>：<span class="math-inline">Δφ<sub>p</sub> = -<span class="frac"><span>RT</span><span>2α n<sub>a</sub> F</span></span>ln<span class="frac"><span>0.100</span><span>0.010</span></span> = -<span class="frac"><span>0.025693</span><span>2 × 0.50</span></span>ln 10 = -0.05916<span class="math-text">V</span> = -59.16<span class="math-text">mV</span></span>（向负电位移动 <span class="math-inline">59.16<span class="math-text">mV</span></span>）。半峰宽 <span class="math-inline">|φ<sub>p</sub> - φ<sub>p/2</sub>| ≈ 47.7 / 0.50 = 95.4<span class="math-text">mV</span></span>。</p></div></details>
+
+<div class="sec-footer"><button data-check="s2" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="3">下一节 →</button></div>
+</section><section class="panel" id="s3">
+<h2>§6-3　循环伏安法（CV 八点演化、三判据与耦联机理诊断）</h2>
+<p class="subtitle">PDF p.9–11 · S35–37, S39–45｜“还原电流的产物就是氧化电流的原料”；CV 核心定位是新体系首选的定性诊断工具。</p>
+<h3>01　三角波扫描与经典八点表面浓度演化</h3>
+<p>循环伏安法（CV）施加对称三角波电势：正向阴极扫描 <span class="math-inline">φ = φ<sub>0</sub> - vt</span>，在 <span class="math-inline">t<sub>λ</sub></span> 抵达转向电势 <span class="math-inline">φ<sub>λ</sub></span> 后反向阳极扫描 <span class="math-inline">φ = φ<sub>λ</sub> + v(t - t<sub>λ</sub>)</span>。<strong>扫描方向反转瞬间，溶液中 <span class="math-inline">O</span> 与 <span class="math-inline">R</span> 的浓度剖面保持连续</strong>；正向扫描在电极近表面生成的 <span class="math-inline">R</span> 直接作为回扫氧化的反应物。</p>
+<div class="table-wrap"><table>
+<tr><th>S37 特征点位</th><th>电极表面及近表面浓度分布</th><th>净电流状态</th></tr>
+<tr><td>a（起始点）</td><td>表面 <span class="math-inline">O</span> 接近本体浓度，几乎无 <span class="math-inline">R</span></td><td>接近零</td></tr>
+<tr><td>b（正扫上升段）</td><td>表面 <span class="math-inline">O</span> 消耗下降，<span class="math-inline">R</span> 开始在近壁累积</td><td>阴极还原电流迅速上升</td></tr>
+<tr><td>c（阴极峰顶）</td><td>贴壁 <span class="math-inline">O</span> 的正浓度梯度达到极大</td><td>阴极峰电流 <span class="math-inline">i<sub>pc</sub></span></td></tr>
+<tr><td>d（峰后衰减段）</td><td><span class="math-inline">O</span> 贫化区持续向深处增厚，<span class="math-inline">R</span> 向外扩散</td><td>还原电流按 <span class="math-inline">t<sup>-1/2</sup></span> 趋势衰减</td></tr>
+<tr><td>e（刚反向回扫）</td><td>电势仍足够负、先前贫化层仍在，表面 <span class="math-inline">O</span> 仍少</td><td>仍呈阴极还原电流</td></tr>
+<tr><td>f（回扫过零后）</td><td>电势越过平衡电位，表面 <span class="math-inline">R</span> 被消耗氧化再生 <span class="math-inline">O</span></td><td>阳极氧化电流开始增强</td></tr>
+<tr><td>g（阳极峰顶）</td><td>近壁残存 <span class="math-inline">R</span> 向表面补给的梯度达到极大</td><td>阳极峰电流 <span class="math-inline">i<sub>pa</sub></span></td></tr>
+<tr><td>h（回扫末端）</td><td>表面 <span class="math-inline">O</span> 基本恢复，残余 <span class="math-inline">R</span> 位于较远扩散区</td><td>氧化电流衰减</td></tr>
+</table></div>
+<p>发展脉络（S39）：1922 海洛夫斯基（极谱法）<span class="math-inline"> → </span> 1934 伊尔科维奇（扩散电流方程）<span class="math-inline"> → </span> 1938 马西森与尼科尔斯（首创 CV）<span class="math-inline"> → </span> 1958 凯穆拉与库布莱克（有机体系应用）。框注强调（S40）：<strong>CV 的核心优势在于定性诊断反应机制，而非高精度定量检测</strong>。</p>
+<h3>02　完全可逆 CV 三项判据、形式电位与 Nicholson 校正</h3>
+<p>在静止平面半无限扩散、转向电位足够远、产物稳定且欧姆降已控制条件下，完全可逆 CV 须同时满足 S40 的三项检查：</p>
+<div class="table-wrap"><table>
+<tr><th>检验维度</th><th>完全可逆判据（<span class="math-inline">25°<span class="math-text">C</span></span>）</th><th>闭卷易混提示</th></tr>
+<tr><td>1. 峰电流</td><td>基线校正后 <span class="math-inline">|i<sub>pc</sub>| = |i<sub>pa</sub>| ∝ v<sup>1/2</sup></span></td><td>原始记录中阴/阳极电流符号相反，须先取幅值并扣衰减基线</td></tr>
+<tr><td>2. 特征电位差</td><td>单支半峰宽 <span class="math-inline">|φ<sub>p</sub> - φ<sub>p/2</sub>| = 56.5/n<span class="math-text">mV</span></span>；正反峰间距 <span class="math-inline">Δφ<sub>p</sub> = |φ<sub>pa</sub> - φ<sub>pc</sub>| ≈ 59/n<span class="math-text">mV</span></span></td><td>同一支的半峰宽（56.5）与两峰间距（59）是不同读数，勿混淆</td></tr>
+<tr><td>3. 峰位稳定性</td><td><span class="math-inline">φ<sub>pc</sub></span> 与 <span class="math-inline">φ<sub>pa</sub></span> 均不随扫速 <span class="math-inline">v</span> 移动</td><td>未补偿溶液欧姆降 <span class="math-inline">iR<sub>Ω</sub></span> 也会导致表观 <span class="math-inline">Δφ<sub>p</sub></span> 随 <span class="math-inline">v</span> 增大</td></tr>
+</table></div>
+<div class="box box-intuition"><strong>【出发点与推导目标】</strong> 由正反峰相对形式半波电位 <span class="math-inline">φ'</span> 的对称性求条件/标准电位，并说明为何回扫峰高须用 Nicholson 经验式校正。</div>
+<p>① 正反峰位分别满足 <span class="math-inline">φ<sub>pc</sub> ≃ φ' - d</span> 与 <span class="math-inline">φ<sub>pa</sub> ≃ φ' + d</span>，两式相加消去对称偏移量 <span class="math-inline">d</span>，得 <span class="math-inline">φ' ≃ <span class="frac"><span>φ<sub>pc</sub> + φ<sub>pa</sub></span><span>2</span></span></span>。结合 <span class="math-inline">φ' = φ<sup>θ</sup> - <span class="frac"><span>RT</span><span>nF</span></span>lnξ</span>，当 <span class="math-inline">D<sub>O</sub> ≈ D<sub>R</sub></span> 时按 S41 近似写作：</p>
+<div class="formula">φ<sup>θ</sup> ≈ <span class="frac"><span>φ<sub>pc</sub> + φ<sub>pa</sub></span><span>2</span></span></div>
+<p>（若两扩散系数差异显著，须加回 <span class="math-inline"><span class="frac"><span>RT</span><span>nF</span></span>lnξ</span>。）</p>
+<p>② 回扫开始时正向阴极电流的扩散尾流尚未归零，若直接从零电流线量取未校正阳极峰高 <span class="math-inline">(i<sub>p,a</sub>)<sub>0</sub></span> 会系统偏小。以正幅值记转向点电流 <span class="math-inline">i<sub>λ</sub></span> 与阴极峰高 <span class="math-inline">i<sub>p,c</sub></span>，由模拟得到的 <strong>Nicholson 基线校正公式（S41）</strong> 为：</p>
+<div class="formula">|<span class="frac"><span>i<sub>p,a</sub></span><span>i<sub>p,c</sub></span></span>| = <span class="frac"><span>(i<sub>p,a</sub>)<sub>0</sub></span><span>i<sub>p,c</sub></span></span> + 0.485<span class="frac"><span>i<sub>λ</sub></span><span>i<sub>p,c</sub></span></span> + 0.086</div>
+<div class="box box-book"><strong>【一句话核心结论】</strong> 判断可逆性须先用 Nicholson 式把阳极峰高归算到真实的阴极衰减基线上，再综合验证峰高比 <span class="math-inline"> ≈ 1</span>、<span class="math-inline">i<sub>p</sub> ∝ <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">v</span></span></span>、峰位不变与 <span class="math-inline">Δφ<sub>p</sub> ≈ 59/n<span class="math-text">mV</span></span>。</div>
+<div class="box box-red"><strong>【课件校读】</strong> 原件页码由 S37 直接跳至 S39（缺 S38）。S40 所列 <span class="math-inline">φ<sub>p/2</sub> = φ<sup>θ</sup> - <span class="frac"><span>RT</span><span>nF</span></span>ln(D<sub>O</sub>/D<sub>R</sub>)<sup>2</sup> + 1.09<span class="frac"><span>RT</span><span>nF</span></span></span> 中指数 <code>2</code> 明显为笔误，应为 <strong><code>1/2</code></strong>（即 <span class="math-inline">lnξ</span>）。</div>
+<h3>03　典型体系图谱解析与耦联机理诊断</h3>
+<ol><li><strong>酸性溶液 Pt 电极 CV（S42）</strong>：由低电位向高电位依次为析氢区 <span class="math-inline"> → </span> 氢吸/脱附特征峰 <span class="math-inline"> → </span> 双电层纯电容区 <span class="math-inline"> → </span> 含氧物种吸附及 Pt 表面氧化 <span class="math-inline"> → </span> 析氧区；反向扫描可见表面氧化物还原峰。分析未知反应前必先测空白背景 CV。</li><li><strong>富勒烯 <span class="math-inline"><span class="math-rm">C</span><sub>60</sub></span> 多步还原（S42）</strong>：三重简并 LUMO 轨道可分步逐个接收电子，在 CV 上呈现多对等距可逆氧化还原峰，说明多个峰可源自同一分子的不同价态。</li><li><strong>对氨基苯酚四峰 EC 机理（S43）</strong>：<br>· <strong>峰 1</strong>（正扫氧化）：对氨基苯酚失 <span class="math-inline">2e<sup>-</sup></span>、脱 <span class="math-inline">2<span class="math-rm">H</span><sup>+</sup></span> 生成对亚氨基苯醌；<br>· <strong>后续水解（C 步）</strong>：部分对亚氨基苯醌水解脱 <span class="math-inline"><span class="math-rm">NH</span><sub>4</sub><sup>+</sup></span> 生成对苯醌；<br>· <strong>峰 2</strong>（回扫还原）：尚未水解的对亚氨基苯醌被还原回对氨基苯酚；<br>· <strong>峰 3</strong>（回扫还原）：水解产物对苯醌还原为对苯二酚；<br>· <strong>峰 4</strong>（次轮正扫氧化）：对苯二酚再氧化为对苯醌。调节扫速 <span class="math-inline">v</span> 即可直接控制水解可用时间。</li><li><strong>甲醇电氧化双氧化峰（S44）</strong>：总反应 <span class="math-inline"><span class="math-rm">CH<sub>3</sub>OH + H<sub>2</sub>O - 6e<sup>-</sup> → CO<sub>2</sub> + 6H<sup>+</sup></span></span>。正向与反向扫描<strong>均出现氧化峰</strong>（均在正电流侧），回扫氧化峰源于正向高电位区被表面氧化物钝化、回扫氧化物还原后重新暴露活性位点对残留含碳中间体的再氧化；两个同向峰绝非一对可逆氧化还原峰。</li></ol>
+<div class="table-wrap"><table>
+<tr><th>S45 耦联机理</th><th>符号与反应步</th><th>改变条件时的 CV 诊断现象</th></tr>
+<tr><td><span class="math-inline">E<sub>r</sub> C<sub>i</sub></span>（后置不可逆化学步）</td><td><span class="math-inline">O + ne<sup>-</sup> ⇌ R →(k)→ Z</span></td><td>增大扫速 <span class="math-inline">v</span>，扫描时间缩短，<span class="math-inline">R</span> 来不及转化为 <span class="math-inline">Z</span>，<strong>反向氧化峰逐渐恢复</strong></td></tr>
+<tr><td><span class="math-inline">C<sub>r</sub> E<sub>r</sub></span>（前置可逆化学步）</td><td><span class="math-inline">Y ⇌ O, O + ne<sup>-</sup> ⇌ R</span></td><td>前置补给速率加快时，可用 <span class="math-inline">O</span> 增多，<strong>阴极还原峰增强</strong></td></tr>
+<tr><td><span class="math-inline">E<sub>r</sub> E<sub>r</sub></span>（连续两步可逆电子转移）</td><td><span class="math-inline">O + e<sup>-</sup> ⇌ R<sub>1</sub>, R<sub>1</sub> + e<sup>-</sup> ⇌ R<sub>2</sub></span></td><td>随两步电位差 <span class="math-inline">|φ<sub>1</sub><sup>θ</sup> - φ<sub>2</sub><sup>θ</sup>|</span> 增大，合并单峰逐渐分裂为两个独立峰</td></tr>
+</table></div>
+<p><strong>闭卷机理简答题作答模板</strong>：① 先标明各峰的电流方向（氧化/还原）与对应物种归属；② 写清改变扫速 <span class="math-inline">v</span> 引起的峰高比与峰位变化；③ 给出支持的耦联机理类型，并点出尚须排除的背景峰/电极表面变化干扰。</p>
+<h3 class="quiz-header">学完即测</h3>
+<div class="quiz-card"><p><strong>第 5 题　</strong>某可逆体系 CV 测得 <span class="math-inline">φ<sub>pc</sub> = 0.171<span class="math-text">V</span></span>、<span class="math-inline">φ<sub>pa</sub> = 0.229<span class="math-text">V</span></span>，电流幅值 <span class="math-inline">i<sub>p,c</sub> = 100 μ<span class="math-text">A</span></span>、未校正阳极峰高 <span class="math-inline">(i<sub>p,a</sub>)<sub>0</sub> = 70 μ<span class="math-text">A</span></span>、转向点电流 <span class="math-inline">i<sub>λ</sub> = 44 μ<span class="math-text">A</span></span>。估计形式电位并按 Nicholson 式校正峰高比；仅凭这组数据能否完全确认体系可逆？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>中点估计 <span class="math-inline">φ<sup>θ</sup> ≈ (0.171 + 0.229)/2 = 0.200<span class="math-text">V</span></span>，两峰间距 <span class="math-inline">Δφ<sub>p</sub> = 58<span class="math-text">mV</span></span>（接近 <span class="math-inline">59/1<span class="math-text">mV</span></span>）。按 Nicholson 式校正：<span class="math-inline">|i<sub>p,a</sub>/i<sub>p,c</sub>| = 70/100 + 0.485 × (44/100) + 0.086 = 0.700 + 0.2134 + 0.086 = 0.9994 ≈ 1.00</span>。但仅凭单一扫速尚不能确认可逆，还须在多个扫速下验证 <span class="math-inline">i<sub>p</sub> ∝ v<sup>1/2</sup></span> 且峰位不随 <span class="math-inline">v</span> 漂移。</p></div></details><div class="quiz-card"><p><strong>第 6 题　</strong>某体系在低扫速 CV 中几乎看不到反向峰，当扫速 <span class="math-inline">v</span> 增大为原来的 <span class="math-inline">25</span> 倍后反向峰明显恢复。哪种耦联机理与该现象相符？固定电势窗口内扫描时间与理想无副反应扩散峰高各变为原来的几倍？</p></div><details><summary>查看参考答案</summary><div class="details-body"><p>该现象符合 <strong><span class="math-inline">E<sub>r</sub> C<sub>i</sub></span> 机理</strong>（可逆电子转移后接不可逆化学消耗 <span class="math-inline">R → Z</span>）。固定电势窗口 <span class="math-inline">|Δφ|</span> 内扫描时间 <span class="math-inline">t = |Δφ|/v</span> 缩短为原来的 <strong><span class="math-inline">1/25</span></strong>，<span class="math-inline">R</span> 来不及被化学步消耗，故回扫时重新被氧化。理想纯扩散控制下 <span class="math-inline">i<sub>p</sub> ∝ <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">v</span></span></span>，峰高变为原来的 <strong><span class="math-inline"><span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">25</span></span> = 5</span> 倍</strong>（实际耦联诊断中须用归一化峰高 <span class="math-inline">i<sub>p</sub>/<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">v</span></span></span> 或校正峰高比 <span class="math-inline">|i<sub>pa</sub>/i<sub>pc</sub>|</span> 比较）。</p></div></details>
+<h3>Python 独立验算摘要</h3>
+<div class="table-wrap"><table>
+<tr><th>节次</th><th>独立核验内容</th><th>实测结果</th></tr>
+<tr><td>§6-1</td><td>Tomes 判据系数、平板/微盘电流分数与半波偏移</td><td><span class="math-inline">(RT/F)ln 9 = 56.452<span class="math-text">mV</span></span>；第 1 题 <span class="math-inline">n=2, φ<sub>1/2</sub>=0.2000<span class="math-text">V</span></span>；第 2 题分数 <span class="math-inline">1/3</span> 与 <span class="math-inline">1/5</span>、负移 <span class="math-inline">17.81<span class="math-text">mV</span></span></td></tr>
+<tr><td>§6-2</td><td>mpmath 高精度积分/级数求根（可逆 & 不可逆 LSV）</td><td>可逆：<span class="math-inline">u<sub>p</sub>=1.10895, G<sub>p</sub>=0.446295</span>，Randles–Sevcik 系数 <span class="math-inline">2.6865 × 10<sup>5</sup></span>，宽度 <span class="math-inline">56.584/n<span class="math-text">mV</span></span>，峰顶 <span class="math-inline">C<sub>O</sub>/C<sub>O</sub><sup>*</sup>=0.2481</span>；不可逆：<span class="math-inline">u<sub>p</sub>=0.78038, g<sub>p</sub>=0.495763</span>，系数 <span class="math-inline">2.9842 × 10<sup>5</sup></span>，宽度 <span class="math-inline">47.717/(α n<sub>a</sub>)<span class="math-text">mV</span></span>；自测 <span class="math-inline">26.9 μ<span class="math-text">A</span></span>、负移 <span class="math-inline">59.16<span class="math-text">mV</span></span></td></tr>
+<tr><td>§6-3</td><td>CV 峰位中点、Nicholson 校正与扫速标度</td><td>中点 <span class="math-inline">0.200<span class="math-text">V</span></span>、<span class="math-inline">Δφ<sub>p</sub> = 58<span class="math-text">mV</span></span>、校正比 <span class="math-inline">0.9994</span>；扫速 <span class="math-inline"> × 25</span> 得时间 <span class="math-inline">1/25</span>、理想峰高 <span class="math-inline"> × 5</span></td></tr>
+</table></div>
+<p class="subtitle">依据｜老师正立扫描课件《分章课件/第6章_伏安检测技术.pdf》（S1–45，原件缺 S38）及 Python / mpmath 高精度独立验算。</p>
+<div class="sec-footer"><button data-check="s3" aria-pressed="false">我已吃透</button><button class="next-btn" data-page="1">回到第一节</button></div>
+</section>
+</main>
+<script>
+const KEY='echem_ch6_prog_v1', TOTAL=3, seek=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+let state={},dark=false,expanded=false,usable=true;
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};dark=localStorage.getItem('echem_theme')==='dark'}catch(e){usable=false}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){usable=false}}
+function sync(){
+  let n=0;
+  list('[data-check]').forEach((b,i)=>{
+    let done=!!state[b.dataset.check];n+=Number(done);
+    b.setAttribute('aria-pressed',String(done));
+    b.textContent=done?'✓ 已吃透 · 取消打卡':'我已吃透';
+    list('.tab-btn')[i].classList.toggle('done-tab',done);
+  });
+  seek('.pill').textContent=(usable?'学习进度 ':'临时进度 ')+n+' / '+TOTAL+' 节';
+  const pb=seek('progress'); if(pb) pb.value=n;
+}
+function show(p){
+  list('.panel').forEach(b=>b.classList.toggle('active',b.id==='s'+p));
+  list('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  const act=seek('.tab-btn.active'); if(act) act.scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+list('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+list('[data-check]').forEach(b=>b.onclick=()=>{const k=b.dataset.check;state[k]=!state[k];store(KEY,JSON.stringify(state));sync()});
+seek('#all').onclick=()=>{expanded=!expanded;list('details').forEach(b=>b.open=expanded);seek('#all').textContent=expanded?'收起全部答案':'展开全部答案'};
+function theme(){document.documentElement.dataset.theme=dark?'dark':'light';seek('#theme').textContent=dark?'日间模式':'夜间模式'}
+seek('#theme').onclick=()=>{dark=!dark;store('echem_theme',dark?'dark':'light');theme()};
+theme();sync();show('1');
+</script>
+</body>
+</html>

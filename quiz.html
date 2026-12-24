@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>电化学原理及应用B · 全8章总览与背单词刷题库</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--soft:#eef4ff;--ink:#192941;--mute:#546781;--line:#dce5f2;--blue:#205aca;--green:#04755f;--mint:#e0f7ee;--amber:#a45207;--gold:#fff3da;--purple:#7147bd;--shadow:0 4px 16px #132e5a0a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f172a;--paper:#1c293e;--soft:#253954;--ink:#f0f5ff;--mute:#acbdd4;--line:#344664;--blue:#8bbaff;--green:#66e1bf;--mint:#103f3c;--amber:#ffcd83;--gold:#473625;--purple:#c6acff;--shadow:0 5px 16px #0002;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}button,select,input,textarea{color:inherit;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 12px;max-width:100%}button,summary,select,label{cursor:pointer}button{font-weight:600;transition:background .15s}button:hover,select:hover{border-color:var(--blue);color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button.active,.primary,.primary:hover{background:#255ed7;color:white;border-color:#255ed7}
+.wrap{width:min(1180px,94%);margin:auto}header{padding:24px 0 18px}.row,nav .wrap,.bar,.stats,.foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between,.foot{justify-content:space-between}.brand{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--blue)}.hero{background:linear-gradient(116deg,#142f63,#224e9d 67%,#3b5dbb);color:#fff;border-radius:18px;position:relative;isolation:isolate;overflow:hidden;padding:23px 30px;margin-top:14px}.hero svg{position:absolute;right:-15px;bottom:0;z-index:-1;width:410px;opacity:.7}.hero p{color:#e3eefe;margin:5px 0 12px}.stats span{background:#ffffff14;border:1px solid #ffffff2e;padding:4px 12px;border-radius:8px;font-size:13px}.stats b{font-size:17px}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:1px}h2{font-size:22px;line-height:1.5}h3,summary{font-size:18px;line-height:1.55;font-weight:700}h4{font-size:13px;color:var(--blue);margin:14px 0 4px}nav{position:sticky;top:0;z-index:4;border-block:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow)}nav .wrap{padding:9px 0;flex-wrap:nowrap;overflow:auto}nav button{flex:1;border:0;white-space:nowrap;padding:8px 14px}main{padding:24px 0 90px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.card,.panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:21px;box-shadow:var(--shadow);min-width:0}.panel{margin:16px 0}.card{scroll-margin-top:85px}.overview .card{align-self:stretch}.num{font:700 15px/1.2 Consolas,monospace;color:var(--blue);background:var(--soft);padding:7px 9px;border-radius:8px}.muted,small,.hint,.meta{font-size:13px;color:var(--mute)}.hint{margin:5px 0 16px}.meta{margin-bottom:10px}.star,.warn{color:var(--amber)}.tag,.pill{display:inline-block;padding:3px 9px;border-radius:7px;font-size:12px;font-weight:600;background:var(--soft);color:var(--blue);border:0}.pill{font-size:13px}.pill:hover{background:var(--blue);color:var(--paper)}.star{font-size:13px}.path,.note,.answer,.example{margin:10px 0;border-radius:9px;padding:10px 13px;background:var(--soft);color:var(--blue)}.path{font-size:14px;font-weight:600}.note{font-size:14px;color:var(--ink);border-left:3px solid var(--blue)}.answer{color:var(--green);background:var(--mint)}.example{background:var(--gold);color:var(--amber)}ul,ol{padding-left:21px;margin:7px 0}li{margin-bottom:5px}li::marker{color:var(--blue);font-weight:bold}sub,sup{line-height:0;font-size:.76em}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.35;margin:0 4px}.frac span:first-child{border-bottom:1px solid}.frac span{padding:2px 5px}.formula{font:18px/2 "Cambria Math","Times New Roman",serif;color:var(--blue);background:var(--soft);padding:12px;text-align:center;border-radius:10px;margin:12px 0}mark{color:var(--green);background:var(--mint);border-radius:4px;font-weight:700;padding:2px 3px}summary{color:var(--ink)}summary::marker{color:var(--blue)}details[open] summary{margin-bottom:12px}details p{font-size:16px}.foot{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}.ok{color:var(--green)}button.ok.active{background:var(--mint);color:var(--green);border-color:var(--green)}button.warn.active{background:var(--gold);color:var(--amber);border-color:var(--amber)}
+progress{accent-color:var(--green);height:12px;width:100%}.bar{margin:12px 0}.bar input[type=search]{flex:1;min-width:150px}.blank{border:0;border-bottom:2px solid var(--blue);border-radius:5px 5px 0 0;color:var(--blue);background:var(--soft);min-width:74px;margin:3px;padding:2px 8px}.question{font-size:16px;line-height:2.1}.question input{width:145px;margin:3px}textarea{width:100%;min-height:88px;resize:vertical;margin-top:10px}.compact{padding:5px 10px;font-size:13px}.score{font-weight:800;color:var(--blue);font-size:23px}.mock{max-width:890px;margin:14px auto}.mock .card{margin:13px 0}.scorebar{position:sticky;top:63px;z-index:2;padding:10px 16px}.fixed{position:fixed;bottom:20px;right:3%;box-shadow:var(--shadow);z-index:3}#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:9px;padding:9px 17px;z-index:6}#storage{color:var(--amber)}[hidden]{display:none!important}.calc .card{margin-bottom:14px}.calc h2{margin:20px 0 10px}.calc li{margin:9px 0}.calc .grid .card{margin:0;align-self:stretch}.jump{color:var(--blue);font-size:13px}.jump b{font-family:Consolas,monospace}.block{margin:10px 0}.badge{font-size:12px;padding:4px 10px;color:white;background:linear-gradient(110deg,#2563eb,#7347cb);border-radius:7px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero svg{opacity:.16}.hero{padding:18px}.card,.panel{padding:16px}.scorebar{padding:8px;top:58px}.scorebar button{font-size:12px;padding:5px 7px}nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}nav button{font-size:13px;padding:8px 1px}nav button span{display:none}.brand{letter-spacing:0}.score{font-size:18px}.wrap{width:94%}.stats span{font-size:12px;padding:3px 6px}.stats b{font-size:14px}header{padding:12px 0}.formula{font-size:16px}.foot button{font-size:13px}h2{font-size:20px}}
+
+/* Single-card practice */
+#nav button{padding-inline:6px}#nav .trainTab:not(.active){background:var(--soft);color:var(--blue)}
+#savedTotal,.saveQ,.saveFilter{font-size:13px;white-space:nowrap;color:var(--amber);background:var(--paper);border:1px solid var(--line);padding:6px 10px}
+#savedTotal,.saveQ[aria-pressed=true],.saveFilter[aria-pressed=true]{background:var(--gold);border-color:var(--amber)}
+#drill{max-width:840px;margin:auto;scroll-margin-top:76px}
+body.practicing header{padding:8px 0}body.practicing .hero,body.practicing #top{display:none}
+body.practicing main{padding:12px 0 160px}
+body.practicing #toast{bottom:136px}
+#settings{margin:0 0 10px;padding:9px 14px}
+#settings summary{font-size:14px;font-weight:600;color:var(--blue)}
+#settings select{flex:1 1 150px;min-width:0;width:100%;padding:7px 4px}
+#settings .hint{margin:8px 0 0}
+#drill button{touch-action:manipulation}
+.modes{display:flex;gap:4px;background:var(--soft);padding:3px;border-radius:11px}
+.modes button{border:0;padding:6px 13px}
+#tracker{margin:10px 0 8px;font-variant-numeric:tabular-nums}
+#tracker progress{display:block;margin-top:6px;accent-color:var(--blue);height:8px}
+#tracker .row{gap:12px}
+#studyCard{border-top:4px solid var(--blue);box-shadow:0 7px 25px #16315c0e;padding:18px clamp(14px,4vw,34px)}
+#studyCard .meta{margin-bottom:0}
+#studyCard .saveQ{margin-left:auto}
+#studyCard .front{display:flex;flex-direction:column;justify-content:center;min-height:clamp(96px,18vh,185px);padding:12px 0}
+#studyCard h3{text-align:center;font-size:clamp(22px,3vw,30px);line-height:1.45}
+#studyCard .question{font-size:clamp(17px,2vw,21px);line-height:2.05}
+#studyCard .blank{min-height:38px;margin:3px 4px;font-size:15px}
+#studyCard input{font-size:16px;width:clamp(110px,30%,210px);background:var(--soft);border:1px solid var(--blue);padding:7px 8px;margin:3px 4px}
+#studyCard textarea{font-size:16px;min-height:96px;margin-top:14px}
+#studyCard .standard{font-size:16.5px;margin:6px 0 10px}
+#studyCard .revision{padding:12px 0 4px;border-top:1px solid var(--line)}
+#studyCard .revision b{margin-right:8px}
+#studyCard .result{padding:9px 12px;border-radius:8px;background:var(--soft);margin:7px 0}
+#studyCard .miss,#studyCard .hit{padding:4px 9px;border-radius:6px;font-weight:600;font-size:14px}
+#studyCard .miss{background:var(--gold);color:var(--amber)}
+#studyCard .hit{background:var(--mint);color:var(--green)}
+#studyCard .written{white-space:pre-wrap;overflow-wrap:anywhere}
+#drillDock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 24px #132e5a16;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+[data-theme=dark] #drillDock{box-shadow:0 -6px 24px #0006}
+.dock-inner{max-width:840px;margin:auto;display:flex;flex-direction:column;gap:8px}
+.dock-reveal{display:flex;align-items:center;gap:8px}
+.dock-reveal .nav-btn{min-height:46px;padding:0 12px;white-space:nowrap}
+#showAnswer{flex:1;font-size:16px;min-height:46px}
+#grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#grades button{padding:9px 4px;font-size:15px;line-height:1.35}
+#grades small{display:block;color:inherit;font-weight:400;font-size:12px}
+#grades .bad{background:#fff0f0;color:#ad353c;border-color:#f6c7c7}
+[data-theme=dark] #grades .bad{background:#512733;color:#ffc1c1;border-color:#793447}
+#grades .mid{background:var(--gold);color:var(--amber);border-color:var(--amber)}
+#grades .good{background:var(--mint);color:var(--green);border-color:var(--green)}
+.dock-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dock-nav button{min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.dock-nav small{text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#drillDock button:disabled{opacity:.4;cursor:default}
+.dock-rated{font-size:13px;font-weight:600;color:var(--blue);background:var(--soft);padding:6px 12px;border-radius:8px;text-align:center}
+#keys{text-align:center;margin:12px 0 0;color:var(--mute);font-size:12.5px}
+#finish{text-align:center;padding-block:30px}#finish .row{justify-content:center}#finish p{margin:12px 0 20px}
+#drill .return{color:var(--purple);font-weight:700}
+#toast{pointer-events:none}
+@media(max-width:850px){
+#nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}#nav button{padding:7px 0;font-size:12px}
+#nav button span{display:none}#nav button em{display:inline;font-style:normal}
+body.practicing header{padding:6px 0}
+body.practicing main{padding:8px 0 152px}
+#drill h2{font-size:16px}#drill .modes button{padding:5px 9px;font-size:12.5px}
+#settings{margin-bottom:7px;padding:7px 10px}#settings summary{font-size:13px}
+#tracker{margin:7px 0 6px}#tracker .row{gap:7px;font-size:12.5px}
+#studyCard{padding:13px 13px 15px}
+#studyCard .meta{font-size:12px;gap:5px}#studyCard .meta .row{gap:4px}
+#studyCard .saveQ{font-size:12px;padding:5px 8px}
+#studyCard .front{min-height:76px;padding:8px 0}
+#studyCard h3{font-size:21px}#studyCard .question{font-size:16.5px;line-height:1.9}
+#studyCard .standard{font-size:15.5px}#studyCard .note{font-size:13.5px;padding:8px 10px}
+#drillDock{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.dock-inner{gap:6px}
+.dock-reveal .nav-btn{min-height:44px;padding:0 10px;font-size:13px}
+#showAnswer{min-height:44px;font-size:15.5px}
+#grades{gap:6px}#grades button{font-size:14px;padding:8px 2px}
+#grades small{font-size:11px}
+.dock-nav button{min-height:34px;padding:4px 10px;font-size:12.5px}
+#theme,#savedTotal{font-size:12px;padding:5px 8px}
+#keys{display:none}#toast{bottom:128px;width:max-content;max-width:90%}
+}
+@media(min-width:851px){#nav button em{display:none}}
+@media(max-width:510px){.brand{display:none}#settings select{flex-basis:45%;font-size:13px}#move small{font-size:12px}}
+@media(max-width:355px){#nav button{font-size:11px}#drill h2{font-size:15px}#drill .modes button{font-size:12px;padding:6px}}
+@media(prefers-reduced-motion:no-preference){.revision,#studyCard .front,#finish{animation:appear .16s ease-out}@keyframes appear{from{transform:translateY(4px);opacity:.65}to{transform:none;opacity:1}}}
+
+.opt-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt-btn{text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-size:15px;line-height:1.55;display:flex;gap:10px;align-items:flex-start}
+.opt-btn b{color:var(--blue);min-width:22px}
+.opt-btn:hover{border-color:var(--blue);background:var(--soft)}
+.opt-btn.picked-ok{background:var(--mint);border-color:var(--green);color:var(--green)}
+.opt-btn.picked-bad{background:#fff0f0;border-color:#dc2626;color:#ad353c}
+[data-theme=dark] .opt-btn.picked-bad{background:#512733;border-color:#f87171;color:#ffc1c1}
+.exam-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.fig-box{margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center}
+.fig-box img{max-width:100%;height:auto;border-radius:8px}
+.fig-box small{display:block;margin-top:6px}
+.home-link{text-decoration:none;font-size:13px;font-weight:700;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.home-link:hover{border-color:var(--blue);color:var(--blue)}
+</style></head>
+<body>
+<header class="wrap">
+  <div class="row between">
+    <div class="row">
+      <span class="badge">国科大 · 闭卷冲刺</span>
+      <span class="brand">电化学原理及应用B</span>
+      <a class="home-link" href="index.html">← 总目录</a>
+    </div>
+    <div class="row">
+      <button id="savedTotal" title="一键专刷收藏难题"></button>
+      <button id="theme"></button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1>全 8 章 · 背单词式刷题库与 5 套闭卷模考</h1>
+    <p>2027-01-06 闭卷考试 · 课号 180082070304P2004H-02 · 严格对齐老师 PPT 符号与 5 套飞书模拟卷</p>
+    <div class="stats">
+      <span>高频名词 <b>72 题</b></span>
+      <span>概念选择 <b>50 题</b></span>
+      <span>核心填空 <b>60 题</b></span>
+      <span>完整模拟卷 <b>5 套 × 100 分</b></span>
+    </div>
+  </div>
+  <div id="storage"></div>
+</header>
+<nav><div class="wrap" id="nav">
+  <button><span>01　全章总览</span><em>总览</em></button>
+  <button class="trainTab" aria-label="🎯 逐题刷题（背单词模式）"><span>02　🎯 逐题刷题</span><em>🎯 逐题</em></button>
+  <button><span>03　名词速背</span><em>名词</em></button>
+  <button><span>04　选择与填空</span><em>选填</em></button>
+  <button><span>05　闭卷模考</span><em>模考</em></button>
+  <button><span>06　推导大题</span><em>推导</em></button>
+</div></nav>
+<main class="wrap">
+  <section id="overview"></section>
+  <section id="drill" hidden>
+    <details class="panel" id="settings"><summary id="poolLabel">选择题池</summary>
+      <div class="row">
+        <select id="scope" aria-label="题型范围">
+          <option value="mix">全部混合（182：名词+选择+填空）</option>
+          <option value="term">仅背名词（72）</option>
+          <option value="mcq">仅刷选择（50）</option>
+          <option value="fill">仅刷填空（60）</option>
+        </select>
+        <select id="source" aria-label="难度与来源">
+          <option value="all">全部题目</option>
+          <option value="high">仅 ★★★ 必考</option>
+          <option value="fav">⭐ 只刷收藏难题</option>
+          <option value="wrong">🔁 只刷错题/不会</option>
+        </select>
+        <select id="unit" aria-label="刷题章节"></select>
+        <select id="order" aria-label="刷题顺序">
+          <option value="sorted">按章节顺序</option>
+          <option value="shuffle">🔀 随机乱序</option>
+        </select>
+      </div>
+      <div class="row between block"><small>切换条件立即开新一轮；底部拇指栏固定，展开答案后无需滚动即可评定/切题。</small><button id="restart">重置本轮队列</button></div>
+      <p class="hint">不会隔 3 题、模糊隔 7 题重考（每轮最多回炉两次），自动同步错题与已掌握记录。</p>
+    </details>
+    <div class="row between"><h2>逐题刷题（背单词模式）</h2><div class="modes"><button id="memoryMode">🧠 记忆模式</button><button id="writeMode">✍️ 逐题默写</button></div></div>
+    <div id="tracker" aria-live="polite"></div>
+    <div id="stage"></div>
+    <div id="keys">Space 查看答案　·　1 不会　2 模糊　3 已会　·　S 收藏　·　← / → 切题　·　手机支持左右滑切题</div>
+    <div id="drillDock" hidden></div>
+  </section>
+  <section id="term" hidden></section>
+  <section id="qf" hidden></section>
+  <section id="exam" hidden></section>
+  <section class="calc" id="calcSec" hidden>
+    <h2>闭卷压轴 · 6 大计算推导方向</h2>
+    <p class="hint">整合老师第 1–8 章课件随堂例题/课后作业、期末复习 03 册平时作业完整推导与 04 册钝化专题。所有数值已用 Python 核验。</p>
+    <div class="grid">
+      <article class="card"><div class="meta">01 / 第 1–2 章</div><h3>Born–Haber 循环、液接电势与能斯特</h3><ul>
+        <li>金属/水合离子：ΔG<sub>e</sub> = ΔG<sub>gas</sub> + I − ΔG<sub>水合</sub>，μ̄<sub>e</sub> = −ΔG<sub>e</sub>/z，φ = −(μ̄<sub>e</sub> + 4.5)/e<sub>0</sub>。</li>
+        <li>多价态换算：n<sub>3</sub>φ<sub>3</sub> = n<sub>1</sub>φ<sub>1</sub> + n<sub>2</sub>φ<sub>2</sub>（例：Fe<sup>3+</sup>/Fe = [2(−0.44)+0.77]/3 = −0.04 V）。</li>
+        <li>1:1 液接电势：Δψ = (t<sub>−</sub> − t<sub>+</sub>)(RT/F)ln(a<sub>2</sub>/a<sub>1</sub>)；盐桥 KCl 因 t<sub>+</sub>≈0.49、t<sub>−</sub>≈0.51 使 E<sub>j</sub>→0。</li>
+        <li>25 ℃ 能斯特：φ = φ<sup>θ</sup> + (0.05916/n) lg(a<sub>O</sub>/a<sub>R</sub>)；法拉第质量 m = (ItM)/(nF)。</li>
+      </ul><div class="note">核心检查：配合物 φ<sup>θ</sup>(络合)=φ<sup>θ</sup>(水合)−(RT/zF)ln K；水稳定线斜率固定为 −0.059 V/pH。</div></article>
+      <article class="card"><div class="meta">02 / 第 3 章</div><h3>Gouy–Chapman–Stern 双电层推导</h3><ul>
+        <li>Boltzmann 分布 + Poisson 方程一次积分得 (∂ψ<sub>x</sub>/∂x) = −(8RTc/εε<sub>0</sub>)<sup>1/2</sup> sinh(zFψ<sub>x</sub>/2RT)。</li>
+        <li>Gauss 定理求分散层总电荷：q<sub>M</sub> = (8RTεε<sub>0</sub>c)<sup>1/2</sup> sinh(zFψ<sub>0</sub>/2RT)。</li>
+        <li>对 ψ<sub>0</sub> 求导得 C<sub>GC</sub> = zF(2εε<sub>0</sub>c/RT)<sup>1/2</sup> cosh(zFψ<sub>0</sub>/2RT)；Stern 串联 1/C<sub>S</sub> = 1/C<sub>H</sub> + 1/C<sub>GC</sub>。</li>
+        <li>德拜长度 x<sub>DL</sub> = 0.304/√c nm（298 K、1:1 水溶液，与电势无关）。</li>
+      </ul><div class="note">第一思考题要点：超级电容析气后留部分储能，但库仑效率下降，混合型还会出现两极电量失配。</div></article>
+      <article class="card"><div class="meta">03 / 第 4 章</div><h3>Butler–Volmer 三区与 Tafel 拟合</h3><ul>
+        <li>完整 B–V（Bard 阴极为正）：i = i<sub>0</sub>[exp(−βnFη/RT) − exp((1−β)nFη/RT)]（搅拌无浓差）。</li>
+        <li>微极化 |η|&lt;10 mV：R<sub>ct</sub> = RT/(nFi<sub>0</sub>)；例 j<sub>0</sub>=96.5 mA/cm²，j=40 mA/cm² 得 η=−10.6 mV。</li>
+        <li>Tafel 区 |η|&gt;118/n mV：ln|i| = ln i<sub>0</sub> − (βnF/RT)η，斜率求 β，η=0 截距求 i<sub>0</sub> 与 k<sup>0</sup>=i<sub>0</sub>/(nFAC*)。</li>
+        <li>第二思考题（1 mA/cm² 估算）：每秒电荷 10<sup>−3</sup> C/cm² → 6.24×10<sup>15</sup> 个电子/(cm²·s)；表面原子约 1.5×10<sup>15</sup>/cm² → 每原子每秒约 4 个电子！</li>
+      </ul><div class="note">防坑：老师 PPT 把 β 赋给还原分支，且例题中 1 mol/L 必须先换算为 10<sup>−3</sup> mol/cm³ 再配 cm/s！</div></article>
+      <article class="card"><div class="meta">04 / 第 5–6 章</div><h3>传质扩散（Cottrell / Sand / Levich / CV）</h3><ul>
+        <li>Fick 第二定律微元衡算：∂c/∂t = −∂J/∂x = D ∂²c/∂x²。</li>
+        <li>电势阶跃 Cottrell：i<sub>L</sub>(t) = nFAc<sub>O</sub>*√(D<sub>O</sub>/πt)，有效扩散层 δ = √(πDt)。</li>
+        <li>恒电流 Sand：τ<sup>1/2</sup> = c<sub>O</sub>*nFA√(πD<sub>O</sub>)/(2i)；多组分 (τ<sub>1</sub>+τ<sub>2</sub>)<sup>1/2</sup> − τ<sub>1</sub><sup>1/2</sup> ∝ c<sub>O2</sub>*。</li>
+        <li>RDE Levich：i<sub>L</sub> = 0.62nFAD<sup>2/3</sup>ν<sup>−1/6</sup>ω<sup>1/2</sup>c*；可逆 CV：i<sub>p</sub> = 2.69×10<sup>5</sup> n<sup>3/2</sup>AD<sub>O</sub><sup>1/2</sup>v<sup>1/2</sup>C<sub>O</sub>*。</li>
+      </ul><div class="note">牢记三组 25 ℃ 判据：恒电流可逆 48/n mV、脉冲 Tomes 56.4/n mV、LSV 半峰宽 56.5/n mV、CV Δφ<sub>p</sub>≈59/n mV。</div></article>
+      <article class="card"><div class="meta">05 / 第 7 章</div><h3>EIS 复阻抗、Warburg 与 Randles 读图</h3><ul>
+        <li>RC 串联 Z = R − j/(ωC)（竖直线）；RC 并联圆心 (R/2,0) 半径 R/2 半圆。</li>
+        <li>法拉第阻抗 Z<sub>f</sub> = R<sub>ct</sub> + σ/ω<sup>1/2</sup> − jσ/ω<sup>1/2</sup>；σ = [RT/(n²F²A√2)](1/(C<sub>O</sub>*√D<sub>O</sub>)+1/(C<sub>R</sub>*√D<sub>R</sub>))。</li>
+        <li>高频极限半圆：左截距 R<sub>Ω</sub>，直径 R<sub>ct</sub>，由此得 i<sub>0</sub> = RT/(nFR<sub>ct</sub>) 与 k<sub>0</sub>。</li>
+        <li>低频 45° 直线：实轴截距 = R<sub>Ω</sub> + R<sub>ct</sub> − 2σ²C<sub>d</sub>；由斜率/低频点反算 σ 再求扩散系数 D。</li>
+      </ul><div class="note">第 7 章作业套路：先由高频点 Z<sub>re</sub>=|Z|/√(1+tan²θ) 与半圆方程反求 R<sub>ct</sub>→i<sub>0</sub>→k<sub>0</sub>，再由低频点反求 σ→D。</div></article>
+      <article class="card"><div class="meta">06 / 第 8 章</div><h3>腐蚀速率、Stern–Geary 与 Pourbaix 图</h3><ul>
+        <li>法拉第腐蚀速率：W = 3600I/(nFS)（mol），乘 M 换质量；25 ℃ pH=7 吸氧电位 +0.805 V vs 析氢 −0.414 V。</li>
+        <li>Stern–Geary：B = β<sub>a</sub>β<sub>c</sub>/[2.303(β<sub>a</sub>+β<sub>c</sub>)]，i<sub>corr</sub> = B/R<sub>p</sub>；QCM：Δf = 2.3×10<sup>−6</sup>f²(Δm/A)。</li>
+        <li>Pourbaix 图三大线型：水平（仅电子）、垂直（仅酸碱）、斜线（电子+H⁺）；三大区：免蚀（阴极保护）、钝化（阳极保护）、腐蚀。</li>
+        <li>阳极钝化曲线四区：活化 → 致钝峰 → 维钝平台 → 过钝化；不锈钢 Cr ≥ 12%。</li>
+      </ul><div class="note">阴极保护接电源负极、阳极保护接电源正极；含 Cl⁻ 超过击穿电位 E<sub>b</sub> 引发点蚀。</div></article>
+    </div>
+    <h2>高频压轴推导展开核对</h2>
+    <details class="card" open><summary>推导 01　阳极氧化恒电流完全可逆 φ–t 曲线（第 5 章课后作业 + 本地原图）</summary>
+      <div class="path">出发点　R − ne⁻ ⇌ O，初始仅有 R（浓度 C<sub>R</sub>*），施加恒定阳极电流密度 j。<br>推导目标　求 C<sub>R</sub>(0,t)、C<sub>O</sub>(0,t)、过渡时间 τ 及 φ(t) 方程。</div>
+      <ol>
+        <li>由恒定表面通量解 Fick 第二定律：C<sub>R</sub>(0,t) = C<sub>R</sub>* − [2j/(nF)]√(t/(πD<sub>R</sub>)) = C<sub>R</sub>*[1 − (t/τ)<sup>1/2</sup>]；C<sub>O</sub>(0,t) = [2j/(nF)]√(t/(πD<sub>O</sub>)) = (D<sub>R</sub>/D<sub>O</sub>)<sup>1/2</sup> C<sub>R</sub>* (t/τ)<sup>1/2</sup>。</li>
+        <li>令 C<sub>R</sub>(0,τ) = 0 得 Sand 方程：τ<sup>1/2</sup> = nF C<sub>R</sub>* √(πD<sub>R</sub>) / (2j)。</li>
+        <li>完全可逆满足 Nernst 方程 φ(t) = φ<sup>θ</sup> + (RT/nF) ln[C<sub>O</sub>(0,t)/C<sub>R</sub>(0,t)]，代入整理得：<div class="formula">φ(t) = φ<sub>1/4</sub> + <span class="frac"><span>RT</span><span>nF</span></span> ln <span class="frac"><span>t<sup>1/2</sup></span><span>τ<sup>1/2</sup> − t<sup>1/2</sup></span></span>　（氧化过程随 t 增大电势单调正移，t→τ 时正向突跃）</div>其中 φ<sub>1/4</sub> = φ<sup>θ</sup> + (RT/nF) ln(D<sub>R</sub>/D<sub>O</sub>)<sup>1/2</sup>，25 ℃ 仍有 |φ<sub>3/4</sub> − φ<sub>1/4</sub>| = 48/n mV。</li>
+      </ol>
+      <div class="fig-box"><img src="assets/phi_t.png" alt="恒电流氧化过程 φ-t 曲线"><small class="muted">本地原图：assets/phi_t.png（t→τ 时表面 R 耗尽，电势向正方向陡升）</small></div>
+    </details>
+    <details class="card"><summary>推导 02　由 Fick 第二定律推 Cottrell 极限扩散电流（平时作业高频）</summary>
+      <div class="path">出发点　平面半无限静置溶液，t=0 时 c<sub>O</sub>(x,0)=c<sub>O</sub>*，阶跃至极端负电位使 c<sub>O</sub>(0,t)=0，x→∞ 时 c<sub>O</sub>→c<sub>O</sub>*。<br>推导目标　求表面浓度梯度与极限电流 i<sub>L</sub>(t)。</div>
+      <ol>
+        <li>对 Fick 第二定律 ∂c<sub>O</sub>/∂t = D<sub>O</sub> ∂²c<sub>O</sub>/∂x² 关于 t 做 Laplace 变换：s c̄ − c<sub>O</sub>* = D<sub>O</sub> d²c̄/dx²。</li>
+        <li>结合 x→∞ 有界与 c̄(0,s)=0 得 c̄(x,s) = (c<sub>O</sub>*/s)[1 − exp(−x√(s/D<sub>O</sub>))]，求导得 (dc̄/dx)<sub>x=0</sub> = c<sub>O</sub>*/√(sD<sub>O</sub>)。</li>
+        <li>利用 L<sup>−1</sup>{s<sup>−1/2</sup>} = 1/√(πt) 反变换得 (∂c<sub>O</sub>/∂x)<sub>x=0</sub> = c<sub>O</sub>*/√(πD<sub>O</sub>t)，代入 i<sub>L</sub> = nFAD<sub>O</sub>(∂c<sub>O</sub>/∂x)<sub>x=0</sub> 即得 Cottrell 方程 i<sub>L</sub>(t) = nFAc<sub>O</sub>*√(D<sub>O</sub>/(πt))。</li>
+      </ol>
+    </details>
+    <details class="card"><summary>推导 03　由 Boltzmann + Poisson 方程推 GCS 分散层表面电荷 q<sub>M</sub>（第二次作业）</summary>
+      <div class="path">出发点　对称 z:z 电解质，x→∞ 处 ψ=0、dψ/dx=0。<br>推导目标　求电极表面净电荷密度 q<sub>M</sub> 与分散层微分电容 C<sub>GC</sub>。</div>
+      <ol>
+        <li>空间电荷密度 q(x) = zFc[exp(−zFψ/RT) − exp(+zFψ/RT)] = −2zFc sinh(zFψ/RT)。</li>
+        <li>代入 Poisson 方程 d²ψ/dx² = −q(x)/(εε<sub>0</sub>)，利用 d²ψ/dx² = (1/2) d[(dψ/dx)²]/dψ 积分一次并开方（取负号使电势衰减）：dψ/dx = −(8RTc/(εε<sub>0</sub>))<sup>1/2</sup> sinh(zFψ/(2RT))。</li>
+        <li>由电中性与高斯定理 q<sub>M</sub> = −∫<sub>0</sub><sup>∞</sup> q(x)dx = −εε<sub>0</sub>(dψ/dx)<sub>x=0</sub> = (8RTεε<sub>0</sub>c)<sup>1/2</sup> sinh(zFψ<sub>0</sub>/(2RT))，再对 ψ<sub>0</sub> 求导即得 C<sub>GC</sub>。</li>
+      </ol>
+    </details>
+    <details class="card"><summary>推导 04　第 7 章 EIS 课后作业（高频点 + 低频点反求 R<sub>ct</sub>、i<sub>0</sub>、k<sub>0</sub>、D）</summary>
+      <div class="path">出发点　O+e⇌R，R<sub>Ω</sub>=10 Ω，C<sub>d</sub>=10 μF，C<sub>O</sub>=C<sub>R</sub>=1 mM，A=1 cm²，25 ℃；低频点 f<sub>1</sub>=0.25 Hz (|Z<sub>1</sub>|=228.3 Ω, tanθ<sub>1</sub>=0.46)，高频点 f<sub>2</sub>=300 Hz (|Z<sub>2</sub>|=52.0 Ω, tanθ<sub>2</sub>=1.33)。<br>推导目标　由两个频点分步解出动力学与扩散参数。</div>
+      <ol>
+        <li>先把极坐标 (|Z|, tanθ) 转为实虚部：Z<sub>re</sub> = |Z|/√(1+tan²θ)，Z<sub>im</sub> = Z<sub>re</sub>·tanθ。对高频点 2：cosθ<sub>2</sub> = 1/√(1+1.33²) = 0.601，Z<sub>re,2</sub> = 31.3 Ω，Z<sub>im,2</sub> = 41.6 Ω。</li>
+        <li>代入高频半圆方程 (Z<sub>re,2</sub> − R<sub>Ω</sub> − R<sub>ct</sub>/2)² + Z<sub>im,2</sub>² = (R<sub>ct</sub>/2)²，直接解得 R<sub>ct</sub> = [(Z<sub>re,2</sub>−R<sub>Ω</sub>)² + Z<sub>im,2</sub>²] / (Z<sub>re,2</sub>−R<sub>Ω</sub>) ≈ 102.5 Ω（也可由 ω<sub>2</sub>C<sub>d</sub>R<sub>ct</sub> 联立校验）。</li>
+        <li>由 R<sub>ct</sub> = RT/(nFi<sub>0</sub>) 求 i<sub>0</sub> = 0.02569 / R<sub>ct</sub> ≈ 2.51×10<sup>−4</sup> A，再由 k<sub>0</sub> = i<sub>0</sub>/(nFAC*) ≈ 2.60×10<sup>−3</sup> cm/s（注意 1 mM = 10<sup>−6</sup> mol/cm³）。</li>
+        <li>对低频点 1（ω<sub>1</sub> = 2π×0.25 = 1.571 rad/s）：Z<sub>re,1</sub> = 228.3/√(1+0.46²) = 207.4 Ω，由 Z<sub>re,1</sub> ≈ R<sub>Ω</sub> + R<sub>ct</sub> + σω<sub>1</sub><sup>−1/2</sup> 解出 σ ≈ 119 Ω·s<sup>−1/2</sup>，代入 σ = √2 RT/(n²F²AC*√D) 即反算出扩散系数 D ≈ 1.0×10<sup>−5</sup> cm²/s。</li>
+      </ol>
+    </details>
+  </section>
+</main>
+<button class="fixed" id="top" hidden>↑ 顶部</button>
+<div id="toast" role="status" hidden></div>
+<script>
+const DATA = {"chapters": [{"c": 1, "title": "电化学体系——电化学池", "w": 3, "p": "第1章 14页", "why": "电化学池如何实现化学能与电能转换，电荷怎样在界面与溶液中传输？", "path": "三要素与表示法 → 三电极体系 → 可逆/不可逆与极化 → 法拉第定律与离子迁移", "tips": ["原电池阳=负、阴=正；电解池阳=正、阴=负。", "SHE 要求 a(H⁺)=1、1 atm 干燥 H₂；Ag/AgCl 0.197 V，SCE 0.242 V。", "法拉第定律 Q=zFξ 无温压限制；区分法拉第与非法拉第（双电层充电/自放电）。", "Nernst-Einstein：D_i=(RT/z_iF)u_i；迁移数 t_i=|z_i|u_ic_i/Σ|z_j|u_jc_j。"]}, {"c": 2, "title": "电极电势", "w": 3, "p": "第2章 20页", "why": "单个电极的电势从何而来？电动势、液接电势与能斯特方程如何建立？", "path": "Born-Haber循环 → 电化学势与逸势 → 5类界面平衡 → EMF与液接电势 → 能斯特方程", "tips": ["老师特色：φ=−(μ̄_e+4.5)/e₀，φ 越正对应电子能级 μ̄_e 越低。", "逸势 α_e=−W_e=μ_e−χe₀，相平衡 Δψ=(α₂−α₁)/(ze₀)。", "原电池电动势用 EMF；盐桥选 KCl/KNO₃ 因 t₊≈t₋≈0.5 使 E_j→0。", "能斯特方程仅适用于平衡无电流且表面同时存在一定量 O/R 物种。"]}, {"c": 3, "title": "电极界面双电层", "w": 3, "p": "第3章 18页", "why": "电极/溶液界面电荷如何分布，双电层电容为何随电位与浓度变化？", "path": "三大成因 → Helmholtz/GC/Stern模型 → 零电荷电位φ₀ → 特异性吸附 → 超级电容/Zeta/半导体", "tips": ["Stern 串联：1/C_S = 1/C_H + 1/C_GC；高电位由 C_H 主导成平台，φ₀ 附近现极小值。", "298 K 1:1 盐 x_DL=0.304/√c nm（与电位无关！）。", "老师用 σ 表表面张力、q_M 表电荷、φ_a=φ−φ₀ 表零标电位。", "超级电容发生不可逆析气后仍留部分储能，但库仑效率下降、混合型还会两极失配。"]}, {"c": 4, "title": "电极反应动力学", "w": 3, "p": "第4章 22页", "why": "施加过电势 η 后电流如何定量响应，如何从极化曲线提取动力学参数？", "path": "过渡态与Morse曲线 → 线性活化能 → Butler-Volmer方程 → 微极化/Tafel分区 → 复杂与半导体动力学", "tips": ["老师采用 Bard 阴极为正：i=i_c−i_a，η<0 阴极极化，β 赋给还原分支 exp(−βnFη/RT)。", "微极化 |η|<10 mV：R_ct=RT/(nFi₀)；强极化 |η|>118/n mV：Tafel 直线外推截距 ln i₀。", "HER 火山图：吸附适中（ΔG_H*≈0）的 Pt 交换电流密度最高。", "N型半导体易阴极极化、阳极截止；P型易阳极极化、阴极截止（单向整流）。"]}, {"c": 5, "title": "电极反应的传质过程", "w": 3, "p": "第5章 17页", "why": "溶液传质如何制约电极电流？电势阶跃、恒电流与 RDE 如何定量测传质？", "path": "对流/迁移/扩散与PNP → 支持电解质 → 阶跃Cottrell/超微电极 → 恒电流Sand/φ-t → RDE Levich", "tips": ["加足量支持电解质：压薄双电层、降欧姆降、消除电活性物质电迁移→纯扩散。", "Cottrell：i_L(t)=nFAc_O*√(D_O/πt)，有效扩散层 δ=√(πDt)；超微电极得稳态电流。", "Sand：τ^(1/2)=c_O*nFA√(πD_O)/(2i)；可逆 |φ_{1/4}−φ_{3/4}|=48/n mV，不可逆 33/(nα) mV。", "【校读】标准 Levich 为 i_L=0.62nFAD^(2/3)ν^(-1/6)ω^(1/2)c*（原PPT漏π且误印D^(1/3)）。"]}, {"c": 6, "title": "伏安检测技术", "w": 3, "p": "第6章 11页", "why": "连续扫描电位为何出现电流峰？如何用 LSV 和 CV 判断可逆性与耦联机理？", "path": "脉冲伏安S波 → 连续线性扫描LSV → Randles-Sevcik峰电流 → 循环伏安CV与机理诊断", "tips": ["脉冲伏安可逆 Tomes 判据 |φ_{1/4}−φ_{3/4}|=56.4/n mV；DPV 灵敏度高一个数量级。", "可逆 LSV/CV：i_p=2.69×10⁵ n^(3/2) A D_O^(1/2) v^(1/2) C_O*，|φ_p−φ_{p/2}|=56.5/n mV，Δφ_p≈59/n mV。", "CV 核心价值在于定性分析与机理诊断（E_rC_i、C_rE_r、E_rE_r），而非定量检测。", "【校读】不可逆峰电流 2.99×10⁵ 已吸收常数 F，不要再多乘 F。"]}, {"c": 7, "title": "电化学交流阻抗检测", "w": 3, "p": "第7章 p.1–13", "why": "如何用小幅正弦扫频将界面电容、电荷转移与扩散在频率域分离解析？", "path": "R/C/L与串并联 → Nyquist/Bode图示 → 三前提 → 法拉第与Warburg推导 → Randles高低频极限", "tips": ["三前提：因果性、稳定性、线性（微扰 Δφ<5–10 mV）；等效电路不唯一，必须有物理意义。", "法拉第阻抗 Z_f=R_ct+Z_w，Z_w=σ/ω^(1/2)−jσ/ω^(1/2)，扩散兼具电阻与电容成分。", "高频 ω→∞ 得半圆（左截距 R_Ω，直径 R_ct）；低频 ω→0 得 45° 直线（实轴截距 R_Ω+R_ct−2σ²C_d）。", "高频浓度波动仅限薄层 √(2D_O/ω)，故高频扩散阻抗趋于消失。"]}, {"c": 8, "title": "电化学腐蚀防护与应用", "w": 3, "p": "第7章 p.14–37", "why": "金属为何自发腐蚀、怎样评测速率并实施电化学防护？电化学如何用于环保与检测？", "path": "腐蚀微电池 → 析氢/吸氧与Pourbaix图 → 7大检测法 → 阴/阳极保护与钝化 → 水处理/电合成/传感器", "tips": ["微电池是不对外做功的短路原电池；晶界、应力区、膜破损孔底作阳极。", "25℃空气饱和 pH=7 吸氧电位 +0.805 V 远高于析氢 −0.414 V；NaCl 约 3–3.5% 腐蚀达峰。", "阴极保护接电源负极（免蚀区），阳极保护接电源正极（钝化区），极性相反！", "水处理重点：DSA 高析氧过电位、电-Fenton 阴极产 H₂O₂+再生 Fe²⁺、铁碳微电解、EST 电吸附。"]}], "terms": [{"id": "t1", "c": 1, "w": 3, "q": "原电池与电解池", "a": "原电池是将<mark>化学能自发转化为电能</mark>的电化学池（阳极=负极、阴极=正极）；电解池是借助外加电源将<mark>电能转化为化学能</mark>的电化学池（阳极=正极、阴极=负极）。", "n": "无论何种电化学池，阳极均发生氧化反应，阴极均发生还原反应。", "k": "化学能 电能 自发 氧化 还原"}, {"id": "t2", "c": 1, "w": 3, "q": "三电极体系", "a": "由<mark>工作电极（WE）、辅助/对电极（CE）和参比电极（RE）</mark>组成的电化学测量体系：WE 与 CE 构成电流回路，WE 与 RE 构成几乎无电流的电势测量回路。", "n": "CE 面积通常远大于 WE（如 100 倍）以减小极化；RE 不宜通大电流。", "k": "工作电极 辅助电极 参比电极 电流回路 电势"}, {"id": "t3", "c": 1, "w": 3, "q": "标准氢电极（SHE）与 NHE", "a": "SHE 指 a(H<sup>+</sup>)=1、1 atm 干燥纯 H<sub>2</sub> 通入镀铂黑铂片构成的氢电极，规定其任意温度下<mark>标准电极电势为 0 V</mark>；NHE 使用浓度 c(H<sup>+</sup>)=1 mol/L，电位略低于 SHE 几毫伏。", "n": "镀铂黑旨在增大真实表面积并降低析氢过电位。", "k": "活度 1 铂黑 0V 浓度"}, {"id": "t4", "c": 1, "w": 3, "q": "参比电极的四项基本要求", "a": "① 电极反应<mark>可逆并遵循 Nernst 方程</mark>；② 电势<mark>稳定重现</mark>、受温度影响小；③ 结构简单易于维护；④ 无干扰副反应。", "n": "常用实用参比电极：饱和 Ag/AgCl（0.197 V vs SHE）、饱和甘汞 SCE（0.242 V vs SHE）。", "k": "可逆 Nernst 稳定 重现 无副反应"}, {"id": "t5", "c": 1, "w": 3, "q": "三类可逆电极", "a": "① 第一类：金属/金属阳离子或汞齐电极（如 Zn|Zn<sup>2+</sup>）；② 第二类：金属/难溶盐/同离子溶液（如 Ag|AgCl|Cl<sup>−</sup>）；③ 第三类：惰性电极/同元素变价氧化还原对及气体电极（如 Pt|Fe<sup>3+</sup>,Fe<sup>2+</sup>、SHE）。", "n": "Bard 判据：电极电势与参与物浓度关系可用 Nernst 方程描述即为可逆。", "k": "金属 阳离子 难溶盐 变价 气体"}, {"id": "t6", "c": 1, "w": 3, "q": "法拉第定律", "a": "电极上发生化学变化的物质的量与通过界面的<mark>电量成正比</mark>，统一表示为 <mark>Q = zFξ</mark>（F = 96485 C·mol<sup>−1</sup>），在任何温度与压力下均严格成立。", "n": "衍生概念：电流效率 = 有效电量 / 总电量。", "k": "电量 正比 zFξ 96485"}, {"id": "t7", "c": 1, "w": 3, "q": "法拉第过程与非法拉第过程", "a": "<mark>法拉第过程</mark>是有电荷跨界面转移并伴随氧化还原反应、遵循法拉第定律的过程；<mark>非法拉第过程</mark>包括有电流无化学反应（如双电层充电）或有反应无外电流（如电池自放电）。", "n": "暂态测量短时间内双电层充电电流会干扰法拉第电流。", "k": "跨界面 氧化还原 双电层 充电 自放电"}, {"id": "t8", "c": 1, "w": 2, "q": "离子迁移率（淌度）与迁移数", "a": "<mark>迁移率 u<sub>i</sub></mark> 是单位电场强度下离子的稳态迁移速率（u = v<sub>max</sub>/E = ze/(6πηr)）；<mark>迁移数 t<sub>i</sub></mark> 是某离子承载的迁移电流占总迁移电流的分数（Σt<sub>i</sub> = 1）。", "n": "Nernst–Einstein 关系：D<sub>i</sub> = (RT/z<sub>i</sub>F)u<sub>i</sub>。", "k": "单位电场 速率 分数 总迁移电流"}, {"id": "t9", "c": 1, "w": 2, "q": "电极极化与欧姆极化", "a": "有净电流通过时电极电势偏离平衡电势的现象称<mark>电极极化</mark>（原电池 V &lt; E，电解池 V &gt; E），分浓差极化与电化学极化；电流通过电解质内阻产生的压降 IR 与焦耳热耗散 RI² 称<mark>欧姆极化</mark>。", "n": "所有实际通电过程均伴随能量不可逆损耗。", "k": "偏离 平衡电势 浓差 电化学 内阻"}, {"id": "t10", "c": 2, "w": 3, "q": "电子电化学势 μ̄<sub>e</sub> 与相对电极电势 φ", "a": "<mark>μ̄<sub>e</sub></mark> 是将单个电子从真空无穷远移入电极的能量变化（单位 eV，表征电极电子能级）；相对 SHE 的电极电势为 <mark>φ = −(μ̄<sub>e</sub> + 4.5)/e<sub>0</sub></mark>。", "n": "φ 越正，电子能级 μ̄<sub>e</sub> 越低，电极越倾向得电子作阴极/正极。", "k": "真空 电子能级 4.5 相反"}, {"id": "t11", "c": 2, "w": 3, "q": "外电势 ψ、表面电势 χ 与逸势 α", "a": "<mark>外电势 ψ</mark> 由相表面净电荷产生，可测量；<mark>表面电势 χ</mark> 由表面偶极层定向排列产生，不可单独测量；本课程将化学势 μ 与表面电势项合并为<mark>逸势 α</mark>（α<sub>e</sub> = −W<sub>e</sub> = μ<sub>e</sub> − χe<sub>0</sub>，α<sub>i</sub> = μ<sub>i</sub> + z<sub>i</sub>χe<sub>0</sub>）。", "n": "相平衡条件 μ̄₁ = μ̄₂ 直接给出外电势差 Δψ = (α₂ − α₁)/(ze₀)。", "k": "净电荷 偶极层 化学势 逸势"}, {"id": "t12", "c": 2, "w": 3, "q": "电化学势 μ̄<sub>i</sub>", "a": "带电粒子在相内的总偏摩尔自由能，等于<mark>化学势与静电势能之和</mark>：μ̄<sub>i</sub> = μ<sub>i</sub> + z<sub>i</sub>χe<sub>0</sub> + z<sub>i</sub>ψe<sub>0</sub> = α<sub>i</sub> + z<sub>i</sub>ψe<sub>0</sub>。", "n": "中性粒子 μ̄ = μ；两相平衡时同种可转移粒子的电化学势相等。", "k": "化学势 静电势能 相等 转移"}, {"id": "t13", "c": 2, "w": 2, "q": "功函数 W<sub>e</sub>（Φ）", "a": "将电子从不带净电荷的金属内部移至金属表面外附近（无净电场处）所需的<mark>最小功</mark>，满足 W<sub>e</sub> = −(μ<sub>e</sub> − χe<sub>0</sub>) = −α<sub>e</sub>。", "n": "零电荷电位与金属功函数呈线性关系：φ₀ = Φ/e₀ + γ。", "k": "金属 移出 最小功 逸势"}, {"id": "t14", "c": 2, "w": 2, "q": "溶剂重组能 λ", "a": "依据 Franck–Condon 原理，电子转移瞬间完成而溶剂水合壳来不及重排，新生成离子随后弛豫到平衡水合构型所<mark>释放或吸收的溶剂重排能量</mark>。", "n": "引起变价离子氧化能级与还原能级分裂，平衡电子能级取二者中值。", "k": "Franck-Condon 瞬时 水合壳 重排"}, {"id": "t15", "c": 2, "w": 3, "q": "原电池电动势 EMF", "a": "开路平衡（I → 0）条件下，原电池两同种金属引出端之间的<mark>静电势差</mark>（EMF = |ψ<sup>Cu</sup> − ψ<sup>Cu′</sup>|），等于电池内部各相界面外电势差的代数和。", "n": "为正值标量，决定电池对外做电功的理论上限。", "k": "开路 平衡 同种金属 代数和"}, {"id": "t16", "c": 2, "w": 3, "q": "液接电势（液体接界电势）", "a": "两种不同组成或浓度的电解质溶液直接接触时，因阴阳离子<mark>扩散速率（迁移率）不同</mark>在界面两侧形成电荷分离双电层所产生的电势差。", "n": "1:1 盐特例：Δψ = (t₋ − t₊)(RT/F)ln(a₂/a₁)；仅涉及混合熵变，常在几十毫伏内。", "k": "接触 扩散速率 迁移率 双电层"}, {"id": "t17", "c": 2, "w": 3, "q": "盐桥及其消去液接电势原理", "a": "装填高浓度且阴阳离子<mark>迁移数近乎相等</mark>（t<sub>+</sub> ≈ t<sub>−</sub> ≈ 0.5，如饱和 KCl、KNO<sub>3</sub>）电解质琼脂凝胶的连通管，通过把原液界拆成两个方向相反且接近零的液界使 E<sub>j</sub> → 0。", "n": "注意：含 Ag⁺ 或 Pb²⁺ 溶液禁用 KCl 盐桥以防沉淀。", "k": "高浓度 迁移数 相等 KCl 接近零"}, {"id": "t18", "c": 2, "w": 3, "q": "能斯特方程及适用条件", "a": "平衡电极电势与氧化态、还原态活度的定量关系：<mark>φ = φ<sup>θ</sup> + (RT/nF) ln(∏a<sub>O</sub><sup>ν</sup> / ∏a<sub>R</sub><sup>η</sup>)</mark>。适用条件：① <mark>无电流平衡态</mark>；② 表面<mark>同时存在一定量氧化态和还原态物种</mark>。", "n": "φ^θ 由化学本质主导，对数项为熵变项起有限调节作用（25 ℃ 系数 0.05916/n V）。", "k": "平衡 无电流 同时存在 活度"}, {"id": "t19", "c": 3, "w": 3, "q": "电极界面双电层（EDL）", "a": "电极表面积累净正或净负电荷，借静电作用吸引溶液侧等量异性离子或偶极子定向排列所构成的<mark>纳米级带电界面结构</mark>，等效于微距电容器。", "n": "三大成因：自发界面电荷转移、外部注入电子、化学吸附。", "k": "净电荷 异性离子 偶极子 纳米 电容"}, {"id": "t20", "c": 3, "w": 3, "q": "Helmholtz 模型（紧密层模型）", "a": "将双电层简化为间距固定为 d（&lt; 1 nm）的<mark>平行板电容器</mark>，微分电容为常数 <mark>C<sub>H</sub> = εε<sub>0</sub>/d</mark>，电势随距离线性下降。", "n": "能解释高电位电容平台，但无法解释电容随电位和溶液浓度的变化。", "k": "平行板 常数 线性 平台"}, {"id": "t21", "c": 3, "w": 3, "q": "Gouy–Chapman 模型（分散层模型）", "a": "考虑离子热运动与静电吸引的平衡，联立 <mark>Boltzmann 分布与 Poisson 方程</mark>导出分散层电势指数衰减，微分电容 C<sub>GC</sub> ∝ √c·cosh(zFψ<sub>0</sub>/2RT) 呈 U 形。", "n": "缺陷：把离子当点电荷忽略有限半径，高电位下电容发散。", "k": "热运动 Boltzmann Poisson cosh 点电荷"}, {"id": "t22", "c": 3, "w": 3, "q": "Stern 混合模型", "a": "将双电层分为紧贴电极的<mark>紧密层（厚度 d）与外侧分散层</mark>，总微分电容等于两层电容<mark>串联</mark>：1/C<sub>S</sub> = 1/C<sub>H</sub> + 1/C<sub>GC</sub>，电势在紧密层线性降至 ψ<sub>1</sub> 后在分散层指数衰减。", "n": "高电位或高浓度时 C_GC ≫ C_H，总电容由 C_H 主导呈现平台。", "k": "紧密层 分散层 串联 ψ1"}, {"id": "t23", "c": 3, "w": 3, "q": "内亥姆霍兹面（IHP）与外亥姆霍兹面（OHP）", "a": "Grahame 精细模型中，<mark>IHP</mark> 是发生<mark>特异性吸附</mark>（脱去部分水化壳）的离子或偶极子电荷中心所在平面；<mark>OHP</mark> 是仅靠静电作用接近电极的<mark>水合离子</mark>最近中心平面。", "n": "OHP 之外即为 Gouy–Chapman 分散层。", "k": "特异性吸附 水合离子 静电 中心平面"}, {"id": "t24", "c": 3, "w": 3, "q": "德拜长度 x<sub>DL</sub>（扩散层有效厚度）", "a": "表征分散层电势衰减的特征尺度 <mark>x<sub>DL</sub> = [εε<sub>0</sub>RT/(2cz²F²)]<sup>1/2</sup></mark>；298 K、1:1 水溶液中 x<sub>DL</sub> = 0.304/√c nm。", "n": "关键特性：x_DL 与电极电势无关，随浓度增大而收缩、随温度升高而增大。", "k": "衰减 特征尺度 浓度 无关"}, {"id": "t25", "c": 3, "w": 3, "q": "零电荷电位 φ<sub>0</sub> 与零标电位 φ<sub>a</sub>", "a": "<mark>零电荷电位 φ<sub>0</sub></mark> 是电极表面净剩余电荷为零（q<sub>M</sub>=0、ψ<sub>0</sub>=0）时的电极电位，对应电毛细曲线极大值与稀溶液微分电容极小值；<mark>零标电位 φ<sub>a</sub> = φ − φ<sub>0</sub></mark>。", "n": "φ_0 不一定是热力学平衡电位；φ > φ_0 带正电，φ < φ_0 带负电。", "k": "净电荷为零 极大 极小 φ-φ0"}, {"id": "t26", "c": 3, "w": 3, "q": "Lippmann 方程与电毛细曲线", "a": "界面张力 σ 随电极电位 φ 变化的曲线称<mark>电毛细曲线</mark>；<mark>Lippmann 方程</mark>给出 q<sub>M</sub> = −(∂σ/∂φ)<sub>T,p,μ</sub>，二次求导得微分电容 C<sub>d</sub> = −(∂²σ/∂φ²)。", "n": "最高点斜率为零即 q_M = 0，直接标定零电荷电位 φ_0。", "k": "界面张力 斜率 剩余电荷 二阶导"}, {"id": "t27", "c": 3, "w": 3, "q": "特异性吸附（特性吸附）", "a": "离子或分子依靠<mark>非静电力（化学键/短程作用）</mark>脱离部分水化壳直接吸附于电极表面 IHP 处的现象，会显著改变 φ<sub>0</sub>、微分电容与电极反应速率。", "n": "阴离子吸附顺序：SO₄²⁻ &lt; OH⁻ &lt; Cl⁻ &lt; Br⁻ &lt; I⁻ &lt; SCN⁻ &lt; S²⁻；有机物吸附使 C_d 大降并在两侧现脱附峰。", "k": "非静电力 IHP 阴离子 脱附峰"}, {"id": "t28", "c": 3, "w": 2, "q": "超级电容器（EDLC 与赝电容）及 Zeta 电位", "a": "<mark>EDLC</mark> 靠纳米双电层静电储能（高功率、长寿命、低能量密度）；<mark>赝电容</mark>靠表面快速可逆无相变法拉第反应储能（如 RuO<sub>2</sub>/MnO<sub>2</sub>）；<mark>Zeta 电位 ζ</mark> 是胶体扩散层剪切面上的电位，|ζ| &gt; 30 mV 胶体趋于稳定。", "n": "超级电容发生不可逆析氢/析氧后库仑效率下降，混合型还会出现两极电量失配。", "k": "双电层 可逆法拉第 剪切面 30mV"}, {"id": "t29", "c": 4, "w": 3, "q": "过电势（超电势）η", "a": "有电流通过时的实际电极电势 φ 与无电流平衡电势 φ<sub>eq</sub> 之差：<mark>η = φ − φ<sub>eq</sub></mark>。", "n": "按老师第 4 章约定：η &lt; 0 为阴极极化（i &gt; 0），η &gt; 0 为阳极极化（i &lt; 0）。", "k": "实际电势 平衡电势 之差 阴极 阳极"}, {"id": "t30", "c": 4, "w": 3, "q": "对称因子 β 与传递系数 α", "a": "表征电极电势变化 Δφ 分配到<mark>降低/升高反应活化能的比例</mark>（0 &lt; β &lt; 1，金属常近 0.5）；老师第 4 章中 β 赋给还原分支、1−β 赋给氧化分支，多步反应表观值称传递系数。", "n": "源自两条 Morse 势能曲线交叉处线性近似的斜率比。", "k": "电势 活化能 比例 0.5"}, {"id": "t31", "c": 4, "w": 3, "q": "标准速率常数 k<sup>0</sup> 与表观（式量）电势 φ′", "a": "当体相 C<sub>O</sub>* = C<sub>R</sub>* 且正逆电流相等（i<sub>a</sub> = i<sub>c</sub>）时，对应电位为<mark>式量电势 φ′</mark>，此时正逆速率常数相等并定义为<mark>标准速率常数 k<sup>0</sup></mark>（单位 cm·s<sup>−1</sup>）。", "n": "k^0 越大，电子转移本征动力学越快，反应越接近可逆。", "k": "相等 式量电势 速率常数 本征"}, {"id": "t32", "c": 4, "w": 3, "q": "交换电流（密度）i<sub>0</sub> / j<sub>0</sub>", "a": "电极处于动态平衡（η = 0、净电流为零）时，正向还原电流与反向氧化电流的<mark>共同绝对值</mark>：<mark>i<sub>0</sub> = nFAk<sup>0</sup>(C<sub>O</sub>*)<sup>1−β</sup>(C<sub>R</sub>*)<sup>β</sup></mark>。", "n": "i_0 越大，电极越难极化、反应越可逆、电荷转移电阻 R_ct 越小。", "k": "平衡 相等 难极化 可逆"}, {"id": "t33", "c": 4, "w": 3, "q": "Butler–Volmer 方程", "a": "描述电荷转移控制下电流与过电势的普适动力学方程：<mark>i = i<sub>0</sub>[(C<sub>O</sub>(0,t)/C<sub>O</sub>*)exp(−βnFη/RT) − (C<sub>R</sub>(0,t)/C<sub>R</sub>*)exp((1−β)nFη/RT)]</mark>。", "n": "充分搅拌消除浓差极化时浓度比为 1；适用条件为单步基元电子转移速控。", "k": "电流 过电势 指数 阴极 阳极"}, {"id": "t34", "c": 4, "w": 3, "q": "线性微极化区与电荷转移电阻 R<sub>ct</sub>", "a": "当 |η| &lt; 10 mV 时将 B–V 方程指数一阶泰勒展开，电流与过电势呈线性关系 <mark>i/i<sub>0</sub> = −nFη/(RT)</mark>，定义<mark>电荷转移电阻 R<sub>ct</sub> = |η/i| = RT/(nFi<sub>0</sub>)</mark>。", "n": "R_ct 与交换电流 i_0 成反比，是 EIS 高频半圆直径的核心物理量。", "k": "10mV 线性 RT/nFi0 反比"}, {"id": "t35", "c": 4, "w": 3, "q": "Tafel 强极化区与 Tafel 外推法", "a": "当 |η| &gt; 118/n mV 时逆反应分支可忽略（&lt;1%），<mark>ln|i| 与 η 呈线性关系</mark>（阴极斜率 −βnF/RT，阳极斜率 (1−β)nF/RT）；直线外推至 η = 0 的截距即 <mark>ln i<sub>0</sub></mark>。", "n": "过大的 |η| 会因传质极限或副反应偏离 Tafel 直线。", "k": "118 逆反应 忽略 线性 截距"}, {"id": "t36", "c": 4, "w": 2, "q": "HER 火山图（电催化原理）", "a": "不同金属析氢交换电流密度 lg j<sub>0</sub> 对氢吸附自由能 ΔG<sub>H*</sub> 作图呈<mark>火山形</mark>：吸附太弱难成键、太强难脱附，唯吸附适中（ΔG<sub>H*</sub> ≈ 0，如 Pt）位于峰顶活性最高。", "n": "体现 Sabatier 原理在电催化降过电势中的核心指导意义。", "k": "吸附自由能 适中 Pt 峰顶"}, {"id": "t37", "c": 4, "w": 3, "q": "Frumkin 双电层效应", "a": "双电层分散层电势 ψ<sub>d</sub> 对反应速率的双重校正：① 有效驱动电势变为 <mark>φ − ψ<sub>d</sub></mark>；② 反应面离子浓度按 Boltzmann 修正为 <mark>C*exp(−zFψ<sub>d</sub>/RT)</mark>，得 i<sub>c,t</sub> = i<sub>c</sub> exp[(βn−z)Fψ<sub>d</sub>/RT]。", "n": "加入高浓惰性支持电解质压缩扩散层使 ψ_d → 0 可消除此效应。", "k": "有效电势 Boltzmann ψd 支持电解质"}, {"id": "t38", "c": 4, "w": 2, "q": "半导体电极单向整流特性与 SEI 膜", "a": "<mark>N 型半导体</mark>靠导带电子易阴极极化、阳极截止；<mark>P 型半导体</mark>靠价带空穴易阳极极化、阴极截止。<mark>SEI 膜</mark>是锂电负极表面 10–100 nm 钝化层，具有 Li<sup>+</sup> 导通、电子绝缘功能。", "n": "半导体低过电势下电势降落于空间电荷层引起能带弯曲。", "k": "N型 阴极 P型 阳极 电子绝缘"}, {"id": "t39", "c": 5, "w": 3, "q": "液相传质的三种方式与 Nernst–Planck 方程", "a": "液相传质含<mark>扩散</mark>（浓度梯度）、<mark>电迁移</mark>（电位梯度）与<mark>对流</mark>（溶液流动），总通量由 Nernst–Planck 方程给出：<mark>J<sub>i</sub> = −D<sub>i</sub>(∂C<sub>i</sub>/∂x) − (z<sub>i</sub>FD<sub>i</sub>C<sub>i</sub>/RT)(∂ψ/∂x) + v<sub>i</sub>C<sub>i</sub></mark>。", "n": "静置且加过量支持电解质时后两项消除，仅保留纯扩散项。", "k": "扩散 电迁移 对流 梯度"}, {"id": "t40", "c": 5, "w": 3, "q": "支持电解质的三大核心作用", "a": "加入大量不参与电极反应的惰性盐，可：① 大幅<mark>消除电活性离子的电迁移</mark>；② 显著<mark>压缩双电层厚度</mark>（减小 Frumkin 效应）；③ 提高电导率、<mark>降低溶液欧姆 IR 降</mark>。", "n": "使 Nernst–Planck 传质简化为纯扩散（Fick 定律）。", "k": "消除电迁移 压缩双电层 降低电阻"}, {"id": "t41", "c": 5, "w": 3, "q": "Fick 第一定律与第二定律", "a": "<mark>第一定律</mark>（稳态扩散）：扩散通量与浓度梯度成正比，J = −D(∂c/∂x)；<mark>第二定律</mark>（非稳态扩散）：局部浓度随时间变化率满足 <mark>∂c/∂t = D(∂²c/∂x²)</mark>。", "n": "负号表示物质自高浓度向低浓度扩散；特征扩散距离 l = √(2Dt)。", "k": "稳态 梯度 非稳态 二阶导"}, {"id": "t42", "c": 5, "w": 3, "q": "有效扩散层厚度（Nernst 扩散层）", "a": "将电极表面真实浓度切线外推至本体浓度 c* 交点对应的距离 <mark>δ</mark>；半无限平面扩散中 <mark>δ = √(πDt) ≈ 1.77√(Dt)</mark>，随时间不断增厚。", "n": "区别于流体速度边界层 δ_B，水溶液中 δ ≈ δ_B/10。", "k": "切线外推 本体浓度 √(πDt) 增厚"}, {"id": "t43", "c": 5, "w": 3, "q": "电势阶跃法（计时电流法）与 Cottrell 方程", "a": "将电位瞬间阶跃至极限扩散区使表面浓度 c<sub>O</sub>(0,t) = 0，平板半无限扩散极限电流按 t<sup>−1/2</sup> 衰减：<mark>i<sub>L</sub>(t) = nFAc<sub>O</sub>*√(D<sub>O</sub>/(πt))</mark>。", "n": "短时间（&lt;0.1 s）受双电层充电干扰，长时间受自然对流干扰。", "k": "阶跃 表面浓度为零 t^-1/2 扩散系数"}, {"id": "t44", "c": 5, "w": 2, "q": "计时电量法（Anson 方程）", "a": "对电势阶跃电流积分记录总电量随时间变化：<mark>Q<sub>L</sub>(t) = 2nFAc*√(Dt/π) + Q<sub>c</sub> + Q<sub>0</sub></mark>，以 Q 对 t<sup>1/2</sup> 作图可由截距分离双电层电容电量 Q<sub>c</sub> 与表面吸附电量 Q<sub>0</sub>。", "n": "积分有效平滑高频噪声，是研究电极表面吸附的经典手段。", "k": "积分 t^1/2 截距 双电层 吸附"}, {"id": "t45", "c": 5, "w": 3, "q": "超微电极及其稳态扩散优势", "a": "特征尺寸（微米级 r<sub>0</sub>）远小于扩散层厚度 δ 的电极；因球形/半球形径向扩散校正项 1/r<sub>0</sub> 主导，t→∞ 达到<mark>与时间无关的稳态极限电流</mark>（圆盘 i<sub>L</sub> = 4nFr<sub>0</sub>Dc*）。", "n": "四大优势：稳态快响应、高空间分辨（单细胞/SECM）、电流极小免 IR 降、可不用对电极。", "k": "微米 径向扩散 稳态 IR降"}, {"id": "t46", "c": 5, "w": 3, "q": "恒电流法（计时电势法）、过渡时间 τ 与 Sand 方程", "a": "施加恒定电流使表面反应物消耗直至 c<sub>O</sub>(0,τ) = 0 时电势发生突跃，该时刻称<mark>过渡时间 τ</mark>；满足 <mark>Sand 方程：iτ<sup>1/2</sup> = (1/2)nFAc<sub>O</sub>*√(πD<sub>O</sub>)</mark>。", "n": "可逆体系 |φ_{1/4}−φ_{3/4}| = 48/n mV；不可逆 33/(nα) mV。", "k": "恒定电流 表面浓度为零 突跃 iτ^1/2"}, {"id": "t47", "c": 5, "w": 2, "q": "浓差极化及其微观本质", "a": "电极反应消耗或生成速度超过液相传质补给速度，导致<mark>表面浓度偏离本体浓度</mark>而引起的电极电势偏移；与电化学极化一样，微观本质均是改变<mark>双电层静电势差 Δψ</mark>。", "n": "加强搅拌、升温或采用 RDE 可有效减小浓差极化。", "k": "传质 表面浓度 偏离 双电层"}, {"id": "t48", "c": 5, "w": 3, "q": "旋转圆盘电极（RDE）、Levich 方程与 RRDE", "a": "通过可控匀速旋转建立稳定强制对流抑制浓差极化，稳态极限扩散电流遵循 <mark>Levich 方程：i<sub>L</sub> = 0.62nFAD<sup>2/3</sup>ν<sup>−1/6</sup>ω<sup>1/2</sup>c*</mark>（i<sub>L</sub> ∝ ω<sup>1/2</sup>）；<mark>RRDE</mark> 外加同心圆环用于捕捉检测盘上反应中间产物（如 ORR 中的 H<sub>2</sub>O<sub>2</sub>）。", "n": "结合 Koutecký–Levich 方程 1/i = 1/i_k + 1/i_L 可分离动力学电流与扩散电流。", "k": "强制对流 ω^1/2 D^2/3 中间产物"}, {"id": "t49", "c": 6, "w": 3, "q": "脉冲伏安法与半波电势 φ<sub>1/2</sub>", "a": "施加一系列不同幅值电势阶跃并在固定取样时刻 τ 采集电流作 i(τ)–φ 曲线，完全可逆体系呈 S 型波：<mark>φ = φ<sub>1/2</sub> + (RT/nF)ln|(i<sub>L</sub>−i)/i|</mark>，半波电势 <mark>φ<sub>1/2</sub> = φ<sup>θ</sup> − (RT/nF)ln(D<sub>O</sub>/D<sub>R</sub>)<sup>1/2</sup></mark>。", "n": "25 ℃ Tomes 可逆判据：|φ_{1/4} − φ_{3/4}| = 56.4/n mV。", "k": "取样时刻 S型 半波电势 56.4"}, {"id": "t50", "c": 6, "w": 2, "q": "差分脉冲伏安法（DPV）与方波伏安法（SWV）", "a": "<mark>DPV</mark> 在缓慢线性递增的基线电位上叠加等幅小脉冲，取脉冲前后电流差值，大幅扣除双电层充电电流，灵敏度比普通脉冲伏安高约一个数量级；<mark>SWV</mark> 兼具脉冲与循环伏安快速高灵敏优势。", "n": "广泛用于痕量重金属与生物分子定量分析。", "k": "扣除 充电电流 灵敏度 差值"}, {"id": "t51", "c": 6, "w": 3, "q": "线性扫描伏安法（LSV）出峰机制", "a": "电位连续线性扫描（φ = φ<sub>0</sub> ± vt）时，前期过电势增大使反应加速电流上升；随后表面反应物耗尽且<mark>遗留扩散层持续增厚</mark>，传质补给衰减使电流下降，二者竞争形成电流峰。", "n": "伏安峰是动力学与传质竞争的结果，不是物质固有静态属性。", "k": "连续扫描 耗尽 扩散层 增厚 竞争"}, {"id": "t52", "c": 6, "w": 3, "q": "Randles–Ševčík 方程", "a": "25 ℃ 下完全可逆扩散控制体系 LSV/CV 的峰电流定量式：<mark>i<sub>p</sub> = 2.69×10<sup>5</sup> n<sup>3/2</sup> A D<sub>O</sub><sup>1/2</sup> v<sup>1/2</sup> C<sub>O</sub>*</mark>（峰电流与扫速平方根 v<sup>1/2</sup> 成正比）。", "n": "常数 0.4463×(F³/RT)^(1/2) ≈ 2.69×10⁵；半峰宽 |φ_p − φ_{p/2}| = 56.5/n mV。", "k": "可逆 扩散控制 n^3/2 v^1/2 2.69"}, {"id": "t53", "c": 6, "w": 3, "q": "循环伏安法（CV）完全可逆判据", "a": "25 ℃ 平面扩散完全可逆体系须同时满足：① 校正后 <mark>|i<sub>pa</sub>/i<sub>pc</sub>| = 1</mark> 且 <mark>i<sub>p</sub> ∝ v<sup>1/2</sup></mark>；② <mark>Δφ<sub>p</sub> = |φ<sub>pa</sub>−φ<sub>pc</sub>| ≈ 59/n mV</mark>（|φ<sub>p</sub>−φ<sub>p/2</sub>| = 56.5/n mV）；③ <mark>峰电位不随扫速 v 变化</mark>。", "n": "式量电势 φ^θ ≈ (φ_pc + φ_pa)/2；核心功能为定性与机理研究而非定量。", "k": "峰电流比 1 59/n 扫速 不变"}, {"id": "t54", "c": 6, "w": 2, "q": "不可逆 LSV / CV 特征", "a": "无反向氧化/还原峰；半峰宽展宽为 <mark>|φ<sub>p</sub> − φ<sub>p/2</sub>| = 47.7/(αn) mV</mark>；随扫速 v 增大，阴极峰电位 <mark>φ<sub>p</sub> 负移</mark>（峰位依赖扫速）。", "n": "峰电流 i_p = 2.99×10⁵ n(αn_a)^(1/2) A C_O* D_O^(1/2) v^(1/2)。", "k": "无反向峰 47.7 扫速 偏移"}, {"id": "t55", "c": 6, "w": 2, "q": "Nicholson 基线电流校正公式", "a": "因回扫氧化峰叠在未衰减完的阴极电流基线上，真实峰电流比须按下式校正：<mark>|i<sub>p,a</sub>/i<sub>p,c</sub>| = (i<sub>p,a</sub>)<sub>0</sub>/i<sub>p,c</sub> + 0.485(i<sub>λ</sub>/i<sub>p,c</sub>) + 0.086</mark>。", "n": "i_λ 为电位转向点电流，(i_{p,a})_0 为从零电流线量起的未校正阳极峰高。", "k": "基线 转向点 0.485 0.086"}, {"id": "t56", "c": 6, "w": 3, "q": "CV 耦联机理诊断（EC / CE / EC′ / EE）", "a": "<mark>EC（后续化学）</mark>：低扫速回扫峰减弱或消失，提高扫速回扫峰重现；<mark>CE（前置化学）</mark>：受前置转化限速；<mark>EC′（催化并行）</mark>：反应物化学再生使还原峰显著增大、回扫峰消失；<mark>EE</mark>：两步电势差大时分裂为双峰。", "n": "实例：对氨基苯酚氧化后的水解即为典型 EC 机理。", "k": "后续 扫速 回扫峰 催化 再生"}, {"id": "t57", "c": 7, "w": 3, "q": "电化学交流阻抗谱（EIS）及其三前提", "a": "施加<mark>小振幅正弦交流电势/电流微扰（Δφ &lt; 5–10 mV）</mark>并宽频扫描，测阻抗与相角随角频率 ω 的响应。三前提：<mark>因果性、稳定性、线性</mark>。", "n": "优势：无损、原位、宽频域分离界面电容、电子转移与传质过程。", "k": "小振幅 正弦 因果性 稳定性 线性"}, {"id": "t58", "c": 7, "w": 3, "q": "复阻抗 Z 与基本元件（R / C / L）", "a": "复数形式 <mark>Z = Z′ + jZ″</mark>（j = √−1）：纯电阻 Z<sub>R</sub> = R（θ = 0°）；纯电容 <mark>Z<sub>C</sub> = −j/(ωC)</mark>（电流超前电压 90°）；纯电感 Z<sub>L</sub> = jωL（电流滞后 90°）。", "n": "RC 串联 Nyquist 图为竖直线 Z′=R；RC 并联为圆心 (R/2,0)、半径 R/2 半圆。", "k": "实部 虚部 -j/ωC 90° 半圆"}, {"id": "t59", "c": 7, "w": 3, "q": "Nyquist 图与 Bode 图对比", "a": "<mark>Nyquist 图</mark>以实部 Z′ 为横轴、−Z″ 为纵轴，直观显示半圆与 45° 扩散线但<mark>不直接显示频率</mark>；<mark>Bode 图</mark>绘制 |Z| 和相角 θ（或 tanθ）对 lg f 的关系，频率信息完整。", "n": "Nyquist 图沿曲线自右向左为频率 ω 升高方向。", "k": "实部 虚部 频率 模 相角"}, {"id": "t60", "c": 7, "w": 3, "q": "等效电路非唯一性原则", "a": "一个确定的等效电路对应唯一的 EIS 图谱，但<mark>同一 EIS 图谱可能对应多个不同等效电路</mark>；选取电路时必须确保每个元件在被测体系中具有<mark>明确的物理/电化学意义</mark>。", "n": "第7章 PPT S19 重点标红原则，切忌只看拟合残差盲目堆砌元件。", "k": "唯一 多个 物理意义"}, {"id": "t61", "c": 7, "w": 3, "q": "Randles 等效电路与法拉第阻抗 Z<sub>f</sub>", "a": "忽略大面积对电极后，工作电极由<mark>溶液电阻 R<sub>Ω</sub> 串联 [双电层电容 C<sub>d</sub> 并联 法拉第阻抗 Z<sub>f</sub>]</mark> 构成；其中 <mark>Z<sub>f</sub> = R<sub>ct</sub> + Z<sub>w</sub> = R<sub>f</sub> − j/(ωC<sub>f</sub>)</mark> 表示电子转移与扩散串联。", "n": "扩散既贡献电阻成分 σ/ω^(1/2)，又贡献电容成分 C_f = 1/(σω^(1/2))。", "k": "RΩ Cd 并联 Rct Zw 串联"}, {"id": "t62", "c": 7, "w": 3, "q": "Warburg 阻抗 Z<sub>w</sub> 与系数 σ", "a": "半无限平面扩散引起的阻抗：<mark>Z<sub>w</sub> = σ/ω<sup>1/2</sup> − jσ/ω<sup>1/2</sup></mark>，实部与虚部幅值相等、相角恒为 <mark>45°</mark>；系数 <mark>σ = [RT/(n²F²A√2)](1/(C<sub>O</sub>*√D<sub>O</sub>) + 1/(C<sub>R</sub>*√D<sub>R</sub>))</mark>。", "n": "作 R_f 对 ω^(-1/2) 直线：截距 = R_ct，斜率 = σ。", "k": "45° 相等 实部 虚部 σ"}, {"id": "t63", "c": 7, "w": 3, "q": "Randles 谱图高频极限与低频极限", "a": "<mark>高频极限（ω→∞）</mark>呈动力学控制半圆：左端实轴截距 = <mark>R<sub>Ω</sub></mark>，半圆直径 = <mark>R<sub>ct</sub></mark>；<mark>低频极限（ω→0）</mark>呈 45° 扩散控制直线：Z<sub>im</sub> = Z<sub>re</sub> − R<sub>Ω</sub> − R<sub>ct</sub> + 2σ²C<sub>d</sub>，实轴截距 = <mark>R<sub>Ω</sub> + R<sub>ct</sub> − 2σ²C<sub>d</sub></mark>。", "n": "高频浓度振荡仅限薄层 √(2D/ω)，外围溶液来不及响应故扩散影响消失。", "k": "高频 半圆 Rct 低频 45° 截距"}, {"id": "t64", "c": 7, "w": 2, "q": "交流伏安法", "a": "在缓慢直流扫描电势上叠加小幅高频交流扰动，经调制提取响应电流振幅包络并解调，得到<mark>对称峰形</mark>的高灵敏度交流伏安曲线。", "n": "有效抑制直流背景，提升检测分辨能力。", "k": "直流扫描 交流扰动 调制 对称峰"}, {"id": "t65", "c": 8, "w": 3, "q": "腐蚀微电池及其四类成因", "a": "金属表面微观区域自发形成的<mark>不对外做功的短路原电池</mark>；四类成因：① 化学成分不均（如碳钢中 Fe₃C）；② 金属组织不均（<mark>晶界</mark>电位负于晶内）；③ 物理应力形变不均（<mark>应力区</mark>电位负）；④ 表面膜破损（孔底基体作小阳极）。", "n": "缝隙腐蚀源于缝内外氧浓差，缝内缺氧作阳极且酸化自加速。", "k": "短路 原电池 化学成分 晶界 应力 膜破损"}, {"id": "t66", "c": 8, "w": 3, "q": "混合电位理论与 Evans 图", "a": "腐蚀体系无外加电流，金属阳极溶解总电流与去极化剂阴极还原总电流<mark>必然相等</mark>；在 Evans 极化图（φ–ln|j|）中，阴阳极极化曲线的交点横坐标为<mark>腐蚀电位 φ<sub>corr</sub></mark>，纵坐标为<mark>腐蚀电流密度 j<sub>corr</sub></mark>。", "n": "极化曲线斜率越陡（极化率越大），交点越低，越耐蚀。", "k": "相等 交点 腐蚀电位 腐蚀电流"}, {"id": "t67", "c": 8, "w": 3, "q": "析氢腐蚀与吸氧腐蚀", "a": "<mark>析氢腐蚀</mark>以 H<sup>+</sup> 还原析 H<sub>2</sub> 为阴极（主发于强酸，每升 1 ℃ 氢过电位约降 2 mV，有气泡搅拌）；<mark>吸氧腐蚀</mark>以 O<sub>2</sub> 还原为阴极（中性/碱性大气为主，受氧扩散控制，温度与 NaCl 浓度均呈双刃剑，3–3.5% NaCl 达峰）。", "n": "25 ℃ 空气饱和 pH=7 吸氧平衡电位 +0.805 V，远高于析氢 −0.414 V。", "k": "强酸 H+ 扩散控制 3.5% 双刃剑"}, {"id": "t68", "c": 8, "w": 3, "q": "线性极化电阻法与 Stern–Geary 方程", "a": "在腐蚀电位附近 ±5–10 mV 线性微极化区测斜率倒数得极化电阻 R<sub>p</sub>，由 <mark>Stern–Geary 方程</mark>算腐蚀电流：<mark>i<sub>corr</sub> = B/R<sub>p</sub></mark>，其中 <mark>B = β<sub>a</sub>β<sub>c</sub>/[2.303(β<sub>a</sub>+β<sub>c</sub>)]</mark>。", "n": "扰动极小、近无损、适合在线实时监测腐蚀速率。", "k": "线性 极化电阻 B/Rp βaβc"}, {"id": "t69", "c": 8, "w": 2, "q": "电化学噪声（EN）与 QCM/EQCM", "a": "<mark>EN</mark> 监测无外扰动下的自发电位/电流波动（四大优点：无损真实、无需模型、设备简、不需 EIS 三原则，对点蚀萌生敏感）；<mark>QCM</mark> 借 Sauerbrey 方程 Δf = 2.3×10<sup>−6</sup>f²(Δm/A) 达 10 ng/cm² 分辨率，联用 EQCM 适薄液膜大气腐蚀。", "n": "EN 缺点为数据庞大、易受温度和流体干扰。", "k": "自发 波动 三原则 Sauerbrey 10ng"}, {"id": "t70", "c": 8, "w": 3, "q": "阴极保护与阳极保护", "a": "<mark>阴极保护</mark>使金属电位负移入免蚀区（分牺牲阳极法接更负金属如 Zn，与外加电流法接电源<mark>负极</mark>）；<mark>阳极保护</mark>使金属接电源<mark>正极</mark>进入钝化区（耗电低，但要求宽钝化区和低维钝电流）。", "n": "不锈钢含 Cr ≥ 12% 靠富铬自愈钝化膜耐蚀；缓蚀剂靠钝化膜/沉淀膜/吸附膜。", "k": "负极 免蚀区 牺牲阳极 正极 钝化区"}, {"id": "t71", "c": 8, "w": 3, "q": "阳极钝化曲线与自钝化条件", "a": "电位正移依次经<mark>活化溶解区 → 致钝电流峰 → 钝化区（极小维钝电流）→ 过钝化区</mark>；<mark>自钝化条件</mark>是阴极还原电位高于致钝电位且在致钝电位处阴极电流大于金属致钝电流峰值，使曲线仅在钝化区相交。", "n": "含 Cl⁻ 介质电位超过击穿电位 E_b 时钝化膜局部破损引发自催化点蚀。", "k": "活化 致钝 维钝 过钝化 钝化区"}, {"id": "t72", "c": 8, "w": 2, "q": "DSA 形稳阳极、电–Fenton 与电吸附（EST）", "a": "<mark>DSA</mark>（Ti 涂覆 SnO<sub>2</sub>/IrO<sub>2</sub>/PbO<sub>2</sub>）具高析氧过电位提升氧化电流效率；<mark>电–Fenton</mark> 阴极原位产 H<sub>2</sub>O<sub>2</sub> 并再生 Fe<sup>2+</sup> 持续生 ·OH；<mark>EST</mark> 靠多孔电极双电层充放电无药剂脱盐；<mark>内电解</mark>用铁屑+活性炭微电池“以废治废”作预处理。", "n": "第九章高频水处理与绿色电合成（Kolbe 脱羧、硝基苯选择性电还原）必背要点。", "k": "高析氧过电位 H2O2 Fe2+ 双电层 脱盐"}], "mcqs": [{"id": "m1", "c": 1, "w": 3, "type": "mcq", "exam": 1, "q": "下列哪一项不是电化学体系的特点？", "opts": ["氧化与还原空间分离", "电势可连续调控", "遵循质量作用定律而非法拉第定律", "界面电场极强"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 1 题。正确答案 C：遵循质量作用定律而非法拉第定律。"}, {"id": "m2", "c": 2, "w": 3, "type": "mcq", "exam": 1, "q": "标准氢电极的电势被规定为：", "opts": ["0 V", "1 V", "−0.059 V", "随温度变"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（一）第 2 题。正确答案 A：0 V。"}, {"id": "m3", "c": 5, "w": 3, "type": "mcq", "exam": 1, "q": "Gouy–Chapman 模型将双电层中的溶液侧看作：", "opts": ["平板电容", "扩散层", "内 Helmholtz 层", "吸附单层"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 3 题。正确答案 B：扩散层。"}, {"id": "m4", "c": 3, "w": 3, "type": "mcq", "exam": 1, "q": "零电荷电位处：", "opts": ["界面张力最大", "电容最大", "电极带正电", "反应速度最快"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（一）第 4 题。正确答案 A：界面张力最大。"}, {"id": "m5", "c": 4, "w": 3, "type": "mcq", "exam": 1, "q": "Tafel 斜率 b=2.303RT/(αnF)，当 α=0.5、n=1、25 ℃ 时 b 约为：", "opts": ["30 mV", "60 mV", "118 mV", "237 mV"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 5 题。正确答案 C：118 mV。"}, {"id": "m6", "c": 5, "w": 3, "type": "mcq", "exam": 1, "q": "加入大量支持电解质的主要目的不包括：", "opts": ["消除电迁移", "降低溶液电阻", "增大电迁移贡献", "压缩扩散层"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 6 题。正确答案 C：增大电迁移贡献。"}, {"id": "m7", "c": 5, "w": 3, "type": "mcq", "exam": 1, "q": "Cottrell 方程中电流随时间如何衰减？", "opts": ["t", "t<sup>−1/2</sup>", "t<sup>1/2</sup>", "t<sup>2</sup>"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 7 题。正确答案 B：t<sup>−1/2</sup>。"}, {"id": "m8", "c": 7, "w": 3, "type": "mcq", "exam": 1, "q": "Nyquist 图中 45° 直线对应：", "opts": ["电荷转移", "Warburg 扩散", "双电层充电", "溶液电阻"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 8 题。正确答案 B：Warburg 扩散。"}, {"id": "m9", "c": 8, "w": 2, "type": "mcq", "exam": 1, "q": "吸氧腐蚀的阴极反应是：", "opts": ["2H<sup>+</sup>+2e→H<sub>2</sub>", "O<sub>2</sub>+2H<sub>2</sub>O+4e→4OH<sup>−</sup>", "M→M<sup>2+</sup>+2e", "Fe<sup>3+</sup>+e→Fe<sup>2+</sup>"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 9 题。正确答案 B：O<sub>2</sub>+2H<sub>2</sub>O+4e→4OH<sup>−</sup>。"}, {"id": "m10", "c": 8, "w": 2, "type": "mcq", "exam": 1, "q": "点蚀的发生与下列哪种离子密切相关？", "opts": ["SO<sub>4</sub><sup>2−</sup>", "NO<sub>3</sub><sup>−</sup>", "Cl<sup>−</sup>", "CO<sub>3</sub><sup>2−</sup>"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 10 题。正确答案 C：Cl<sup>−</sup>。"}, {"id": "m11", "c": 1, "w": 3, "type": "mcq", "exam": 2, "q": "原电池中阳极是：", "opts": ["正极", "负极", "不确定", "与电解池相同"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 1 题。正确答案 B：负极。"}, {"id": "m12", "c": 2, "w": 3, "type": "mcq", "exam": 2, "q": "描述强电解质稀溶液摩尔电导率的科尔劳施公式中 Λ<sub>m</sub> 与 √c 呈：", "opts": ["正比", "线性递减", "无关", "指数关系"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 2 题。正确答案 B：线性递减。"}, {"id": "m13", "c": 3, "w": 3, "type": "mcq", "exam": 2, "q": "微分电容曲线在零电荷电位附近出现：", "opts": ["极大", "极小", "平台", "突变"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 3 题。正确答案 B：极小。"}, {"id": "m14", "c": 4, "w": 3, "type": "mcq", "exam": 2, "q": "交换电流密度越大，电极：", "opts": ["越易极化", "越不易极化", "电势越高", "反应越慢"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 4 题。正确答案 B：越不易极化。"}, {"id": "m15", "c": 5, "w": 3, "type": "mcq", "exam": 2, "q": "属于非稳态扩散的是：", "opts": ["稳态平板扩散", "Cottrell 方程描述的过程", "Levich 方程描述的过程", "以上都不是"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 5 题。正确答案 B：Cottrell 方程描述的过程。"}, {"id": "m16", "c": 5, "w": 3, "type": "mcq", "exam": 2, "q": "旋转圆盘电极的 Levich 方程中 i<sub>l</sub> 与 ω 的关系：", "opts": ["ω", "ω<sup>1/2</sup>", "ω<sup>2</sup>", "1/ω"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 6 题。正确答案 B：ω<sup>1/2</sup>。"}, {"id": "m17", "c": 6, "w": 3, "type": "mcq", "exam": 2, "q": "EC 机理中，若反向氧化峰消失而还原峰增大，可能是：", "opts": ["前置化学", "催化并行反应", "纯扩散", "吸附"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 7 题。正确答案 B：催化并行反应。"}, {"id": "m18", "c": 7, "w": 3, "type": "mcq", "exam": 2, "q": "Warburg 阻抗的相位角恒为：", "opts": ["0°", "45°", "90°", "180°"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 8 题。正确答案 B：45°。"}, {"id": "m19", "c": 8, "w": 2, "type": "mcq", "exam": 2, "q": "析氢腐蚀通常发生在：", "opts": ["强酸性介质", "中性含氧水", "碱性溶液", "干燥空气"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（二）第 9 题。正确答案 A：强酸性介质。"}, {"id": "m20", "c": 8, "w": 2, "type": "mcq", "exam": 2, "q": "缓蚀剂使 EIS 中哪个参数增大表明抑制电荷转移？", "opts": ["R<sub>s</sub>", "R<sub>ct</sub>", "C<sub>dl</sub>", "ZW"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 10 题。正确答案 B：R<sub>ct</sub>。"}, {"id": "m21", "c": 1, "w": 3, "type": "mcq", "exam": 3, "q": "下列哪项符合电解池的特征？", "opts": ["ΔG<0", "阳极是负极", "电能转化为化学能", "对外输出电功"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（三）第 1 题。正确答案 C：电能转化为化学能。"}, {"id": "m22", "c": 1, "w": 3, "type": "mcq", "exam": 3, "q": "电导率 κ 与摩尔电导率 Λ<sub>m</sub> 的关系是：", "opts": ["Λ<sub>m</sub>=κ/c", "Λ<sub>m</sub>=κc", "Λ<sub>m</sub>=c/κ", "无关"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（三）第 2 题。正确答案 A：Λ<sub>m</sub>=κ/c。"}, {"id": "m23", "c": 5, "w": 3, "type": "mcq", "exam": 3, "q": "Stern 模型中双电层总电容：", "opts": ["大于各层电容", "小于各层电容", "等于扩散层电容", "等于紧密层电容"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 3 题。正确答案 B：小于各层电容。"}, {"id": "m24", "c": 1, "w": 3, "type": "mcq", "exam": 3, "q": "电极反应处于平衡时，净电流为：", "opts": ["最大", "零", "负值", "极限值"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 4 题。正确答案 B：零。"}, {"id": "m25", "c": 5, "w": 3, "type": "mcq", "exam": 3, "q": "极限扩散电流出现的条件是：", "opts": ["η 很大", "表面浓度趋于零", "无支持电解质", "无对流"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 5 题。正确答案 B：表面浓度趋于零。"}, {"id": "m26", "c": 7, "w": 3, "type": "mcq", "exam": 3, "q": "Cottrell 方程适用于：", "opts": ["旋转圆盘电极", "平面电极电位阶跃暂态", "恒电流电解", "交流阻抗"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 6 题。正确答案 B：平面电极电位阶跃暂态。"}, {"id": "m27", "c": 6, "w": 3, "type": "mcq", "exam": 3, "q": "催化电流（EC′）使伏安图中：", "opts": ["还原峰减小", "氧化峰增大", "还原峰增大氧化峰消失", "无变化"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（三）第 7 题。正确答案 C：还原峰增大氧化峰消失。"}, {"id": "m28", "c": 7, "w": 3, "type": "mcq", "exam": 3, "q": "半圆 Nyquist 图的直径代表：", "opts": ["R<sub>s</sub>", "R<sub>ct</sub>", "Z<sub>W</sub>", "Cdl"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 8 题。正确答案 B：R<sub>ct</sub>。"}, {"id": "m29", "c": 8, "w": 2, "type": "mcq", "exam": 3, "q": "钝化金属在 Cl<sup>−</sup> 中当电位超过击穿电位时会：", "opts": ["完全免疫", "全面腐蚀", "发生点蚀", "析氢"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（三）第 9 题。正确答案 C：发生点蚀。"}, {"id": "m30", "c": 5, "w": 2, "type": "mcq", "exam": 3, "q": "半导体空间电荷层电容与电位的关系由什么方程描述？", "opts": ["Nernst", "Mott–Schottky", "Tafel", "Cottrell"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 10 题。正确答案 B：Mott–Schottky。"}, {"id": "m31", "c": 8, "w": 3, "type": "mcq", "exam": 4, "q": "下列关于腐蚀电池说法错误的是：", "opts": ["是短路原电池", "对外输出电功", "阳极区金属溶解", "阴极区发生还原"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 1 题。正确答案 B：对外输出电功。"}, {"id": "m32", "c": 5, "w": 3, "type": "mcq", "exam": 4, "q": "离子迁移数 t<sub>+</sub> 表示：", "opts": ["阳离子浓度", "阳离子输送电流的比例", "阳离子扩散系数", "电导率"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 2 题。正确答案 B：阳离子输送电流的比例。"}, {"id": "m33", "c": 3, "w": 3, "type": "mcq", "exam": 4, "q": "理想极化电极的典型例子是：", "opts": ["SHE", "汞电极（在宽电位区）", "Ag/AgCl", "Pt 黑电极"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 3 题。正确答案 B：汞电极（在宽电位区）。"}, {"id": "m34", "c": 8, "w": 3, "type": "mcq", "exam": 4, "q": "Tafel 外推法用于测定：", "opts": ["交换电流密度和腐蚀电流", "电导率", "双电层厚度", "扩散系数"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（四）第 4 题。正确答案 A：交换电流密度和腐蚀电流。"}, {"id": "m35", "c": 5, "w": 3, "type": "mcq", "exam": 4, "q": "Sand 方程描述恒电流电解中的：", "opts": ["稳态电流", "过渡时间", "极限转速", "电容"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 5 题。正确答案 B：过渡时间。"}, {"id": "m36", "c": 5, "w": 3, "type": "mcq", "exam": 4, "q": "Koutecký–Levich 方程用于分离：", "opts": ["动力学电流与扩散电流", "阳极与阴极电流", "电阻与电容", "电场与浓度场"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（四）第 6 题。正确答案 A：动力学电流与扩散电流。"}, {"id": "m37", "c": 6, "w": 3, "type": "mcq", "exam": 4, "q": "属于 EC 随后反应特征的是：", "opts": ["还原峰增大", "氧化峰减小或消失", "峰电流与 v 无关", "与扫速无关"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 7 题。正确答案 B：氧化峰减小或消失。"}, {"id": "m38", "c": 7, "w": 3, "type": "mcq", "exam": 4, "q": "Bode 图中相位角峰对应：", "opts": ["溶液电阻", "时间常数（R<sub>ct</sub>C<sub>dl</sub>）", "扩散", "电容"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 8 题。正确答案 B：时间常数（R<sub>ct</sub>C<sub>dl</sub>）。"}, {"id": "m39", "c": 8, "w": 2, "type": "mcq", "exam": 4, "q": "点蚀自催化过程中闭塞区内：", "opts": ["pH 升高", "Cl<sup>−</sup> 富集、pH 下降", "氧浓度升高", "金属钝化"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 9 题。正确答案 B：Cl<sup>−</sup> 富集、pH 下降。"}, {"id": "m40", "c": 1, "w": 2, "type": "mcq", "exam": 4, "q": "锂离子电池负极常用材料是：", "opts": ["石墨", "LiCoO<sub>2</sub>", "Pt", "汞"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（四）第 10 题。正确答案 A：石墨。"}, {"id": "m41", "c": 2, "w": 3, "type": "mcq", "exam": 5, "q": "关于 Nernst 方程的说法正确的是：", "opts": ["适用于任何极化状态", "描述平衡电位", "与温度无关", "只用于气体电极"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 1 题。正确答案 B：描述平衡电位。"}, {"id": "m42", "c": 3, "w": 3, "type": "mcq", "exam": 5, "q": "电毛细曲线上界面张力极大处：", "opts": ["q 最大", "q=0", "电容最大", "电流最大"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 2 题。正确答案 B：q=0。"}, {"id": "m43", "c": 3, "w": 3, "type": "mcq", "exam": 5, "q": "有机分子在电极表面特性吸附通常使双电层电容：", "opts": ["增大", "减小", "不变", "先增后减"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 3 题。正确答案 B：减小。"}, {"id": "m44", "c": 4, "w": 3, "type": "mcq", "exam": 5, "q": "小超电势下电流与超电势呈：", "opts": ["指数关系", "线性关系", "对数关系", "无关"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 4 题。正确答案 B：线性关系。"}, {"id": "m45", "c": 4, "w": 3, "type": "mcq", "exam": 5, "q": "计算数 n<sub>app</sub> 可通过下列哪种方法测定？", "opts": ["Tafel 斜率", "电导率", "界面张力", "电毛细"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（五）第 5 题。正确答案 A：Tafel 斜率。"}, {"id": "m46", "c": 5, "w": 3, "type": "mcq", "exam": 5, "q": "恒电流技术中过渡时间 τ 与 i 的关系：", "opts": ["iτ=常数", "iτ<sup>1/2</sup>=常数", "i<sup>2</sup>τ=常数", "i/τ=常数"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 6 题。正确答案 B：iτ<sup>1/2</sup>=常数。"}, {"id": "m47", "c": 7, "w": 3, "type": "mcq", "exam": 5, "q": "交流阻抗测量中施加的小信号幅值通常为：", "opts": ["1 V", "5~10 mV", "100 mV", "1 A"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 7 题。正确答案 B：5~10 mV。"}, {"id": "m48", "c": 1, "w": 3, "type": "mcq", "exam": 5, "q": "线性极化电阻法测量电位范围一般在 E<sub>corr</sub> 附近：", "opts": ["±500 mV", "±10 mV", "±1 V", "±100 V"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 8 题。正确答案 B：±10 mV。"}, {"id": "m49", "c": 3, "w": 2, "type": "mcq", "exam": 5, "q": "Mott–Schottky 分析中 n 型半导体的 1/C<sup>2</sup>–E 直线斜率为：", "opts": ["正", "负", "零", "不确定"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（五）第 9 题。正确答案 A：正。"}, {"id": "m50", "c": 1, "w": 2, "type": "mcq", "exam": 5, "q": "属于电化学储能器件的是：", "opts": ["锂离子电池", "燃料电池", "电解池", "原电池"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（五）第 10 题。正确答案 A：锂离子电池。"}], "fills": [{"id": "f1", "c": 1, "w": 3, "type": "fill", "exam": 1, "q": "法拉第常数 F = ◆ C·mol<sup>−1</sup>。", "ans": ["96485"], "n": "来源：飞书模拟卷（一）填空第 1 题。"}, {"id": "f2", "c": 2, "w": 3, "type": "fill", "exam": 1, "q": "能斯特方程 25 ℃ 时系数为 ◆。", "ans": ["0.05916/n"], "n": "来源：飞书模拟卷（一）填空第 2 题。"}, {"id": "f3", "c": 5, "w": 3, "type": "fill", "exam": 1, "q": "双电层总电容由紧密层电容与扩散层电容 ◆ 联而成。", "ans": ["串"], "n": "来源：飞书模拟卷（一）填空第 3 题。"}, {"id": "f4", "c": 4, "w": 3, "type": "fill", "exam": 1, "q": "Butler–Volmer 方程中小超电势下 R<sub>ct</sub> = ◆。", "ans": ["RT/(nFi<sub>0</sub>)"], "n": "来源：飞书模拟卷（一）填空第 4 题。"}, {"id": "f5", "c": 5, "w": 3, "type": "fill", "exam": 1, "q": "极限扩散电流 i<sub>l</sub> = ◆（平板稳态）。", "ans": ["nFDc*/δ"], "n": "来源：飞书模拟卷（一）填空第 5 题。"}, {"id": "f6", "c": 5, "w": 3, "type": "fill", "exam": 1, "q": "Sand 方程的形式为 iτ<sup>1/2</sup> = ◆。", "ans": ["常数（=nFπ<sup>1/2</sup>D<sup>1/2</sup>c<sup>*</sup>/2）"], "n": "来源：飞书模拟卷（一）填空第 6 题。"}, {"id": "f7", "c": 7, "w": 3, "type": "fill", "exam": 1, "q": "Randles 电路中 Z<sub>W</sub> 表示 ◆ 阻抗。", "ans": ["Warburg（扩散）"], "n": "来源：飞书模拟卷（一）填空第 7 题。"}, {"id": "f8", "c": 8, "w": 2, "type": "fill", "exam": 1, "q": "线性极化中 Stern–Geary 常数 B = ◆。", "ans": ["β<sub>a</sub>β<sub>c</sub>/[2.303(β<sub>a</sub>+β<sub>c</sub>)]"], "n": "来源：飞书模拟卷（一）填空第 8 题。"}, {"id": "f9", "c": 3, "w": 2, "type": "fill", "exam": 1, "q": "半导体平带电位由 ◆ 图的横轴截距求得。", "ans": ["Mott–Schottky（C<sup>−2</sup>–E）"], "n": "来源：飞书模拟卷（一）填空第 9 题。"}, {"id": "f10", "c": 1, "w": 2, "type": "fill", "exam": 1, "q": "锂离子电池属于 ◆ 电池（摇椅式）。", "ans": ["浓差/摇椅式"], "n": "来源：飞书模拟卷（一）填空第 10 题。"}, {"id": "f11", "c": 2, "w": 3, "type": "fill", "exam": 2, "q": "电极电势的本质是 ◆ 相与 ◆ 相之间的电势差。", "ans": ["金属", "溶液"], "n": "来源：飞书模拟卷（二）填空第 1 题。"}, {"id": "f12", "c": 1, "w": 3, "type": "fill", "exam": 2, "q": "离子独立移动定律表达式 Λ<sub>m</sub>∞ = ◆。", "ans": ["ν<sub>+</sub>λ<sub>+</sub>∞+ν<sub>−</sub>λ<sub>−</sub>∞"], "n": "来源：飞书模拟卷（二）填空第 2 题。"}, {"id": "f13", "c": 3, "w": 3, "type": "fill", "exam": 2, "q": "Lippmann 方程 q = ◆。", "ans": ["−(∂γ/∂E)"], "n": "来源：飞书模拟卷（二）填空第 3 题。"}, {"id": "f14", "c": 4, "w": 3, "type": "fill", "exam": 2, "q": "Tafel 方程 η = a + b lg i 中 b = ◆。", "ans": ["2.303RT/(αnF)"], "n": "来源：飞书模拟卷（二）填空第 4 题。"}, {"id": "f15", "c": 5, "w": 3, "type": "fill", "exam": 2, "q": "Fick 第二定律 ∂c/∂t = ◆。", "ans": ["D∂²c/∂x²"], "n": "来源：飞书模拟卷（二）填空第 5 题。"}, {"id": "f16", "c": 5, "w": 3, "type": "fill", "exam": 2, "q": "计时电量法的 Anson 方程中 Q 与 t<sup>1/2</sup> 成 ◆ 比。", "ans": ["正"], "n": "来源：飞书模拟卷（二）填空第 6 题。"}, {"id": "f17", "c": 7, "w": 3, "type": "fill", "exam": 2, "q": "Nyquist 图高频实轴截距代表 ◆。", "ans": ["溶液电阻 R<sub>s</sub>"], "n": "来源：飞书模拟卷（二）填空第 7 题。"}, {"id": "f18", "c": 8, "w": 2, "type": "fill", "exam": 2, "q": "混合电位理论中阳极电流与阴极电流 ◆。", "ans": ["相等"], "n": "来源：飞书模拟卷（二）填空第 8 题。"}, {"id": "f19", "c": 8, "w": 2, "type": "fill", "exam": 2, "q": "钝化膜破坏后电位超过 ◆ 电位会发生点蚀。", "ans": ["击穿（点蚀）"], "n": "来源：飞书模拟卷（二）填空第 9 题。"}, {"id": "f20", "c": 3, "w": 2, "type": "fill", "exam": 2, "q": "Mott–Schottky 方程中 1/C<sup>2</sup> 对 E 作图的斜率与 ◆ 成反比。", "ans": ["载流子浓度 N<sub>D</sub>"], "n": "来源：飞书模拟卷（二）填空第 10 题。"}, {"id": "f21", "c": 1, "w": 3, "type": "fill", "exam": 3, "q": "原电池把 ◆ 能转化为 ◆ 能。", "ans": ["化学", "电"], "n": "来源：飞书模拟卷（三）填空第 1 题。"}, {"id": "f22", "c": 2, "w": 3, "type": "fill", "exam": 3, "q": "25 ℃ 时 Nernst 方程 lg 前的系数为 ◆。", "ans": ["0.05916/n"], "n": "来源：飞书模拟卷（三）填空第 2 题。"}, {"id": "f23", "c": 5, "w": 3, "type": "fill", "exam": 3, "q": "Gouy–Chapman 模型中扩散层电容 C<sub>GC</sub> ∝ ◆（填函数形式）。", "ans": ["cosh(zFψ/2RT)"], "n": "来源：飞书模拟卷（三）填空第 3 题。"}, {"id": "f24", "c": 4, "w": 3, "type": "fill", "exam": 3, "q": "交换电流密度 i<sub>0</sub> 越大，电极极化程度越 ◆。", "ans": ["小"], "n": "来源：飞书模拟卷（三）填空第 4 题。"}, {"id": "f25", "c": 4, "w": 3, "type": "fill", "exam": 3, "q": "电荷转移电阻 R<sub>ct</sub>=◆。", "ans": ["RT/(nFi<sub>0</sub>)"], "n": "来源：飞书模拟卷（三）填空第 5 题。"}, {"id": "f26", "c": 5, "w": 3, "type": "fill", "exam": 3, "q": "旋转圆盘电极 Levich 方程中 i<sub>l</sub> ∝ ω<sup>◆</sup>（填指数）。", "ans": ["1/2"], "n": "来源：飞书模拟卷（三）填空第 6 题。"}, {"id": "f27", "c": 5, "w": 3, "type": "fill", "exam": 3, "q": "扩散系数越大，Cottrell 电流越 ◆。", "ans": ["大"], "n": "来源：飞书模拟卷（三）填空第 7 题。"}, {"id": "f28", "c": 8, "w": 2, "type": "fill", "exam": 3, "q": "混合电位处阳极与阴极电流 ◆。", "ans": ["相等"], "n": "来源：飞书模拟卷（三）填空第 8 题。"}, {"id": "f29", "c": 8, "w": 2, "type": "fill", "exam": 3, "q": "缓蚀剂吸附常服从 ◆ 等温式。", "ans": ["Langmuir"], "n": "来源：飞书模拟卷（三）填空第 9 题。"}, {"id": "f30", "c": 1, "w": 2, "type": "fill", "exam": 3, "q": "光催化分解水属于 ◆ 化学过程。", "ans": ["光电"], "n": "来源：飞书模拟卷（三）填空第 10 题。"}, {"id": "f31", "c": 8, "w": 3, "type": "fill", "exam": 4, "q": "腐蚀电池中电位低处为 ◆ 区。", "ans": ["阳极"], "n": "来源：飞书模拟卷（四）填空第 1 题。"}, {"id": "f32", "c": 1, "w": 3, "type": "fill", "exam": 4, "q": "电解质无限稀释时 Λ<sub>m</sub>∞ = ν<sub>+</sub>λ<sub>+</sub>∞ + ◆。", "ans": ["ν<sub>−</sub>λ<sub>−</sub>∞"], "n": "来源：飞书模拟卷（四）填空第 2 题。"}, {"id": "f33", "c": 3, "w": 3, "type": "fill", "exam": 4, "q": "微分电容 C<sub>d</sub> = dq/dE = −d²γ/dE²，故 γ 的二阶导数与电容成 ◆ 号关系。", "ans": ["负"], "n": "来源：飞书模拟卷（四）填空第 3 题。"}, {"id": "f34", "c": 4, "w": 3, "type": "fill", "exam": 4, "q": "α<sub>a</sub> + α<sub>c</sub> = ◆。", "ans": ["n（常取 n）"], "n": "来源：飞书模拟卷（四）填空第 4 题。"}, {"id": "f35", "c": 5, "w": 3, "type": "fill", "exam": 4, "q": "扩散控制时表面浓度 c<sub>s</sub> → ◆。", "ans": ["0"], "n": "来源：飞书模拟卷（四）填空第 5 题。"}, {"id": "f36", "c": 6, "w": 3, "type": "fill", "exam": 4, "q": "Randles–Ševčík 方程中 i<sub>p</sub> ∝ v<sup>◆</sup>（填指数）。", "ans": ["1/2"], "n": "来源：飞书模拟卷（四）填空第 6 题。"}, {"id": "f37", "c": 7, "w": 3, "type": "fill", "exam": 4, "q": "Warburg 阻抗 Z<sub>W</sub> = σω<sup>−1/2</sup>(1−j)，其实部与虚部 ◆。", "ans": ["相等"], "n": "来源：飞书模拟卷（四）填空第 7 题。"}, {"id": "f38", "c": 8, "w": 2, "type": "fill", "exam": 4, "q": "Stern–Geary 常数 B 与 β<sub>a</sub>、β<sub>c</sub> 的关系为 ◆。", "ans": ["β<sub>a</sub>β<sub>c</sub>/[2.303(β<sub>a</sub>+β<sub>c</sub>)]"], "n": "来源：飞书模拟卷（四）填空第 8 题。"}, {"id": "f39", "c": 8, "w": 2, "type": "fill", "exam": 4, "q": "钝化阳极极化曲线上电流最小的区域称为 ◆ 区。", "ans": ["维钝"], "n": "来源：飞书模拟卷（四）填空第 9 题。"}, {"id": "f40", "c": 1, "w": 2, "type": "fill", "exam": 4, "q": "光电化学中光生载流子分离源于 ◆。", "ans": ["内建电场/能带弯曲"], "n": "来源：飞书模拟卷（四）填空第 10 题。"}, {"id": "f41", "c": 1, "w": 3, "type": "fill", "exam": 5, "q": "电量与电极反应物质的量关系由 ◆ 定律给出。", "ans": ["法拉第"], "n": "来源：飞书模拟卷（五）填空第 1 题。"}, {"id": "f42", "c": 2, "w": 3, "type": "fill", "exam": 5, "q": "相对电极电势以 ◆ 为基准（规定为零）。", "ans": ["标准氢电极（SHE）"], "n": "来源：飞书模拟卷（五）填空第 2 题。"}, {"id": "f43", "c": 2, "w": 3, "type": "fill", "exam": 5, "q": "离子独立移动定律适用于 ◆ 溶液。", "ans": ["无限稀释"], "n": "来源：飞书模拟卷（五）填空第 3 题。"}, {"id": "f44", "c": 5, "w": 3, "type": "fill", "exam": 5, "q": "双电层由紧密层与 ◆ 层构成。", "ans": ["扩散"], "n": "来源：飞书模拟卷（五）填空第 4 题。"}, {"id": "f45", "c": 1, "w": 3, "type": "fill", "exam": 5, "q": "B–V 方程中 i<sub>0</sub> 称为 ◆ 电流密度。", "ans": ["交换"], "n": "来源：飞书模拟卷（五）填空第 5 题。"}, {"id": "f46", "c": 5, "w": 3, "type": "fill", "exam": 5, "q": "稳态扩散时浓度分布呈 ◆ 形式。", "ans": ["线性"], "n": "来源：飞书模拟卷（五）填空第 6 题。"}, {"id": "f47", "c": 7, "w": 3, "type": "fill", "exam": 5, "q": "Warburg 阻抗在 Nyquist 图中表现为 ◆ 度直线。", "ans": ["45"], "n": "来源：飞书模拟卷（五）填空第 7 题。"}, {"id": "f48", "c": 8, "w": 2, "type": "fill", "exam": 5, "q": "缓蚀剂按作用部位分为阳极型、阴极型和 ◆ 型。", "ans": ["混合"], "n": "来源：飞书模拟卷（五）填空第 8 题。"}, {"id": "f49", "c": 3, "w": 2, "type": "fill", "exam": 5, "q": "半导体/电解质界面的电荷分布在 ◆ 层。", "ans": ["空间电荷（耗尽）"], "n": "来源：飞书模拟卷（五）填空第 9 题。"}, {"id": "f50", "c": 8, "w": 2, "type": "fill", "exam": 5, "q": "电化学水处理中阳极产生 ·OH 可降解 ◆ 。", "ans": ["有机物/污染物"], "n": "来源：飞书模拟卷（五）填空第 10 题。"}, {"id": "f51", "c": 1, "w": 3, "type": "fill", "q": "原电池中阳极是 ◆ 极，电解池中阳极是 ◆ 极；但无论何种池，阳极永远发生氧化反应。", "ans": ["负", "正"], "n": "第1章核心铁律：正负看电位高低，阴阳看氧化还原。"}, {"id": "f52", "c": 2, "w": 3, "type": "fill", "q": "老师课件中，电子电化学势与相对电极电势（vs SHE）的换算公式为 φ = −(μ̄<sub>e</sub> + ◆)/e<sub>0</sub>（单位 eV/e<sub>0</sub>）。", "ans": ["4.5"], "n": "第2章 PPT S14：以真空自由电子为零势，SHE 对应 −4.5 eV；φ 增大方向与 μ̄<sub>e</sub> 相反。"}, {"id": "f53", "c": 2, "w": 3, "type": "fill", "q": "第 2 章将化学势 μ 与表面电势 χ 合并定义为 ◆（Real potential），其中电子逸势 α<sub>e</sub> = −W<sub>e</sub> = μ<sub>e</sub> − χe<sub>0</sub>。", "ans": ["逸势"], "n": "本课程第2章特色概念：不引入内电势 ϕ，直接用外电势 ψ 与逸势 α 推导相界面平衡。"}, {"id": "f54", "c": 3, "w": 3, "type": "fill", "q": "298 K、1:1 水溶液中，Gouy–Chapman 扩散层德拜长度 x<sub>DL</sub> = ◆ / √c nm，它与电极电势无关。", "ans": ["0.304"], "n": "第3章 PPT S25（校读：原PPT正文误印单位 mm，实际应为 nm）。"}, {"id": "f55", "c": 3, "w": 3, "type": "fill", "q": "零标电位（有理电位）定义为 φ<sub>a</sub> = φ − ◆；当 φ &gt; φ<sub>0</sub> 时电极表面带 ◆ 电。", "ans": ["φ<sub>0</sub>", "正"], "n": "第3章 PPT S41：用于直接判断电极表面净电荷符号。"}, {"id": "f56", "c": 4, "w": 3, "type": "fill", "q": "老师第 4 章采用 Bard 阴极为正约定（i = i<sub>c</sub> − i<sub>a</sub>），还原分支指数项写为 exp(◆ nFη/RT)，对称因子 β 赋给还原分支。", "ans": ["−β"], "n": "第4章核心口径：阴极极化 η &lt; 0 时 i &gt; 0；阳极氧化分支为 exp((1−β)nFη/RT)。"}, {"id": "f57", "c": 5, "w": 3, "type": "fill", "q": "电势阶跃半无限扩散中，有效（Nernst）扩散层厚度 δ = ◆，扩散层总厚度约 4√(Dt)。", "ans": ["√(πDt)"], "n": "第5章 PPT S33–34：δ = √(πDt) ≈ 1.77√(Dt)，随时间增长而非定值。"}, {"id": "f58", "c": 5, "w": 3, "type": "fill", "q": "25 ℃ 恒电流计时电势法中，完全可逆过程满足 |φ<sub>1/4</sub> − φ<sub>3/4</sub>| = ◆/n mV；完全不可逆过程满足 ◆/(nα) mV。", "ans": ["48", "33"], "n": "第5章 PPT S53 & S57：恒电流可逆性核心判据，区别于脉冲伏安 Tomes 判据 56.4/n mV。"}, {"id": "f59", "c": 6, "w": 3, "type": "fill", "q": "25 ℃ 脉冲伏安完全可逆 Tomes 判据 |φ<sub>1/4</sub> − φ<sub>3/4</sub>| = ◆/n mV；LSV/CV 可逆半峰宽 |φ<sub>p/2</sub> − φ<sub>p</sub>| = ◆/n mV。", "ans": ["56.4", "56.5"], "n": "第6章 PPT S10 & S26；且可逆 CV 峰电位差 Δφ<sub>p</sub> ≈ 59/n mV，峰位不随扫速 v 变化。"}, {"id": "f60", "c": 7, "w": 3, "type": "fill", "q": "Randles 电路低频极限（ω→0）在 Nyquist 图中呈 45° 直线，其延长线与实轴的交点截距为 ◆。", "ans": ["R<sub>Ω</sub> + R<sub>ct</sub> − 2σ²C<sub>d</sub>"], "n": "第7章 PPT S47 必背截距公式；高频半圆左截距为 R<sub>Ω</sub>，直径为 R<sub>ct</sub>。"}], "exams": [{"exam": 1, "title": "模拟卷（一）", "mcqs": [{"id": "m1", "c": 1, "w": 3, "type": "mcq", "exam": 1, "q": "下列哪一项不是电化学体系的特点？", "opts": ["氧化与还原空间分离", "电势可连续调控", "遵循质量作用定律而非法拉第定律", "界面电场极强"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 1 题。正确答案 C：遵循质量作用定律而非法拉第定律。"}, {"id": "m2", "c": 2, "w": 3, "type": "mcq", "exam": 1, "q": "标准氢电极的电势被规定为：", "opts": ["0 V", "1 V", "−0.059 V", "随温度变"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（一）第 2 题。正确答案 A：0 V。"}, {"id": "m3", "c": 5, "w": 3, "type": "mcq", "exam": 1, "q": "Gouy–Chapman 模型将双电层中的溶液侧看作：", "opts": ["平板电容", "扩散层", "内 Helmholtz 层", "吸附单层"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 3 题。正确答案 B：扩散层。"}, {"id": "m4", "c": 3, "w": 3, "type": "mcq", "exam": 1, "q": "零电荷电位处：", "opts": ["界面张力最大", "电容最大", "电极带正电", "反应速度最快"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（一）第 4 题。正确答案 A：界面张力最大。"}, {"id": "m5", "c": 4, "w": 3, "type": "mcq", "exam": 1, "q": "Tafel 斜率 b=2.303RT/(αnF)，当 α=0.5、n=1、25 ℃ 时 b 约为：", "opts": ["30 mV", "60 mV", "118 mV", "237 mV"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 5 题。正确答案 C：118 mV。"}, {"id": "m6", "c": 5, "w": 3, "type": "mcq", "exam": 1, "q": "加入大量支持电解质的主要目的不包括：", "opts": ["消除电迁移", "降低溶液电阻", "增大电迁移贡献", "压缩扩散层"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 6 题。正确答案 C：增大电迁移贡献。"}, {"id": "m7", "c": 5, "w": 3, "type": "mcq", "exam": 1, "q": "Cottrell 方程中电流随时间如何衰减？", "opts": ["t", "t<sup>−1/2</sup>", "t<sup>1/2</sup>", "t<sup>2</sup>"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 7 题。正确答案 B：t<sup>−1/2</sup>。"}, {"id": "m8", "c": 7, "w": 3, "type": "mcq", "exam": 1, "q": "Nyquist 图中 45° 直线对应：", "opts": ["电荷转移", "Warburg 扩散", "双电层充电", "溶液电阻"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 8 题。正确答案 B：Warburg 扩散。"}, {"id": "m9", "c": 8, "w": 2, "type": "mcq", "exam": 1, "q": "吸氧腐蚀的阴极反应是：", "opts": ["2H<sup>+</sup>+2e→H<sub>2</sub>", "O<sub>2</sub>+2H<sub>2</sub>O+4e→4OH<sup>−</sup>", "M→M<sup>2+</sup>+2e", "Fe<sup>3+</sup>+e→Fe<sup>2+</sup>"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（一）第 9 题。正确答案 B：O<sub>2</sub>+2H<sub>2</sub>O+4e→4OH<sup>−</sup>。"}, {"id": "m10", "c": 8, "w": 2, "type": "mcq", "exam": 1, "q": "点蚀的发生与下列哪种离子密切相关？", "opts": ["SO<sub>4</sub><sup>2−</sup>", "NO<sub>3</sub><sup>−</sup>", "Cl<sup>−</sup>", "CO<sub>3</sub><sup>2−</sup>"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（一）第 10 题。正确答案 C：Cl<sup>−</sup>。"}], "fills": [{"id": "f1", "c": 1, "w": 3, "type": "fill", "exam": 1, "q": "法拉第常数 F = ◆ C·mol<sup>−1</sup>。", "ans": ["96485"], "n": "来源：飞书模拟卷（一）填空第 1 题。"}, {"id": "f2", "c": 2, "w": 3, "type": "fill", "exam": 1, "q": "能斯特方程 25 ℃ 时系数为 ◆。", "ans": ["0.05916/n"], "n": "来源：飞书模拟卷（一）填空第 2 题。"}, {"id": "f3", "c": 5, "w": 3, "type": "fill", "exam": 1, "q": "双电层总电容由紧密层电容与扩散层电容 ◆ 联而成。", "ans": ["串"], "n": "来源：飞书模拟卷（一）填空第 3 题。"}, {"id": "f4", "c": 4, "w": 3, "type": "fill", "exam": 1, "q": "Butler–Volmer 方程中小超电势下 R<sub>ct</sub> = ◆。", "ans": ["RT/(nFi<sub>0</sub>)"], "n": "来源：飞书模拟卷（一）填空第 4 题。"}, {"id": "f5", "c": 5, "w": 3, "type": "fill", "exam": 1, "q": "极限扩散电流 i<sub>l</sub> = ◆（平板稳态）。", "ans": ["nFDc*/δ"], "n": "来源：飞书模拟卷（一）填空第 5 题。"}, {"id": "f6", "c": 5, "w": 3, "type": "fill", "exam": 1, "q": "Sand 方程的形式为 iτ<sup>1/2</sup> = ◆。", "ans": ["常数（=nFπ<sup>1/2</sup>D<sup>1/2</sup>c<sup>*</sup>/2）"], "n": "来源：飞书模拟卷（一）填空第 6 题。"}, {"id": "f7", "c": 7, "w": 3, "type": "fill", "exam": 1, "q": "Randles 电路中 Z<sub>W</sub> 表示 ◆ 阻抗。", "ans": ["Warburg（扩散）"], "n": "来源：飞书模拟卷（一）填空第 7 题。"}, {"id": "f8", "c": 8, "w": 2, "type": "fill", "exam": 1, "q": "线性极化中 Stern–Geary 常数 B = ◆。", "ans": ["β<sub>a</sub>β<sub>c</sub>/[2.303(β<sub>a</sub>+β<sub>c</sub>)]"], "n": "来源：飞书模拟卷（一）填空第 8 题。"}, {"id": "f9", "c": 3, "w": 2, "type": "fill", "exam": 1, "q": "半导体平带电位由 ◆ 图的横轴截距求得。", "ans": ["Mott–Schottky（C<sup>−2</sup>–E）"], "n": "来源：飞书模拟卷（一）填空第 9 题。"}, {"id": "f10", "c": 1, "w": 2, "type": "fill", "exam": 1, "q": "锂离子电池属于 ◆ 电池（摇椅式）。", "ans": ["浓差/摇椅式"], "n": "来源：飞书模拟卷（一）填空第 10 题。"}], "shorts": ["简述双电层结构模型的演变及各模型要点。", "什么是极化？列举极化类型并说明产生原因。", "简述液相传质的三种方式及其抑制/利用方法。", "什么是混合电位理论？如何用极化图确定腐蚀电流？", "简述交流阻抗谱的基本原理及线性小信号条件。"], "shortAns": ["要点：Helmholtz 平板电容（电容恒定）→Gouy–Chapman 扩散层（Boltzmann 分布，电容随电势变化，点电荷假设缺陷）→Stern（紧密层+扩散层串联，1/C=1/C<sub>H</sub>+1/C<sub>GC</sub>）→Grahame（IHP/OHP，特性吸附，溶剂偶极）。每模型 1.5 分。", "要点：极化定义（η=E−E<sub>eq</sub>）；电化学极化（电荷转移慢）、浓差极化（传质慢）、电阻极化（IR 降）、钝化/结晶极化（表面状态），各 1 分。", "要点：扩散（浓度梯度，Fick 定律）、对流（溶液流动，搅拌减小 δ）、电迁移（电场，加支持电解质消除），各 2 分。", "要点：阳极电流=阴极电流时达到 E<sub>corr</sub>（2 分）；Evans 图阴阳极曲线交点为 E<sub>corr</sub> 与 i<sub>corr</sub>（2 分）；曲线斜率判断控制类型（2 分）。", "要点：小振幅正弦扰动（5 mV）→线性响应→Z=ΔE/Δi=Z′+jZ″→扫频得 Nyquist/Bode；线性、稳定、因果三条件（每点 1~2 分）。"], "calcs": ["（8 分）用 1.5 A 电流电解 CuSO<sub>4</sub> 溶液 20 min，求析出 Cu 的质量（M<sub>Cu</sub>=63.55 g·mol<sup>−1</sup>）。", "（9 分）已知 E<sup>⊖</sup>(Cu<sup>2+</sup>/Cu)=0.337 V，求 25 ℃ 时 Cu｜Cu<sup>2+</sup>(0.001 mol·L<sup>−1</sup>) 的电极电势。", "（8 分）某电极 i<sub>0</sub>=2×10<sup>−5</sup> A·cm<sup>−2</sup>，α=0.5，n=1，求 η=0.059 V 时的电流密度（用 Tafel 式）。"], "calcAns": ["Q=1.5×20×60=1800 C；n<sub>e</sub>=1800/96485=0.01866 mol；n<sub>Cu</sub>=0.00933 mol；m=0.00933×63.55=0.593 g（步骤各 2~3 分）。", "E=0.337+(0.05916/2)lg(0.001)=0.337+0.02958×(−3)=0.337−0.0887=0.248 V。", "i=i<sup>0</sup> \t exp(αnFη/RT)=2×10<sup>−5</sup> exp(0.5×96485×0.059/2477)=2×10<sup>−5</sup> exp(1.15)=2×10<sup>−5</sup> ×3.16=6.3×10<sup>−5</sup>  A cm<sup>−2</sup>。"], "essay": "论述如何综合运用动电位极化、电化学阻抗谱和电化学噪声三种方法研究金属的腐蚀行为与防护效果。", "essayAns": "五、综合论述：评分要点：动电位极化给 Tafel 区 i<sub>corr</sub>、钝化区、E<sub>b</sub>（4 分）；EIS 解析 R<sub>s</sub>、R<sub>ct</sub>、膜电阻、时间常数，小扰动原位监测（4 分）；电化学噪声监测点蚀萌生的电位/电流波动（3 分）；三者互补、相互印证（4 分）。"}, {"exam": 2, "title": "模拟卷（二）", "mcqs": [{"id": "m11", "c": 1, "w": 3, "type": "mcq", "exam": 2, "q": "原电池中阳极是：", "opts": ["正极", "负极", "不确定", "与电解池相同"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 1 题。正确答案 B：负极。"}, {"id": "m12", "c": 2, "w": 3, "type": "mcq", "exam": 2, "q": "描述强电解质稀溶液摩尔电导率的科尔劳施公式中 Λ<sub>m</sub> 与 √c 呈：", "opts": ["正比", "线性递减", "无关", "指数关系"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 2 题。正确答案 B：线性递减。"}, {"id": "m13", "c": 3, "w": 3, "type": "mcq", "exam": 2, "q": "微分电容曲线在零电荷电位附近出现：", "opts": ["极大", "极小", "平台", "突变"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 3 题。正确答案 B：极小。"}, {"id": "m14", "c": 4, "w": 3, "type": "mcq", "exam": 2, "q": "交换电流密度越大，电极：", "opts": ["越易极化", "越不易极化", "电势越高", "反应越慢"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 4 题。正确答案 B：越不易极化。"}, {"id": "m15", "c": 5, "w": 3, "type": "mcq", "exam": 2, "q": "属于非稳态扩散的是：", "opts": ["稳态平板扩散", "Cottrell 方程描述的过程", "Levich 方程描述的过程", "以上都不是"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 5 题。正确答案 B：Cottrell 方程描述的过程。"}, {"id": "m16", "c": 5, "w": 3, "type": "mcq", "exam": 2, "q": "旋转圆盘电极的 Levich 方程中 i<sub>l</sub> 与 ω 的关系：", "opts": ["ω", "ω<sup>1/2</sup>", "ω<sup>2</sup>", "1/ω"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 6 题。正确答案 B：ω<sup>1/2</sup>。"}, {"id": "m17", "c": 6, "w": 3, "type": "mcq", "exam": 2, "q": "EC 机理中，若反向氧化峰消失而还原峰增大，可能是：", "opts": ["前置化学", "催化并行反应", "纯扩散", "吸附"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 7 题。正确答案 B：催化并行反应。"}, {"id": "m18", "c": 7, "w": 3, "type": "mcq", "exam": 2, "q": "Warburg 阻抗的相位角恒为：", "opts": ["0°", "45°", "90°", "180°"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 8 题。正确答案 B：45°。"}, {"id": "m19", "c": 8, "w": 2, "type": "mcq", "exam": 2, "q": "析氢腐蚀通常发生在：", "opts": ["强酸性介质", "中性含氧水", "碱性溶液", "干燥空气"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（二）第 9 题。正确答案 A：强酸性介质。"}, {"id": "m20", "c": 8, "w": 2, "type": "mcq", "exam": 2, "q": "缓蚀剂使 EIS 中哪个参数增大表明抑制电荷转移？", "opts": ["R<sub>s</sub>", "R<sub>ct</sub>", "C<sub>dl</sub>", "ZW"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（二）第 10 题。正确答案 B：R<sub>ct</sub>。"}], "fills": [{"id": "f11", "c": 2, "w": 3, "type": "fill", "exam": 2, "q": "电极电势的本质是 ◆ 相与 ◆ 相之间的电势差。", "ans": ["金属", "溶液"], "n": "来源：飞书模拟卷（二）填空第 1 题。"}, {"id": "f12", "c": 1, "w": 3, "type": "fill", "exam": 2, "q": "离子独立移动定律表达式 Λ<sub>m</sub>∞ = ◆。", "ans": ["ν<sub>+</sub>λ<sub>+</sub>∞+ν<sub>−</sub>λ<sub>−</sub>∞"], "n": "来源：飞书模拟卷（二）填空第 2 题。"}, {"id": "f13", "c": 3, "w": 3, "type": "fill", "exam": 2, "q": "Lippmann 方程 q = ◆。", "ans": ["−(∂γ/∂E)"], "n": "来源：飞书模拟卷（二）填空第 3 题。"}, {"id": "f14", "c": 4, "w": 3, "type": "fill", "exam": 2, "q": "Tafel 方程 η = a + b lg i 中 b = ◆。", "ans": ["2.303RT/(αnF)"], "n": "来源：飞书模拟卷（二）填空第 4 题。"}, {"id": "f15", "c": 5, "w": 3, "type": "fill", "exam": 2, "q": "Fick 第二定律 ∂c/∂t = ◆。", "ans": ["D∂²c/∂x²"], "n": "来源：飞书模拟卷（二）填空第 5 题。"}, {"id": "f16", "c": 5, "w": 3, "type": "fill", "exam": 2, "q": "计时电量法的 Anson 方程中 Q 与 t<sup>1/2</sup> 成 ◆ 比。", "ans": ["正"], "n": "来源：飞书模拟卷（二）填空第 6 题。"}, {"id": "f17", "c": 7, "w": 3, "type": "fill", "exam": 2, "q": "Nyquist 图高频实轴截距代表 ◆。", "ans": ["溶液电阻 R<sub>s</sub>"], "n": "来源：飞书模拟卷（二）填空第 7 题。"}, {"id": "f18", "c": 8, "w": 2, "type": "fill", "exam": 2, "q": "混合电位理论中阳极电流与阴极电流 ◆。", "ans": ["相等"], "n": "来源：飞书模拟卷（二）填空第 8 题。"}, {"id": "f19", "c": 8, "w": 2, "type": "fill", "exam": 2, "q": "钝化膜破坏后电位超过 ◆ 电位会发生点蚀。", "ans": ["击穿（点蚀）"], "n": "来源：飞书模拟卷（二）填空第 9 题。"}, {"id": "f20", "c": 3, "w": 2, "type": "fill", "exam": 2, "q": "Mott–Schottky 方程中 1/C<sup>2</sup> 对 E 作图的斜率与 ◆ 成反比。", "ans": ["载流子浓度 N<sub>D</sub>"], "n": "来源：飞书模拟卷（二）填空第 10 题。"}], "shorts": ["试述法拉第定律的内容及电化学中的电流效率概念。", "何谓零电荷电位？如何测定？", "简述 Butler–Volmer 方程在大小超电势下的近似形式及物理意义。", "什么是传递系数 α？它如何影响 Tafel 斜率？", "简述电化学水处理的几种主要方法及其原理。"], "shortAns": ["要点：m=kQ、N=Q/nF、M/n 成正比；电流效率 η=Q<sub>有效</sub>/Q<sub>总</sub>。", "要点：q=0 时的电势；电毛细曲线极大点（Lippmann 方程），微分电容曲线极小点。", "要点：小 η 线性 i≈i<sub>0</sub>nFη/RT，R<sub>ct</sub>=RT/nFi<sub>0</sub>；大阳极 η Tafel 式 i≈i<sub>0</sub>exp(αnFη/RT)，b=2.303RT/αnF。", "要点：α 为电势对活化能的分配系数，0<α<1，α<sub>a</sub>+α<sub>c</sub>=n；α 越小 b 越大（反应对电位越不敏感）。", "要点：电絮凝、电沉积、电氧化（·OH）、电渗析、电化学消毒，各 1~2 分。"], "calcs": ["（8 分）反应 Zn+Cu<sup>2+</sup>→Zn<sup>2+</sup>+Cu，已知 E<sup>⊖</sup>(Zn<sup>2+</sup>/Zn)=−0.763 V，E<sup>⊖</sup>(Cu<sup>2+</sup>/Cu)=0.337 V，求 E⊖<sub>cell</sub>、ΔG<sup>⊖</sup> 和 lg K。", "（9 分）某电极 i<sub>0</sub>=1×10<sup>−6</sup> A·cm<sup>−2</sup>，n=1，α=0.5。求 R<sub>ct</sub>；当 η=10 mV 时电流密度为多少（线性近似）？", "（8 分）循环伏安测得 E<sub>pc</sub>=0.10 V，E<sub>pa</sub>=0.16 V，求 ΔE<sub>p</sub> 并判断电极反应的 n 及可逆性。"], "calcAns": ["E ⊖<sub>cell</sub>=0.337−(−0.763)=1.100 V；ΔG<sup>⊖</sup>=−2×96485×1.100=−212.3 kJ·mol<sup>−1</sup>；lgK=2×1.100/0.05916=37.2。", "R<sub>ct</sub>=RT/(nFi<sub>0</sub>)=2477/(96485×10<sup>−6</sup>)=2.57×10<sup>4</sup> Ω·cm<sup>2</sup>；i=η/R<sub>ct</sub>=0.010/2.57×10<sup>4</sup>=3.9×10<sup>−7</sup> A·cm<sup>−2</sup>。", "ΔE<sub>p</sub>=0.16−0.10=0.06 V=60 mV；n≈1；若 i<sub>pa</sub>/i<sub>pc</sub>≈1 且 ΔE 与扫速无关则可逆。"], "essay": "结合双电层结构与电极动力学，论述支持电解质、电极材料与温度如何影响电极反应速率。", "essayAns": "五、综合论述：评分要点：支持电解质消除迁移、压缩扩散层、降低 IR（5 分）；电极材料改变 i<sub>0</sub> 与 α（电催化、火山规律）（5 分）；温度通过 Arrhenius 增大 k 与 i<sub>0</sub>、影响 Nernst 系数（3 分）；结合 B–V 方程与双电层 ψ<sub>1</sub> 效应讨论（2 分）。"}, {"exam": 3, "title": "模拟卷（三）", "mcqs": [{"id": "m21", "c": 1, "w": 3, "type": "mcq", "exam": 3, "q": "下列哪项符合电解池的特征？", "opts": ["ΔG<0", "阳极是负极", "电能转化为化学能", "对外输出电功"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（三）第 1 题。正确答案 C：电能转化为化学能。"}, {"id": "m22", "c": 1, "w": 3, "type": "mcq", "exam": 3, "q": "电导率 κ 与摩尔电导率 Λ<sub>m</sub> 的关系是：", "opts": ["Λ<sub>m</sub>=κ/c", "Λ<sub>m</sub>=κc", "Λ<sub>m</sub>=c/κ", "无关"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（三）第 2 题。正确答案 A：Λ<sub>m</sub>=κ/c。"}, {"id": "m23", "c": 5, "w": 3, "type": "mcq", "exam": 3, "q": "Stern 模型中双电层总电容：", "opts": ["大于各层电容", "小于各层电容", "等于扩散层电容", "等于紧密层电容"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 3 题。正确答案 B：小于各层电容。"}, {"id": "m24", "c": 1, "w": 3, "type": "mcq", "exam": 3, "q": "电极反应处于平衡时，净电流为：", "opts": ["最大", "零", "负值", "极限值"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 4 题。正确答案 B：零。"}, {"id": "m25", "c": 5, "w": 3, "type": "mcq", "exam": 3, "q": "极限扩散电流出现的条件是：", "opts": ["η 很大", "表面浓度趋于零", "无支持电解质", "无对流"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 5 题。正确答案 B：表面浓度趋于零。"}, {"id": "m26", "c": 7, "w": 3, "type": "mcq", "exam": 3, "q": "Cottrell 方程适用于：", "opts": ["旋转圆盘电极", "平面电极电位阶跃暂态", "恒电流电解", "交流阻抗"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 6 题。正确答案 B：平面电极电位阶跃暂态。"}, {"id": "m27", "c": 6, "w": 3, "type": "mcq", "exam": 3, "q": "催化电流（EC′）使伏安图中：", "opts": ["还原峰减小", "氧化峰增大", "还原峰增大氧化峰消失", "无变化"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（三）第 7 题。正确答案 C：还原峰增大氧化峰消失。"}, {"id": "m28", "c": 7, "w": 3, "type": "mcq", "exam": 3, "q": "半圆 Nyquist 图的直径代表：", "opts": ["R<sub>s</sub>", "R<sub>ct</sub>", "Z<sub>W</sub>", "Cdl"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 8 题。正确答案 B：R<sub>ct</sub>。"}, {"id": "m29", "c": 8, "w": 2, "type": "mcq", "exam": 3, "q": "钝化金属在 Cl<sup>−</sup> 中当电位超过击穿电位时会：", "opts": ["完全免疫", "全面腐蚀", "发生点蚀", "析氢"], "ansIdx": 2, "ansLetter": "C", "n": "来源：飞书模拟卷（三）第 9 题。正确答案 C：发生点蚀。"}, {"id": "m30", "c": 5, "w": 2, "type": "mcq", "exam": 3, "q": "半导体空间电荷层电容与电位的关系由什么方程描述？", "opts": ["Nernst", "Mott–Schottky", "Tafel", "Cottrell"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（三）第 10 题。正确答案 B：Mott–Schottky。"}], "fills": [{"id": "f21", "c": 1, "w": 3, "type": "fill", "exam": 3, "q": "原电池把 ◆ 能转化为 ◆ 能。", "ans": ["化学", "电"], "n": "来源：飞书模拟卷（三）填空第 1 题。"}, {"id": "f22", "c": 2, "w": 3, "type": "fill", "exam": 3, "q": "25 ℃ 时 Nernst 方程 lg 前的系数为 ◆。", "ans": ["0.05916/n"], "n": "来源：飞书模拟卷（三）填空第 2 题。"}, {"id": "f23", "c": 5, "w": 3, "type": "fill", "exam": 3, "q": "Gouy–Chapman 模型中扩散层电容 C<sub>GC</sub> ∝ ◆（填函数形式）。", "ans": ["cosh(zFψ/2RT)"], "n": "来源：飞书模拟卷（三）填空第 3 题。"}, {"id": "f24", "c": 4, "w": 3, "type": "fill", "exam": 3, "q": "交换电流密度 i<sub>0</sub> 越大，电极极化程度越 ◆。", "ans": ["小"], "n": "来源：飞书模拟卷（三）填空第 4 题。"}, {"id": "f25", "c": 4, "w": 3, "type": "fill", "exam": 3, "q": "电荷转移电阻 R<sub>ct</sub>=◆。", "ans": ["RT/(nFi<sub>0</sub>)"], "n": "来源：飞书模拟卷（三）填空第 5 题。"}, {"id": "f26", "c": 5, "w": 3, "type": "fill", "exam": 3, "q": "旋转圆盘电极 Levich 方程中 i<sub>l</sub> ∝ ω<sup>◆</sup>（填指数）。", "ans": ["1/2"], "n": "来源：飞书模拟卷（三）填空第 6 题。"}, {"id": "f27", "c": 5, "w": 3, "type": "fill", "exam": 3, "q": "扩散系数越大，Cottrell 电流越 ◆。", "ans": ["大"], "n": "来源：飞书模拟卷（三）填空第 7 题。"}, {"id": "f28", "c": 8, "w": 2, "type": "fill", "exam": 3, "q": "混合电位处阳极与阴极电流 ◆。", "ans": ["相等"], "n": "来源：飞书模拟卷（三）填空第 8 题。"}, {"id": "f29", "c": 8, "w": 2, "type": "fill", "exam": 3, "q": "缓蚀剂吸附常服从 ◆ 等温式。", "ans": ["Langmuir"], "n": "来源：飞书模拟卷（三）填空第 9 题。"}, {"id": "f30", "c": 1, "w": 2, "type": "fill", "exam": 3, "q": "光催化分解水属于 ◆ 化学过程。", "ans": ["光电"], "n": "来源：飞书模拟卷（三）填空第 10 题。"}], "shorts": ["比较原电池、电解池、腐蚀电池的异同。", "什么是电毛细曲线？如何从电毛细曲线获得表面电荷密度与界面张力信息？", "概述计时电流法、计时电量法、电位阶跃法的基本原理与用途。", "什么是复杂电极反应？举例说明前置、平行、随后转化步骤。", "说明燃料电池中活化极化、欧姆极化与传质极化的来源及降低方法。"], "shortAns": ["要点：三者均含两电极+电解质、阳氧阴还；原电池自发 ΔG<0、阳极为负极；电解池 ΔG>0、阳极接正极；腐蚀电池为短路原电池，不对外做功。", "要点：γ–E 曲线；Lippmann 方程 q=−∂γ/∂E，极大处 q=0 即 PZC；C=−∂²γ/∂E²。", "要点：电位阶跃→Cottrell i∝t<sup>−1/2</sup>  求 D；计时电量 Anson Q∝t<sup>1/2</sup>；恒电流→Sand 方程 iτ<sup>1/2</sup>=常数，求 τ 或 D。", "要点：多电子+化学步骤串联；CE 前置（动力电流）、EC 随后（反向峰变化）、EC′ 平行催化（峰电流增大），各举例。", "要点：活化极化源于 ORR 慢（催化剂 Pt、提高温度）；欧姆极化源于膜/电解质电阻（增湿、薄膜）；传质极化源于反应气体扩散（增大气流、优化电极结构），各 2 分。"], "calcs": ["（8 分）某电池反应 2Ag<sup>+</sup>+Cu→2Ag+Cu<sup>2+</sup>，E<sup>⊖</sup>(Ag<sup>+</sup>/Ag)=0.799 V，E<sup>⊖</sup>(Cu<sup>2+</sup>/Cu)=0.337 V，求 25 ℃ 的 E<sup>⊖</sup>、ΔG<sup>⊖</sup> 和 K。", "（9 分）平面电极 Cottrell 实验中 c<sup>*</sup>=2×10<sup>−5</sup> mol·cm<sup>−3</sup>，D=8×10<sup>−6</sup> cm<sup>2</sup>·s<sup>−1</sup>，n=2，求 t=4 s 时电流密度。", "（8 分）EIS 测得半圆直径 R<sub>ct</sub>=500 Ω·cm<sup>2</sup>，求 n=1 时的 i<sub>0</sub>；若 R<sub>s</sub>=5 Ω·cm<sup>2</sup>，说明其在 Nyquist 图上的位置。"], "calcAns": ["E<sup>⊖</sup>=0.799−0.337=0.462 V；ΔG<sup>⊖</sup>=−2×96485×0.462=−89.2 kJ·mol<sup>−1</sup>；lgK=2×0.462/0.05916=15.6。", "i = nF c<sup>*</sup> √(D/(πt)) = 2 × 96485 × 2×10<sup>−5</sup> × √(8×10<sup>−6</sup>/(π×4)) ≈ 3.08×10<sup>−3</sup> A·cm<sup>−2</sup>。", "i<sub>0</sub>=RT/(nFR<sub>ct</sub>)=2477/(96485×500)=5.1×10<sup>−5</sup> A·cm<sup>−2</sup>；R<sub>s</sub> 为高频端实轴截距（约 5 Ω·cm<sup>2</sup>）。"], "essay": "结合 Nernst 方程与 Butler–Volmer 方程，论述热力学因素与动力学因素如何共同决定电极过程的电流–电势关系。", "essayAns": "五、综合论述：评分要点：Nernst 方程给出平衡电势（可逆热力学）；B–V 方程给出偏离平衡的电流–超电势关系，i<sub>0</sub>、α 决定极化程度；热力学决定反应方向与电动势上限，动力学决定实际能否达到及能量损失；实际电极电势由热力学+各种极化共同决定（欧姆、浓差叠加）。"}, {"exam": 4, "title": "模拟卷（四）", "mcqs": [{"id": "m31", "c": 8, "w": 3, "type": "mcq", "exam": 4, "q": "下列关于腐蚀电池说法错误的是：", "opts": ["是短路原电池", "对外输出电功", "阳极区金属溶解", "阴极区发生还原"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 1 题。正确答案 B：对外输出电功。"}, {"id": "m32", "c": 5, "w": 3, "type": "mcq", "exam": 4, "q": "离子迁移数 t<sub>+</sub> 表示：", "opts": ["阳离子浓度", "阳离子输送电流的比例", "阳离子扩散系数", "电导率"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 2 题。正确答案 B：阳离子输送电流的比例。"}, {"id": "m33", "c": 3, "w": 3, "type": "mcq", "exam": 4, "q": "理想极化电极的典型例子是：", "opts": ["SHE", "汞电极（在宽电位区）", "Ag/AgCl", "Pt 黑电极"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 3 题。正确答案 B：汞电极（在宽电位区）。"}, {"id": "m34", "c": 8, "w": 3, "type": "mcq", "exam": 4, "q": "Tafel 外推法用于测定：", "opts": ["交换电流密度和腐蚀电流", "电导率", "双电层厚度", "扩散系数"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（四）第 4 题。正确答案 A：交换电流密度和腐蚀电流。"}, {"id": "m35", "c": 5, "w": 3, "type": "mcq", "exam": 4, "q": "Sand 方程描述恒电流电解中的：", "opts": ["稳态电流", "过渡时间", "极限转速", "电容"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 5 题。正确答案 B：过渡时间。"}, {"id": "m36", "c": 5, "w": 3, "type": "mcq", "exam": 4, "q": "Koutecký–Levich 方程用于分离：", "opts": ["动力学电流与扩散电流", "阳极与阴极电流", "电阻与电容", "电场与浓度场"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（四）第 6 题。正确答案 A：动力学电流与扩散电流。"}, {"id": "m37", "c": 6, "w": 3, "type": "mcq", "exam": 4, "q": "属于 EC 随后反应特征的是：", "opts": ["还原峰增大", "氧化峰减小或消失", "峰电流与 v 无关", "与扫速无关"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 7 题。正确答案 B：氧化峰减小或消失。"}, {"id": "m38", "c": 7, "w": 3, "type": "mcq", "exam": 4, "q": "Bode 图中相位角峰对应：", "opts": ["溶液电阻", "时间常数（R<sub>ct</sub>C<sub>dl</sub>）", "扩散", "电容"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 8 题。正确答案 B：时间常数（R<sub>ct</sub>C<sub>dl</sub>）。"}, {"id": "m39", "c": 8, "w": 2, "type": "mcq", "exam": 4, "q": "点蚀自催化过程中闭塞区内：", "opts": ["pH 升高", "Cl<sup>−</sup> 富集、pH 下降", "氧浓度升高", "金属钝化"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（四）第 9 题。正确答案 B：Cl<sup>−</sup> 富集、pH 下降。"}, {"id": "m40", "c": 1, "w": 2, "type": "mcq", "exam": 4, "q": "锂离子电池负极常用材料是：", "opts": ["石墨", "LiCoO<sub>2</sub>", "Pt", "汞"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（四）第 10 题。正确答案 A：石墨。"}], "fills": [{"id": "f31", "c": 8, "w": 3, "type": "fill", "exam": 4, "q": "腐蚀电池中电位低处为 ◆ 区。", "ans": ["阳极"], "n": "来源：飞书模拟卷（四）填空第 1 题。"}, {"id": "f32", "c": 1, "w": 3, "type": "fill", "exam": 4, "q": "电解质无限稀释时 Λ<sub>m</sub>∞ = ν<sub>+</sub>λ<sub>+</sub>∞ + ◆。", "ans": ["ν<sub>−</sub>λ<sub>−</sub>∞"], "n": "来源：飞书模拟卷（四）填空第 2 题。"}, {"id": "f33", "c": 3, "w": 3, "type": "fill", "exam": 4, "q": "微分电容 C<sub>d</sub> = dq/dE = −d²γ/dE²，故 γ 的二阶导数与电容成 ◆ 号关系。", "ans": ["负"], "n": "来源：飞书模拟卷（四）填空第 3 题。"}, {"id": "f34", "c": 4, "w": 3, "type": "fill", "exam": 4, "q": "α<sub>a</sub> + α<sub>c</sub> = ◆。", "ans": ["n（常取 n）"], "n": "来源：飞书模拟卷（四）填空第 4 题。"}, {"id": "f35", "c": 5, "w": 3, "type": "fill", "exam": 4, "q": "扩散控制时表面浓度 c<sub>s</sub> → ◆。", "ans": ["0"], "n": "来源：飞书模拟卷（四）填空第 5 题。"}, {"id": "f36", "c": 6, "w": 3, "type": "fill", "exam": 4, "q": "Randles–Ševčík 方程中 i<sub>p</sub> ∝ v<sup>◆</sup>（填指数）。", "ans": ["1/2"], "n": "来源：飞书模拟卷（四）填空第 6 题。"}, {"id": "f37", "c": 7, "w": 3, "type": "fill", "exam": 4, "q": "Warburg 阻抗 Z<sub>W</sub> = σω<sup>−1/2</sup>(1−j)，其实部与虚部 ◆。", "ans": ["相等"], "n": "来源：飞书模拟卷（四）填空第 7 题。"}, {"id": "f38", "c": 8, "w": 2, "type": "fill", "exam": 4, "q": "Stern–Geary 常数 B 与 β<sub>a</sub>、β<sub>c</sub> 的关系为 ◆。", "ans": ["β<sub>a</sub>β<sub>c</sub>/[2.303(β<sub>a</sub>+β<sub>c</sub>)]"], "n": "来源：飞书模拟卷（四）填空第 8 题。"}, {"id": "f39", "c": 8, "w": 2, "type": "fill", "exam": 4, "q": "钝化阳极极化曲线上电流最小的区域称为 ◆ 区。", "ans": ["维钝"], "n": "来源：飞书模拟卷（四）填空第 9 题。"}, {"id": "f40", "c": 1, "w": 2, "type": "fill", "exam": 4, "q": "光电化学中光生载流子分离源于 ◆。", "ans": ["内建电场/能带弯曲"], "n": "来源：飞书模拟卷（四）填空第 10 题。"}], "shorts": ["简述电极/溶液界面双电层形成的原因及其重要性。", "交换电流密度 i<sub>0</sub> 的物理意义与影响因素。", "什么是极限扩散电流？写出平板电极稳态表达式并说明其影响因素。", "简述电化学阻抗谱中 Nyquist 图的典型特征及各区段含义。", "比较析氢腐蚀与吸氧腐蚀的机理、发生条件与控制因素。"], "shortAns": ["要点：界面电荷分离、静电吸引与热运动平衡、双电层电势降；重要性（电容、吸附、电催化、腐蚀）。", "要点：平衡时正反向电流、表征反应可逆性/快慢；材料、浓度、温度、双电层、吸附。", "要点：c<sub>s</sub>→0 时的电流；i<sub>l</sub>=nFDc<sup>*</sup>/δ；δ 由对流决定，RDE 用 Levich。", "要点：高频 R<sub>s</sub> 截距、中频半圆 R<sub>ct</sub>C<sub>dl</sub>、低频 45° Warburg、可有第二半圆（吸附/膜）。", "要点：析氢（酸性、2H<sup>+</sup>+2e、pH 影响 E<sub>H</sub>）、吸氧（中性含氧、O<sub>2</sub>+2H<sub>2</sub>O+4e、氧扩散控制）。"], "calcs": ["（8 分）已知 E<sup>⊖</sup>(Fe<sup>3+</sup>/Fe<sup>2+</sup>)=0.771 V，求 25 ℃ 下当 c(Fe<sup>3+</sup>)/c(Fe<sup>2+</sup>)=10 时的电极电势。", "（9 分）某体系 Tafel 斜率 b=0.060 V/dec，n=1，求 α；若 i<sub>0</sub>=10<sup>−8</sup> A·cm<sup>−2</sup>，求 η=0.18 V 时的电流密度。", "（8 分）腐蚀体系 β<sub>a</sub>=β<sub>c</sub>=0.10 V/dec，R<sub>p</sub>=2000 Ω·cm<sup>2</sup>，求 i<sub>corr</sub>。"], "calcAns": ["E=0.771+0.05916lg(10)=0.771+0.0592=0.830 V。", "α=0.05916/b=0.05916/0.060≈0.99（≈1）；i=i<sub>0</sub>exp(αnFη/RT)=10<sup>−8</sup> exp(0.99×96485×0.18/2477)=10<sup>−8</sup> exp(6.94)=10<sup>−8</sup> ×1030≈1.0×10<sup>−5</sup> A·cm<sup>−2</sup>。", "B=0.10×0.10/[2.303×0.20]=0.01/0.4606=0.0217 V；i<sub>corr</sub>=B/R<sub>p</sub>=0.0217/2000=1.1×10<sup>−5</sup> A·cm<sup>−2</sup>。"], "essay": "论述循环伏安法、旋转圆盘电极法与交流阻抗法在研究电极反应机理中的互补作用。", "essayAns": "五、综合论述：评分要点：CV 快速判断可逆性、峰电流比、吸附/化学步骤（5 分）；RDE 定量传质参数、Levich/Koutecký–Levich 分离动力学与传质（5 分）；EIS 解析 R<sub>ct</sub>、C<sub>dl</sub>、Z<sub>W</sub> 与多时间常数（3 分）；三者互为补充、交叉验证（2 分）。"}, {"exam": 5, "title": "模拟卷（五）", "mcqs": [{"id": "m41", "c": 2, "w": 3, "type": "mcq", "exam": 5, "q": "关于 Nernst 方程的说法正确的是：", "opts": ["适用于任何极化状态", "描述平衡电位", "与温度无关", "只用于气体电极"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 1 题。正确答案 B：描述平衡电位。"}, {"id": "m42", "c": 3, "w": 3, "type": "mcq", "exam": 5, "q": "电毛细曲线上界面张力极大处：", "opts": ["q 最大", "q=0", "电容最大", "电流最大"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 2 题。正确答案 B：q=0。"}, {"id": "m43", "c": 3, "w": 3, "type": "mcq", "exam": 5, "q": "有机分子在电极表面特性吸附通常使双电层电容：", "opts": ["增大", "减小", "不变", "先增后减"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 3 题。正确答案 B：减小。"}, {"id": "m44", "c": 4, "w": 3, "type": "mcq", "exam": 5, "q": "小超电势下电流与超电势呈：", "opts": ["指数关系", "线性关系", "对数关系", "无关"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 4 题。正确答案 B：线性关系。"}, {"id": "m45", "c": 4, "w": 3, "type": "mcq", "exam": 5, "q": "计算数 n<sub>app</sub> 可通过下列哪种方法测定？", "opts": ["Tafel 斜率", "电导率", "界面张力", "电毛细"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（五）第 5 题。正确答案 A：Tafel 斜率。"}, {"id": "m46", "c": 5, "w": 3, "type": "mcq", "exam": 5, "q": "恒电流技术中过渡时间 τ 与 i 的关系：", "opts": ["iτ=常数", "iτ<sup>1/2</sup>=常数", "i<sup>2</sup>τ=常数", "i/τ=常数"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 6 题。正确答案 B：iτ<sup>1/2</sup>=常数。"}, {"id": "m47", "c": 7, "w": 3, "type": "mcq", "exam": 5, "q": "交流阻抗测量中施加的小信号幅值通常为：", "opts": ["1 V", "5~10 mV", "100 mV", "1 A"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 7 题。正确答案 B：5~10 mV。"}, {"id": "m48", "c": 1, "w": 3, "type": "mcq", "exam": 5, "q": "线性极化电阻法测量电位范围一般在 E<sub>corr</sub> 附近：", "opts": ["±500 mV", "±10 mV", "±1 V", "±100 V"], "ansIdx": 1, "ansLetter": "B", "n": "来源：飞书模拟卷（五）第 8 题。正确答案 B：±10 mV。"}, {"id": "m49", "c": 3, "w": 2, "type": "mcq", "exam": 5, "q": "Mott–Schottky 分析中 n 型半导体的 1/C<sup>2</sup>–E 直线斜率为：", "opts": ["正", "负", "零", "不确定"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（五）第 9 题。正确答案 A：正。"}, {"id": "m50", "c": 1, "w": 2, "type": "mcq", "exam": 5, "q": "属于电化学储能器件的是：", "opts": ["锂离子电池", "燃料电池", "电解池", "原电池"], "ansIdx": 0, "ansLetter": "A", "n": "来源：飞书模拟卷（五）第 10 题。正确答案 A：锂离子电池。"}], "fills": [{"id": "f41", "c": 1, "w": 3, "type": "fill", "exam": 5, "q": "电量与电极反应物质的量关系由 ◆ 定律给出。", "ans": ["法拉第"], "n": "来源：飞书模拟卷（五）填空第 1 题。"}, {"id": "f42", "c": 2, "w": 3, "type": "fill", "exam": 5, "q": "相对电极电势以 ◆ 为基准（规定为零）。", "ans": ["标准氢电极（SHE）"], "n": "来源：飞书模拟卷（五）填空第 2 题。"}, {"id": "f43", "c": 2, "w": 3, "type": "fill", "exam": 5, "q": "离子独立移动定律适用于 ◆ 溶液。", "ans": ["无限稀释"], "n": "来源：飞书模拟卷（五）填空第 3 题。"}, {"id": "f44", "c": 5, "w": 3, "type": "fill", "exam": 5, "q": "双电层由紧密层与 ◆ 层构成。", "ans": ["扩散"], "n": "来源：飞书模拟卷（五）填空第 4 题。"}, {"id": "f45", "c": 1, "w": 3, "type": "fill", "exam": 5, "q": "B–V 方程中 i<sub>0</sub> 称为 ◆ 电流密度。", "ans": ["交换"], "n": "来源：飞书模拟卷（五）填空第 5 题。"}, {"id": "f46", "c": 5, "w": 3, "type": "fill", "exam": 5, "q": "稳态扩散时浓度分布呈 ◆ 形式。", "ans": ["线性"], "n": "来源：飞书模拟卷（五）填空第 6 题。"}, {"id": "f47", "c": 7, "w": 3, "type": "fill", "exam": 5, "q": "Warburg 阻抗在 Nyquist 图中表现为 ◆ 度直线。", "ans": ["45"], "n": "来源：飞书模拟卷（五）填空第 7 题。"}, {"id": "f48", "c": 8, "w": 2, "type": "fill", "exam": 5, "q": "缓蚀剂按作用部位分为阳极型、阴极型和 ◆ 型。", "ans": ["混合"], "n": "来源：飞书模拟卷（五）填空第 8 题。"}, {"id": "f49", "c": 3, "w": 2, "type": "fill", "exam": 5, "q": "半导体/电解质界面的电荷分布在 ◆ 层。", "ans": ["空间电荷（耗尽）"], "n": "来源：飞书模拟卷（五）填空第 9 题。"}, {"id": "f50", "c": 8, "w": 2, "type": "fill", "exam": 5, "q": "电化学水处理中阳极产生 ·OH 可降解 ◆ 。", "ans": ["有机物/污染物"], "n": "来源：飞书模拟卷（五）填空第 10 题。"}], "shorts": ["什么是电极电势的本质？为何使用相对电极电势？", "比较 Helmholtz、Gouy–Chapman 与 Stern 双电层模型。", "什么是浓差极化？它与极限扩散电流有何关系？", "如何由 Tafel 曲线求取交换电流密度与传递系数？", "简述防止金属腐蚀的主要电化学方法及其原理。"], "shortAns": ["要点：电极电势为金属/溶液相间电势差，绝对电势含不可测的化学势项；故以 SHE 为参比测相对值。", "要点：平板电容（恒定电容）→扩散层（Boltzmann，随电位变，点电荷缺陷）→Stern 串联模型，各 2 分。", "要点：反应物消耗导致表面浓度偏离本体，产生浓差超电势；i=nFD(c<sup>*</sup>−c<sub>s</sub>)/δ，c<sub>s</sub>→0 时达 i<sub>l</sub>。", "要点：Tafel 区 η=a+b lg i，b=2.303RT/αnF 求 α；外推 η=0 得 lg i<sub>0</sub> 截距。", "要点：阴极保护（牺牲阳极/外加电流）、阳极保护（钝化）、缓蚀剂、涂层、改善介质（除氧/调 pH），各 1~2 分。"], "calcs": ["（8 分）用 3.0 A 电流电解 40 min，求通过的电量与电子摩尔数。", "（9 分）电池 Zn｜Zn<sup>2+</sup>(0.1 M)‖Cu<sup>2+</sup>(0.01 M)｜Cu，E⊖<sub>cell</sub>=1.10 V，求 25 ℃ 电池电动势。", "（8 分）某腐蚀体系 R<sub>p</sub>=500 Ω·cm<sup>2</sup>，β<sub>a</sub>=0.06、β<sub>c</sub>=0.12 V/dec，求 i<sub>corr</sub>。"], "calcAns": ["Q=3.0×40×60=7200 C；n<sub>e</sub>=7200/96485=0.0746 mol。", "E = E<sup>⊖</sup> − (0.05916/2) lg([Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]) = 1.10 − 0.02958 × lg(0.1/0.01) = 1.10 − 0.02958 = 1.070 V。", "05916 \t lg [Cu<sup>2+</sup> ] [Zn<sup>2+</sup> ] \t =1.10−<sup>2</sup>", "05916 \t lg", "01", "1 \t =1.10−0.02958=1.070 V。", "B=0.06×0.12/[2.303×0.18]=0.0072/0.4145=0.0174 V；i<sub>corr</sub>=0.0174/500=3.5×10<sup>−5</sup> A·cm<sup>−2</sup>。"], "essay": "从热力学与动力学角度，论述影响电极反应速度的因素，并说明电化学方法相对于普通化学方法的独特优势。", "essayAns": "五、综合论述：评分要点：热力学（Nernst 方程、ΔG、电动势上限）与动力学（B–V 方程、i<sub>0</sub>、α、各种极化）共同决定；影响因素：电势、浓度、温度、电极材料、传质、表面状态（8 分）；电化学方法优势：电势连续可调、灵敏度高（可达痕量）、原位/实时、能量转换与表面表征一体化（7 分）。"}]};
+const {chapters, terms, mcqs, fills, exams} = DATA;
+const el = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)];
+const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const plain = s => String(s||'').replace(/<[^>]+>/g, '');
+const stars = n => '★'.repeat(n) + '☆'.repeat(3-n);
+const num2 = n => String(n).padStart(2,'0');
+const opt = (v,t) => `<option value="${v}">${t}</option>`;
+const shuffle = arr => { const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+
+const STORE_KEY = 'echem_quiz_v1';
+let state = {marks:{}, favorites:[], theme:'light'}, canStore = true;
+try{
+  const raw = JSON.parse(localStorage.getItem(STORE_KEY)||'{}');
+  if(raw && typeof raw === 'object'){
+    state.marks = raw.marks || {};
+    state.favorites = Array.isArray(raw.favorites) ? raw.favorites : [];
+    state.theme = raw.theme || localStorage.getItem('echem_theme') || 'light';
+  }
+}catch(e){ canStore=false; el('storage').textContent='当前浏览器不支持本地存储，刷新后进度不保留。'; }
+function save(){
+  if(!canStore)return;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); localStorage.setItem('echem_theme', state.theme); }catch(e){}
+}
+let toastTimer;
+function toast(msg){ const t=el('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.hidden=true, 2200); }
+function applyTheme(){
+  document.documentElement.dataset.theme = state.theme === 'dark' ? 'dark' : 'light';
+  el('theme').textContent = state.theme === 'dark' ? '☀️ 日间' : '🌙 夜间';
+}
+el('theme').onclick = ()=>{ state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); };
+applyTheme();
+
+const deck = terms.concat(mcqs, fills).sort((a,b)=>a.c - b.c);
+const validIDs = new Set(deck.map(x=>x.id));
+const favorites = new Set(state.favorites.filter(id=>validIDs.has(id)));
+const saveLabel = id => favorites.has(id) ? '★ 已收藏' : '⭐ 收藏难题';
+const saveButton = id => `<button class="saveQ" data-save="${id}" aria-pressed="${favorites.has(id)}" onclick="toggleSave(this.dataset.save)">${saveLabel(id)}</button>`;
+
+function refreshSaved(){
+  el('savedTotal').textContent = '★ 收藏难题 ' + favorites.size;
+  for(const b of all('[data-save]')){
+    b.textContent = saveLabel(b.dataset.save);
+    b.setAttribute('aria-pressed', String(favorites.has(b.dataset.save)));
+  }
+  if(el('termFav')) el('termFav').textContent = '⭐ 已收藏 ' + terms.filter(x=>favorites.has(x.id)).length;
+  if(el('qfFav')) el('qfFav').textContent = '⭐ 已收藏 ' + mcqs.concat(fills).filter(x=>favorites.has(x.id)).length;
+}
+function toggleSave(id){
+  if(favorites.has(id)) favorites.delete(id); else favorites.add(id);
+  state.favorites = Array.from(favorites); save(); refreshSaved();
+  if(!el('term').hidden && el('termFav')?.getAttribute('aria-pressed')==='true') renderTerms();
+  if(!el('qf').hidden && el('qfFav')?.getAttribute('aria-pressed')==='true') renderQF();
+}
+
+// Navigation
+const secs = [el('overview'), el('drill'), el('term'), el('qf'), el('exam'), el('calcSec')];
+const navBtns = all('#nav button');
+function go(idx){
+  secs.forEach((s,i)=>s.hidden = i!==idx);
+  navBtns.forEach((b,i)=>b.classList.toggle('active', i===idx));
+  document.body.classList.toggle('practicing', idx===1);
+  if(idx===1) showTraining();
+  else if(idx===2) renderTerms();
+  else if(idx===3) renderQF();
+  else if(idx===4 && !el('exam').dataset.init) renderExamTab();
+  window.scrollTo(0,0);
+}
+navBtns.forEach((b,i)=>b.onclick=()=>go(i));
+window.addEventListener('scroll', ()=>{ el('top').hidden = window.scrollY < 320 || !el('drill').hidden; });
+el('top').onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// 01 Overview
+el('overview').innerHTML = `<div class="panel"><h2>全 8 章骨架总览（含原第 9 章环保/合成/传感器应用）</h2>
+<p class="hint">点击任意章节卡片底部按钮，可直接带该章筛选跳入「🎯 逐题刷题」开始背单词式冲刺。</p>
+<div class="grid overview">` + chapters.map(ch=>`<article class="card">
+  <div class="row between meta"><span class="num">CH ${num2(ch.c)}</span><span class="star">${stars(ch.w)}</span><span class="muted">${ch.p}</span></div>
+  <h3>${ch.title}</h3>
+  <p class="hint" style="margin:6px 0">${ch.why}</p>
+  <div class="path">${ch.path}</div>
+  <ul>${ch.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+  <div class="foot">
+    <small class="muted">题池：${deck.filter(x=>x.c===ch.c).length} 题</small>
+    <button class="primary compact" onclick="drillChapter(${ch.c})">🎯 专刷本章</button>
+  </div>
+</article>`).join('') + `</div></div>`;
+
+function drillChapter(c){
+  el('scope').value='mix'; el('source').value='all'; el('unit').value=String(c);
+  round=null; go(1);
+}
+
+// 03 Terms list
+let termFilter = {ch:0, q:'', fav:false, wrong:false};
+el('term').innerHTML = `<div class="panel"><h2>名词速背（72 题）</h2>
+  <div class="bar">
+    <select id="termCh">${opt(0,'全 8 章') + chapters.map(c=>opt(c.c, '第'+c.c+'章 '+c.title)).join('')}</select>
+    <input id="termQ" type="search" placeholder="搜索名词或关键词…">
+    <button id="termFav" class="saveFilter" aria-pressed="false">⭐ 已收藏 0</button>
+    <button id="termWrong" aria-pressed="false">🔁 只看不会</button>
+    <button id="termExpand">展开全部</button>
+  </div><div id="termCount" class="hint"></div><div class="grid" id="termGrid"></div></div>`;
+let termExpanded = false;
+function renderTerms(){
+  const list = terms.filter(x=>
+    (!termFilter.ch || x.c===termFilter.ch) &&
+    (!termFilter.fav || favorites.has(x.id)) &&
+    (!termFilter.wrong || state.marks[x.id]===-1) &&
+    (!termFilter.q || (x.q+plain(x.a)+x.n).toLowerCase().includes(termFilter.q))
+  );
+  el('termCount').textContent = `显示 ${list.length} / ${terms.length} 个高频名词`;
+  el('termGrid').innerHTML = list.map(x=>`<article class="card">
+    <div class="row between meta"><div class="row"><span class="tag">第 ${x.c} 章</span><span class="star">${stars(x.w)}</span></div>${saveButton(x.id)}</div>
+    <details ${termExpanded?'open':''}><summary>${x.q}</summary>
+      <p style="margin-top:8px">${x.a}</p>
+      <div class="note"><b>辨析与补充</b>　${x.n}</div>
+    </details>
+    <div class="foot">
+      <button class="ok compact ${state.marks[x.id]===1?'active':''}" onclick="markItem('${x.id}',1,this)">✓ 已掌握</button>
+      <button class="warn compact ${state.marks[x.id]===-1?'active':''}" onclick="markItem('${x.id}',-1,this)">✕ 待重背</button>
+    </div>
+  </article>`).join('');
+  refreshSaved();
+}
+function markItem(id, val, btn){
+  state.marks[id] = state.marks[id]===val ? 0 : val; save();
+  const card = btn.closest('.card');
+  card.querySelector('.ok').classList.toggle('active', state.marks[id]===1);
+  card.querySelector('.warn').classList.toggle('active', state.marks[id]===-1);
+}
+el('termCh').onchange = e=>{ termFilter.ch=+e.target.value; renderTerms(); };
+el('termQ').oninput = e=>{ termFilter.q=e.target.value.trim().toLowerCase(); renderTerms(); };
+el('termFav').onclick = e=>{ termFilter.fav=!termFilter.fav; e.target.setAttribute('aria-pressed',String(termFilter.fav)); renderTerms(); };
+el('termWrong').onclick = e=>{ termFilter.wrong=!termFilter.wrong; e.target.setAttribute('aria-pressed',String(termFilter.wrong)); renderTerms(); };
+el('termExpand').onclick = e=>{ termExpanded=!termExpanded; e.target.textContent=termExpanded?'收起全部':'展开全部'; renderTerms(); };
+
+// 04 MCQ & Fill list
+let qfFilter = {ch:0, kind:'all', q:'', fav:false, wrong:false};
+el('qf').innerHTML = `<div class="panel"><h2>选择与填空题库（50 选择 + 60 填空）</h2>
+  <div class="bar">
+    <select id="qfKind"><option value="all">选择 + 填空 (110)</option><option value="mcq">仅概念选择 (50)</option><option value="fill">仅核心填空 (60)</option></select>
+    <select id="qfCh">${opt(0,'全 8 章') + chapters.map(c=>opt(c.c, '第'+c.c+'章 '+c.title)).join('')}</select>
+    <input id="qfQ" type="search" placeholder="搜索题干或答案…">
+    <button id="qfFav" class="saveFilter" aria-pressed="false">⭐ 已收藏 0</button>
+    <button id="qfWrong" aria-pressed="false">🔁 只看错题</button>
+  </div><div id="qfCount" class="hint"></div><div class="grid" id="qfGrid"></div></div>`;
+function renderQF(){
+  const poolQF = mcqs.concat(fills);
+  const list = poolQF.filter(x=>
+    (qfFilter.kind==='all' || x.type===qfFilter.kind) &&
+    (!qfFilter.ch || x.c===qfFilter.ch) &&
+    (!qfFilter.fav || favorites.has(x.id)) &&
+    (!qfFilter.wrong || state.marks[x.id]===-1) &&
+    (!qfFilter.q || (plain(x.q)+(x.opts?plain(x.opts.join('')):'')+(x.ans?plain(x.ans.join('')):'')).toLowerCase().includes(qfFilter.q))
+  );
+  el('qfCount').textContent = `显示 ${list.length} / ${poolQF.length} 题`;
+  el('qfGrid').innerHTML = list.map(x=>{
+    if(x.type==='mcq'){
+      return `<article class="card"><div class="row between meta"><div class="row"><span class="tag">第 ${x.c} 章 · 选择</span><span class="star">${stars(x.w)}</span></div>${saveButton(x.id)}</div>
+        <div class="question">${x.q}</div>
+        <div class="opt-list">${x.opts.map((o,i)=>`<button class="opt-btn" onclick="checkListMcq(this,${i},${x.ansIdx},'${x.id}')"><b>${'ABCD'[i]}.</b><span>${o}</span></button>`).join('')}</div>
+        <details><summary>查看解析</summary><div class="note">${x.n}</div></details></article>`;
+    }
+    let j=0;
+    const qh = x.q.replace(/◆/g, ()=>`<button class="blank" onclick="this.innerHTML=this.dataset.a" data-a="${esc(x.ans[j++])}">点击看空</button>`);
+    return `<article class="card"><div class="row between meta"><div class="row"><span class="tag">第 ${x.c} 章 · 填空</span><span class="star">${stars(x.w)}</span></div>${saveButton(x.id)}</div>
+      <div class="question">${qh}</div>
+      <details><summary>展开全部答案</summary><div class="answer">${x.ans.map((a,i)=>(i+1)+'. '+a).join('　')}</div><div class="note">${x.n}</div></details>
+      <div class="foot"><button class="ok compact ${state.marks[x.id]===1?'active':''}" onclick="markItem('${x.id}',1,this)">✓ 已掌握</button><button class="warn compact ${state.marks[x.id]===-1?'active':''}" onclick="markItem('${x.id}',-1,this)">✕ 记错题</button></div>
+    </article>`;
+  }).join('');
+  refreshSaved();
+}
+function checkListMcq(btn, picked, ansIdx, id){
+  const box = btn.parentElement;
+  box.querySelectorAll('.opt-btn').forEach((b,i)=>{
+    b.classList.remove('picked-ok','picked-bad');
+    if(i===ansIdx) b.classList.add('picked-ok');
+    else if(i===picked) b.classList.add('picked-bad');
+  });
+  state.marks[id] = picked===ansIdx ? 1 : -1; save();
+}
+el('qfKind').onchange = e=>{ qfFilter.kind=e.target.value; renderQF(); };
+el('qfCh').onchange = e=>{ qfFilter.ch=+e.target.value; renderQF(); };
+el('qfQ').oninput = e=>{ qfFilter.q=e.target.value.trim().toLowerCase(); renderQF(); };
+el('qfFav').onclick = e=>{ qfFilter.fav=!qfFilter.fav; e.target.setAttribute('aria-pressed',String(qfFilter.fav)); renderQF(); };
+el('qfWrong').onclick = e=>{ qfFilter.wrong=!qfFilter.wrong; e.target.setAttribute('aria-pressed',String(qfFilter.wrong)); renderQF(); };
+
+// 05 Mock Exams (5 full 100-pt Feishu papers + random 50-pt quick test)
+let curExamIdx = 0, quickPaper = null;
+function renderExamTab(){
+  el('exam').dataset.init = '1';
+  showMockPaper(0);
+}
+function showMockPaper(idx){
+  curExamIdx = idx; quickPaper = null;
+  const ex = exams[idx];
+  const tabs = `<div class="exam-tabs">` +
+    exams.map((e,i)=>`<button class="${i===idx?'active':''}" onclick="showMockPaper(${i})">${e.title} (100分)</button>`).join('') +
+    `<button onclick="drawQuick()">🎲 随机快测卷 (50分)</button></div>`;
+  let html = `<div class="mock">${tabs}
+    <div class="panel scorebar row between">
+      <div><span id="examScore" class="score">选择题 0 / 20 分</span>　<small class="muted">先做选择与填空，再展开参考答案自评简答与计算</small></div>
+      <div class="row"><button class="primary" onclick="revealExamAll()">一键展开全部参考答案</button></div>
+    </div>
+    <h3>一、概念选择题（10 × 2 分 = 20 分）</h3>`;
+  ex.mcqs.forEach((m,i)=>{
+    html += `<article class="card" data-mcq="${i}"><div class="row between meta"><b>第 ${i+1} 题</b>${saveButton(m.id)}</div>
+      <div class="question">${m.q}</div>
+      <div class="opt-list">${m.opts.map((o,j)=>`<button class="opt-btn" onclick="gradeMockMcq(${i},${j},${m.ansIdx},'${m.id}',this)"><b>${'ABCD'[j]}.</b><span>${o}</span></button>`).join('')}</div>
+    </article>`;
+  });
+  html += `<h3>二、填空题（10 × 1 分 = 10 分）</h3>`;
+  ex.fills.forEach((f,i)=>{
+    html += `<article class="card"><div class="row between meta"><b>第 ${i+1} 题</b>${saveButton(f.id)}</div>
+      <div class="question">${f.q.replace(/◆/g,'<span class="blank">　　　</span>')}</div>
+      <details class="exam-det"><summary>核对答案</summary><div class="answer">${f.ans.join('　/　')}</div></details></article>`;
+  });
+  html += `<h3>三、简答题（5 × 6 分 = 30 分）</h3>`;
+  ex.shorts.forEach((s,i)=>{
+    html += `<article class="card"><div class="question"><b>${i+1}.</b> ${s}</div><textarea placeholder="写下要点后展开自评…"></textarea>
+      <details class="exam-det"><summary>评分要点</summary><div class="note">${ex.shortAns[i]||'见飞书原文档'}</div></details></article>`;
+  });
+  html += `<h3>四、计算题（共 25 分）</h3>`;
+  ex.calcs.forEach((c,i)=>{
+    html += `<article class="card"><div class="question"><b>${i+1}.</b> ${c}</div><textarea placeholder="列式计算后核对步骤…"></textarea>
+      <details class="exam-det"><summary>参考解答</summary><div class="note">${ex.calcAns[i]||'见飞书原文档'}</div></details></article>`;
+  });
+  html += `<h3>五、综合论述题（15 分）</h3><article class="card"><div class="question">${ex.essay}</div><textarea placeholder="列出分点提纲…"></textarea>
+    <details class="exam-det"><summary>评分要点</summary><div class="note">${ex.essayAns}</div></details></article></div>`;
+  el('exam').innerHTML = html;
+  el('exam').dataset.mcqDone = JSON.stringify({});
+  refreshSaved();
+}
+function gradeMockMcq(qIdx, picked, ansIdx, id, btn){
+  const box = btn.parentElement;
+  box.querySelectorAll('.opt-btn').forEach((b,j)=>{
+    b.classList.remove('picked-ok','picked-bad');
+    if(j===ansIdx) b.classList.add('picked-ok');
+    else if(j===picked) b.classList.add('picked-bad');
+  });
+  const map = JSON.parse(el('exam').dataset.mcqDone||'{}');
+  map[qIdx] = picked === ansIdx ? 2 : 0;
+  el('exam').dataset.mcqDone = JSON.stringify(map);
+  const sum = Object.values(map).reduce((a,b)=>a+b,0);
+  el('examScore').textContent = `选择题 ${sum} / 20 分（已答 ${Object.keys(map).length}/10）`;
+  state.marks[id] = picked===ansIdx ? 1 : -1; save();
+}
+function revealExamAll(){ all('#exam .exam-det').forEach(d=>d.open=true); toast('已展开本卷全部参考答案'); }
+function drawQuick(){
+  const qTerms = shuffle(terms).slice(0,4);
+  const qMcqs = shuffle(mcqs).slice(0,10);
+  const qFills = shuffle(fills).slice(0,10);
+  const tabs = `<div class="exam-tabs">` +
+    exams.map((e,i)=>`<button onclick="showMockPaper(${i})">${e.title} (100分)</button>`).join('') +
+    `<button class="active" onclick="drawQuick()">🎲 随机快测卷 (50分)</button></div>`;
+  let html = `<div class="mock">${tabs}<div class="panel scorebar row between"><div><span id="examScore" class="score">随机 50 分快测</span>　<small class="muted">4 名词(12分) + 10 选择(20分) + 10 填空(18分)</small></div>
+    <div class="row"><button onclick="drawQuick()">换一组卷</button><button class="primary" onclick="revealExamAll()">展开全部答案</button></div></div>
+    <h3>一、名词解释（4 × 3 分）</h3>` +
+    qTerms.map((x,i)=>`<article class="card"><div class="row between meta"><b>第 ${i+1} 题 · 第 ${x.c} 章</b>${saveButton(x.id)}</div><div class="question">${x.q}</div><textarea placeholder="默写定义…"></textarea><details class="exam-det"><summary>参考定义</summary><p style="margin-top:8px">${x.a}</p><div class="note">${x.n}</div></details></article>`).join('') +
+    `<h3>二、概念选择（10 × 2 分）</h3>` +
+    qMcqs.map((m,i)=>`<article class="card"><div class="row between meta"><b>第 ${i+1} 题 · 第 ${m.c} 章</b>${saveButton(m.id)}</div><div class="question">${m.q}</div><div class="opt-list">${m.opts.map((o,j)=>`<button class="opt-btn" onclick="gradeMockMcq(${i},${j},${m.ansIdx},'${m.id}',this)"><b>${'ABCD'[j]}.</b><span>${o}</span></button>`).join('')}</div></article>`).join('') +
+    `<h3>三、核心填空（10 题）</h3>` +
+    qFills.map((f,i)=>`<article class="card"><div class="row between meta"><b>第 ${i+1} 题 · 第 ${f.c} 章</b>${saveButton(f.id)}</div><div class="question">${f.q.replace(/◆/g,'<span class="blank">　　　</span>')}</div><details class="exam-det"><summary>标准答案</summary><div class="answer">${f.ans.join('　/　')}</div><div class="note">${f.n}</div></details></article>`).join('') + `</div>`;
+  el('exam').innerHTML = html;
+  el('exam').dataset.mcqDone = JSON.stringify({});
+  refreshSaved();
+}
+
+// 02 Spaced-repetition Single-Card Drill (with fixed bottom #drillDock)
+const unit=el('unit'), source=el('source'), scope=el('scope'), order=el('order');
+unit.innerHTML = opt(0,'全部 1–8 章') + chapters.map(x=>opt(x.c, num2(x.c)+' '+x.title)).join('');
+let round = null, writing = false;
+function pool(){
+  return deck.filter(x=>
+    (!+unit.value || x.c===+unit.value) &&
+    (scope.value==='mix' || (scope.value==='term' && !x.type) || x.type===scope.value) &&
+    (source.value==='all' || (source.value==='high' && x.w===3) || (source.value==='fav' && favorites.has(x.id)) || (source.value==='wrong' && state.marks[x.id]===-1))
+  );
+}
+function newCard(x, rep=0){ return {x, rep, shown:false, points:0, typed:[], peek:new Set(), picked:-1}; }
+function startRound(custom=null){
+  const base = custom || pool(), items = order.value==='shuffle' ? shuffle(base) : base.slice();
+  round = {base, custom:!!custom, cards:items.map(x=>newCard(x)), pos:0, latest:new Map(), finished:false};
+  showDrill(false);
+}
+function openSaved(){ scope.value='mix'; unit.value='0'; source.value='fav'; el('settings').open=false; round=null; go(1); }
+el('savedTotal').onclick = openSaved;
+for(const ctl of [unit, scope, source, order]) ctl.onchange = ()=>{ ctl.blur(); startRound(); };
+el('restart').onclick = ()=>{ el('settings').open=false; startRound(); };
+function showTraining(){
+  if(!round) startRound(); else showDrill(false);
+}
+function current(){ return round?.cards[round.pos]; }
+function switchMode(next){
+  if(writing===next)return;
+  writing=next; el('settings').open=false;
+  let z=current(); if(z&&!z.points){ z.shown=false; z.peek.clear(); }
+  showDrill(false);
+}
+el('memoryMode').onclick = ()=>switchMode(false);
+el('writeMode').onclick = ()=>switchMode(true);
+
+function scoreCounts(){
+  let vals = Array.from(round.latest.values());
+  return [3,2,1].map((n,j)=>`<b class="${['ok','warn',''][j]}">${['已掌握','模糊','不会'][j]} ${vals.filter(v=>v===n).length}</b>`).join(' ');
+}
+function updateTracker(){
+  let r=round, done=r.cards.filter(z=>z.points).length;
+  const scopeMap = {mix:'混合',term:'仅名词',mcq:'仅选择',fill:'仅填空'};
+  const srcMap = {all:'全部',high:'★★★',fav:'收藏难题',wrong:'错题'};
+  el('poolLabel').textContent = `题池　${r.custom?'本轮不会题':scopeMap[scope.value]+' · '+srcMap[source.value]+' · '+(+unit.value?'第'+unit.value+'章':'全8章')}　(${r.base.length})`;
+  el('tracker').innerHTML = `<div class="row between"><b>${r.finished?'本轮完成':r.cards.length?`第 ${r.pos+1} / ${r.cards.length} 题`:'暂无题目'}</b><div class="row">${scoreCounts()}</div></div><progress max="${r.cards.length||1}" value="${done}"></progress>`;
+  for(const [id,act] of [['memoryMode',!writing],['writeMode',writing]]){ el(id).classList.toggle('active',act); el(id).setAttribute('aria-pressed',String(act)); }
+}
+function normalizeAns(s){ return String(s||'').normalize('NFKC').replace(/[\s\u200b]/g,'').replace(/[—–－−]/g,'-').replace(/[·⋅×]/g,'*').toLowerCase(); }
+
+function viewQuestion(z){
+  const x = z.x;
+  if(x.type === 'mcq'){
+    return `<div class="question">${x.q}</div><div class="opt-list">${x.opts.map((o,i)=>{
+      let cls = '';
+      if(z.shown){ if(i===x.ansIdx) cls=' picked-ok'; else if(i===z.picked) cls=' picked-bad'; }
+      return `<button class="opt-btn${cls}" onclick="pickDrillMcq(${i})"><b>${'ABCD'[i]}.</b><span>${o}</span></button>`;
+    }).join('')}</div>`;
+  }
+  if(x.type === 'fill'){
+    let i=0;
+    return '<div class="question">' + x.q.replace(/◆/g, ()=>{
+      const j=i++;
+      if(z.shown) return `<mark>${x.ans[j]}</mark>`;
+      if(!writing) return `<button class="blank" onclick="peekOne(${j},this)">${z.peek.has(j)?x.ans[j]:'第 '+(j+1)+' 空'}</button>`;
+      return `<input autocomplete="off" placeholder="第 ${j+1} 空" value="${esc(z.typed[j]||'')}" oninput="current().typed[${j}]=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();flip();}">`;
+    }) + '</div>';
+  }
+  return `<h3>${x.q}</h3>` + (writing && !z.shown ? `<textarea placeholder="写下定义或核心要点…" oninput="current().typed[0]=this.value">${esc(z.typed[0]||'')}</textarea>` : '');
+}
+function pickDrillMcq(i){
+  const z = current(); if(!z || z.shown) return;
+  z.picked = i; z.shown = true; showDrill(false);
+}
+function peekOne(j, btn){
+  const z = current();
+  if(z.peek.has(j)) z.peek.delete(j); else z.peek.add(j);
+  btn.innerHTML = z.peek.has(j) ? z.x.ans[j] : '第 '+(j+1)+' 空';
+}
+function solution(z){
+  const x = z.x;
+  let s = '<div class="revision">';
+  if(x.type === 'mcq'){
+    const ok = z.picked === x.ansIdx;
+    if(z.picked >= 0) s += `<div class="result"><b class="${ok?'ok':'warn'}">${ok?'✓ 答对了':'✕ 选错了'}</b> 你的选择：${'ABCD'[z.picked]}　|　正确答案：<mark>${x.ansLetter}. ${x.opts[x.ansIdx]}</mark></div>`;
+    else s += `<b>正确答案</b>　<mark>${x.ansLetter}. ${x.opts[x.ansIdx]}</mark>`;
+  }else if(x.type === 'fill'){
+    if(writing){
+      let hit=0;
+      const rows = x.ans.map((a,i)=>{
+        const v=z.typed[i]||'', yes = v && normalizeAns(v)===normalizeAns(plain(a));
+        if(yes) hit++;
+        return `<div class="result"><b class="${yes?'ok':'warn'}">${i+1} ${yes?'✓ 匹配':'待核对'}</b> 你的作答：${esc(v||'未填')}<br>标准答案：<mark>${a}</mark></div>`;
+      }).join('');
+      s += `<b>匹配 ${hit} / ${x.ans.length} 空</b>${rows}`;
+    }else s += '<b>标准答案</b>　' + x.ans.map((a,i)=>`<mark>${i+1}. ${a}</mark>`).join('　');
+  }else{
+    if(writing && x.k){
+      const resp = normalizeAns(z.typed[0]||'');
+      const keys = x.k.split(' ');
+      const hits = keys.filter(k=>resp.includes(normalizeAns(k)));
+      s += `<div class="written"><b>你的作答</b>：${esc(z.typed[0]||'未填写')}</div><h4>得分要点命中 ${hits.length} / ${keys.length}</h4><div class="row">${keys.map(k=>hits.includes(k)?`<span class="hit">✓ ${k}</span>`:`<span class="miss">待核对 · ${k}</span>`).join('')}</div>`;
+    }
+    s += `<h4>标准定义</h4><p class="standard">${x.a}</p>`;
+  }
+  return s + `<div class="note"><b>解析与提示</b>　${x.n}</div></div>`;
+}
+
+function showDrill(scrollTop=false){
+  updateTracker();
+  const r=round, z=current(), stage=el('stage'), dock=el('drillDock');
+  el('keys').hidden = !z || r.finished;
+  if(!z || r.finished){
+    dock.hidden = true; dock.innerHTML = '';
+    if(r.finished){
+      const missed = Array.from(r.latest.values()).filter(v=>v===1).length;
+      stage.innerHTML = `<div class="card" id="finish"><div class="badge">本轮结算</div><h3 class="block">完成 ${r.base.length} 题 · 回炉 ${r.cards.length-r.base.length} 次</h3><div class="row">${scoreCounts()}</div><p class="muted">模糊与不会已自动同步至错题库。</p><div class="row"><button class="primary" onclick="retryMissed()" ${!missed?'disabled':''}>重刷本轮不会题 (${missed})</button><button onclick="openSaved()">只刷收藏难题</button><button onclick="startRound(round.custom?round.base:null)">再来一轮</button></div></div>`;
+    }else{
+      stage.innerHTML = `<div class="card" id="finish"><h3>当前题池为空</h3><p>点击题卡上的「⭐ 收藏难题」或切换筛选条件即可开始。</p><button class="primary" onclick="allQuestions()">练习全部 182 题</button></div>`;
+    }
+    return;
+  }
+  const x = z.x;
+  const typeTag = x.type==='mcq'?'概念选择':x.type==='fill'?'核心填空':'名词解释';
+  let s = `<article id="studyCard" class="card"><div class="row between meta"><div class="row"><b>第 ${x.c} 章</b><span class="tag">${typeTag}</span><span class="star">${stars(x.w)}</span>${z.rep?`<span class="return">回炉 ${z.rep}/2</span>`:''}</div>${saveButton(x.id)}</div>`;
+  s += `<div class="front">${viewQuestion(z)}</div>`;
+  if(z.shown) s += solution(z);
+  s += `</article>`;
+  stage.innerHTML = s;
+  const prevDis = r.pos===0?'disabled':'', nextDis = r.cards.length===1?'disabled':'';
+  const info = `${x.id.toUpperCase()} · 第${x.c}章 ${chapters[x.c-1].title}`;
+  let d = '<div class="dock-inner">';
+  if(!z.shown){
+    d += `<div class="dock-reveal"><button class="nav-btn" onclick="moveCard(-1)" ${prevDis}>← 上一题</button><button id="showAnswer" class="primary" onclick="flip()">${writing?'核对答案':'查看答案'}</button><button class="nav-btn" onclick="moveCard(1)" ${nextDis}>下一题 →</button></div>`;
+  }else{
+    if(!z.points) d += `<div id="grades"><button class="bad" onclick="rate(1)">❌ 不会 (1)<small>${z.rep===2?'记入错题':'隔 3 题重背'}</small></button><button class="mid" onclick="rate(2)">🤔 模糊 (2)<small>${z.rep===2?'记入待复习':'隔 7 题复习'}</small></button><button class="good" onclick="rate(3)">✅ 已会 (3)<small>标为掌握</small></button></div>`;
+    else d += `<div class="dock-rated">本题已评「${['','不会','模糊','已会'][z.points]}」</div>`;
+    d += `<div class="dock-nav"><button onclick="moveCard(-1)" ${prevDis}>← 上一题</button><small>${info}</small><button onclick="moveCard(1)" ${nextDis}>下一题 →</button></div>`;
+  }
+  d += '</div>';
+  dock.innerHTML = d; dock.hidden = false;
+  if(scrollTop) window.scrollTo(0,0);
+}
+function allQuestions(){ scope.value='mix'; unit.value='0'; source.value='all'; startRound(); }
+function retryMissed(){ const list=round.base.filter(x=>round.latest.get(x.id)===1); if(list.length) startRound(list); }
+function flip(){ const z=current(); if(!z||round.finished||z.points)return; z.shown=!z.shown; showDrill(false); }
+function moveCard(dir){
+  const r=round; if(!r||r.finished||!r.cards.length)return;
+  let target=r.pos+dir;
+  if(target>=r.cards.length) target=r.cards.findIndex(z=>!z.points);
+  if(target<0||target===r.pos)return;
+  r.pos=target; showDrill(true);
+}
+function rate(n){
+  const r=round, z=current(); if(!z||r.finished||z.points||!z.shown)return;
+  z.points=n; r.latest.set(z.x.id,n);
+  state.marks[z.x.id] = n===3 ? 1 : -1; save();
+  if(n<3 && z.rep<2){
+    const after = n===1 ? 3 : 7;
+    let i=r.pos+1, left=after;
+    while(i<r.cards.length && left){ if(!r.cards[i].points) left--; i++; }
+    r.cards.splice(i, 0, newCard(z.x, z.rep+1));
+  }
+  let next = r.cards.findIndex((q,i)=>i>r.pos && !q.points);
+  if(next<0) next = r.cards.findIndex(q=>!q.points);
+  if(next<0) r.finished=true; else r.pos=next;
+  showDrill(true);
+}
+
+// Mobile swipe & keyboard shortcuts
+let swX=0, swY=0, swOn=false;
+el('stage').addEventListener('touchstart', e=>{ if(e.touches.length!==1||e.target.closest('input,textarea,select,button'))return; swX=e.touches[0].clientX; swY=e.touches[0].clientY; swOn=true; }, {passive:true});
+el('stage').addEventListener('touchend', e=>{ if(!swOn||!e.changedTouches.length)return; swOn=false; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6) moveCard(dx<0?1:-1); }, {passive:true});
+document.addEventListener('keydown', e=>{
+  if(el('drill').hidden||e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||!current()||round.finished)return;
+  if(e.target.closest('input,textarea,select'))return;
+  if(e.key===' '){ e.preventDefault(); flip(); }
+  else if(e.key.toLowerCase()==='s'){ e.preventDefault(); toggleSave(current().x.id); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); moveCard(-1); }
+  else if(e.key==='ArrowRight'){ e.preventDefault(); moveCard(1); }
+  else if(['1','2','3'].includes(e.key)){ e.preventDefault(); rate(+e.key); }
+});
+
+refreshSaved();
+try{
+  const openTab = localStorage.getItem('echem_open_tab');
+  const openCh = localStorage.getItem('echem_open_ch');
+  if(openTab){ localStorage.removeItem('echem_open_tab'); go(+openTab); }
+  else if(openCh){ localStorage.removeItem('echem_open_ch'); drillChapter(+openCh); }
+  else go(1);
+}catch(e){ go(1); }
+</script></body></html>
